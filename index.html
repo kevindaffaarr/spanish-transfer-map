@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfer Map — Spanish, the thinking method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161c1a; --ink-2:#3c4744; --muted:#6d7a75; --faint:#98a49f;
+  --paper:#f6f4ee; --panel:#fffdf7; --line:#e1e0d5; --line-2:#cfd2c8;
+  --pine:#1c5c4e; --pine-2:#e2efe8; --clay:#c25c3c; --ochre:#c99031;
+  --slate:#40708f; --plum:#7a5570; --moss:#5f7a3f;
+  --shadow:0 1px 2px #17251f0a, 0 12px 34px #17251f0f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em}
+
+/* ---------- shell ---------- */
+.shell{display:flex;flex-direction:column;height:100vh;min-height:0}
+.bar{display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);flex:none;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
+.brand .mk{width:26px;height:26px;border-radius:8px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.brand small{display:block;font-weight:450;font-size:11px;color:var(--faint);letter-spacing:.01em}
+
+.ep{display:flex;align-items:center;gap:12px;flex:1;min-width:320px}
+.ep-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ep-num{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;color:var(--pine);min-width:2.2ch;text-align:right}
+.slider{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:none;cursor:pointer}
+.slider::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--fill,20%),var(--line-2) var(--fill,20%))}
+.slider::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--fill,20%),var(--line-2) var(--fill,20%))}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--panel);border:3px solid var(--pine);box-shadow:0 1px 4px #17251f2e}
+.slider::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--pine);border-radius:50%;background:var(--panel)}
+.slider:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:4px}
+.stepper{display:flex;gap:4px}
+.stepper button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;color:var(--ink-2);display:grid;place-items:center;font-size:14px}
+.stepper button:hover{background:var(--pine-2);border-color:var(--pine)}
+.count{font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+.tabs{display:flex;gap:2px;padding:2px;background:#eeece2;border-radius:9px}
+.tabs button{padding:6px 13px;border-radius:7px;font-size:12.5px;font-weight:550;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #17251f14}
+select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;background:var(--panel);max-width:200px}
+
+/* ---------- body ---------- */
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.stage{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 1px 1px,#dcdccf 1px,transparent 0) 0 0/26px 26px, var(--paper);
+  touch-action:none;cursor:grab}
+.stage.grabbing{cursor:grabbing}
+.canvas{position:absolute;top:0;left:0;transform-origin:0 0}
+.wires{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.wires path{fill:none;stroke:var(--line-2);stroke-width:1.6}
+.wires path.trunk{stroke-width:2.4;stroke:#c6c9bd}
+.wires path.dim{stroke:#e6e5da}
+
+.hub{position:absolute;width:206px;padding:16px 18px;border-radius:16px;background:var(--pine);color:#fff;text-align:center;box-shadow:0 10px 26px #1c5c4e33}
+.hub b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;line-height:1.15}
+.hub span{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#a9cec1}
+
+.bnode{position:absolute;width:236px;padding:11px 14px;border-radius:13px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-left:4px solid var(--c)}
+.bnode h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16.5px;letter-spacing:-.01em}
+.bnode p{margin:3px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.bnode .tally{margin-top:7px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+
+.leaf{position:absolute;width:var(--w,268px);text-align:left;padding:10px 12px;border-radius:11px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:0 1px 2px #17251f08;transition:box-shadow .16s,border-color .16s,transform .16s}
+.leaf:hover{border-color:var(--c);box-shadow:0 6px 18px #17251f14;transform:translateY(-1px)}
+.leaf[aria-current=true]{border-color:var(--c);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 22%,transparent)}
+.leaf .lt{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.leaf .lg{display:block;margin-top:3px;font-size:11.5px;line-height:1.42;color:var(--muted)}
+.leaf .lm{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pip{width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
+.leaf .eps{font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.leaf .grow{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:2px 6px;border-radius:5px}
+.leaf.sub{--w:246px}
+.leaf.sub .lt{font-size:12.5px}
+
+.tools{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:5px;box-shadow:var(--shadow);z-index:6}
+.tools button{width:32px;height:32px;border-radius:8px;color:var(--ink-2);display:grid;place-items:center;font-size:15px}
+.tools button:hover{background:var(--pine-2)}
+.tools .z{align-self:center;font-size:11px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.hintbar{position:absolute;left:14px;bottom:16px;font-size:11px;color:var(--faint);z-index:6;background:#f6f4eecc;padding:4px 8px;border-radius:7px;backdrop-filter:blur(3px)}
+
+/* ---------- inspector ---------- */
+.side{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:22px 22px 34px}
+.kicker{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pine)}
+.side h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:29px;line-height:1.08;letter-spacing:-.025em;margin:9px 0 8px}
+.side .gist{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 18px}
+.side .empty{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.layer{border-top:1px solid var(--line);padding:15px 0 3px}
+.layer .lhd{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+.layer .badge{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--pine);background:var(--pine-2);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.layer h4{margin:0;font-size:13.5px;font-weight:650}
+.layer p{margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)}
+.exs{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px}
+.exs li{font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:8px;background:#f3f1e6;color:var(--ink)}
+.exs li em{font-style:normal;color:var(--muted)}
+.newer{margin-top:14px;padding:11px 12px;border-radius:10px;background:#f3f1e6;font-size:12px;line-height:1.5;color:var(--muted)}
+.bank{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.bank h3{margin:0 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:5px 8px;border-radius:7px;background:var(--panel);border:1px solid var(--line)}
+.chip b{font-weight:600}
+.chip span{color:var(--muted)}
+
+/* ---------- list view ---------- */
+.list{display:none;overflow-y:auto;padding:26px clamp(18px,4vw,52px) 60px}
+.list.on{display:block}
+.list-head{max-width:760px;margin:0 auto 26px}
+.list-head h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(30px,4.2vw,44px);line-height:1.04;letter-spacing:-.03em;margin:8px 0 10px}
+.list-head p{font-size:15px;line-height:1.6;color:var(--muted);margin:0;max-width:56ch}
+.eps-wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:9px}
+.epc{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}
+.epc.reached{box-shadow:var(--shadow)}
+.epc.ahead{opacity:.62}
+.epc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:baseline;padding:14px 16px}
+.epc>summary::-webkit-details-marker{display:none}
+.epc .no{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--pine)}
+.epc h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.35}
+.epc .sub{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.epc .flag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.epc[open] .flag{color:var(--pine)}
+.epc .inner{padding:2px 16px 18px 76px;border-top:1px solid var(--line)}
+.epc .row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.epc .row:last-child{border-bottom:0}
+.epc .row h4{margin:0 0 4px;font-size:13px;font-weight:600}
+.epc .row .tp{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.epc .row p{margin:0;font-size:12.8px;line-height:1.6;color:var(--ink-2)}
+.epc .goto{margin-top:12px;font-size:12px;font-weight:600;color:var(--pine);border-bottom:1px solid currentColor;padding-bottom:1px}
+
+.vault{max-width:760px;margin:34px auto 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px;box-shadow:var(--shadow)}
+.vault .top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.vault h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;letter-spacing:-.02em;margin:0}
+.vault .n{font-size:12px;color:var(--muted)}
+.vgroup{margin-top:16px}
+.vgroup h4{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:1080px){
+  .body{grid-template-columns:1fr}
+  .side{border-left:0;border-top:1px solid var(--line);max-height:44vh}
+  .stage{min-height:52vh}
+  .shell{height:auto;min-height:100vh}
+  .body{height:auto}
+}
+@media(max-width:620px){
+  .bar{gap:10px;padding:10px 14px}
+  .ep{min-width:100%;order:3}
+  .count{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="bar">
+    <div class="brand"><span class="mk">↗</span><span>Transfer Map<small>Spanish · the thinking method</small></span></div>
+
+    <div class="ep">
+      <span class="ep-lab">Episode</span>
+      <span class="ep-num" id="epNum">1</span>
+      <div class="stepper"><button id="epPrev" aria-label="Previous episode">−</button><button id="epNext" aria-label="Next episode">+</button></div>
+      <input class="slider" id="epRange" type="range" min="1" max="68" value="1" aria-label="Reveal concepts up to episode">
+      <span class="count" id="epCount"></span>
+    </div>
+
+    <select class="ctl" id="branchFilter" aria-label="Filter branches"><option value="all">All branches</option></select>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabMap" aria-selected="true" aria-controls="mapView">Map</button>
+      <button role="tab" id="tabList" aria-selected="false" aria-controls="listView">Episodes</button>
+    </div>
+  </header>
+
+  <div class="body" id="mapView">
+    <div class="stage" id="stage">
+      <div class="canvas" id="canvas">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+      </div>
+      <div class="hintbar">Drag to pan · scroll to zoom · double-click to fit</div>
+      <div class="tools">
+        <button id="zOut" aria-label="Zoom out">−</button>
+        <span class="z" id="zVal">100%</span>
+        <button id="zIn" aria-label="Zoom in">+</button>
+        <button id="zFit" aria-label="Fit to view">⤢</button>
+      </div>
+    </div>
+
+    <aside class="side" id="side"></aside>
+  </div>
+
+  <div class="list" id="listView"></div>
+</div>
+
+<script>
+/* ============================== data ============================== */
+const BRANCHES = [
+  {id:'sound',        name:'Sound & spelling', blurb:'How Spanish is pronounced, stressed and written.',           color:'var(--slate)'},
+  {id:'cognates',     name:'Word transfer',    blurb:'English endings that convert straight into Spanish.',        color:'var(--ochre)'},
+  {id:'nouns',        name:'Nouns & describing', blurb:'Gender, articles, plurals, adjectives, this and that.',    color:'var(--moss)'},
+  {id:'pronouns',     name:'People & pronouns', blurb:'Who does what to whom: subjects, objects, reflexives.',     color:'var(--plum)'},
+  {id:'verbs-present',name:'Present tense',    blurb:'The engine room: verb groups, endings, stem changes.',       color:'var(--pine)'},
+  {id:'verbs-past',   name:'Past tense',       blurb:'The line and the dot — two ways of looking back.',           color:'var(--clay)'},
+  {id:'verbs-future', name:'Future & would',   blurb:'Going to, will, and the conditional.',                       color:'var(--slate)'},
+  {id:'verbs-perfect',name:'Have done',        blurb:'Haber, participles, should have and could have.',            color:'var(--plum)'},
+  {id:'ser-estar',    name:'Ser & estar',      blurb:'Two verbs for “to be”, and why the choice matters.',         color:'var(--moss)'},
+  {id:'structure',    name:'Sentence glue',    blurb:'Prepositions, questions, negation, para and por.',           color:'var(--ink-2)'},
+  {id:'expressions',  name:'Turns of phrase',  blurb:'Liking, time, possession and everyday constructions.',       color:'var(--ochre)'}
+];
+const BR = Object.fromEntries(BRANCHES.map(b=>[b.id,b]));
+let TOPICS = [], LESSONS = [], MAXEP = 68;
+
+/* ============================== state ============================== */
+const S = {ep:1, filter:'all', sel:null, scale:1, x:0, y:0, view:'map'};
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(){ try{return JSON.parse(localStorage.getItem('transfer-map')||'{}')}catch(e){return {}} },
+  set(o){ try{localStorage.setItem('transfer-map',JSON.stringify(o))}catch(e){} }
+};
+
+const visibleLayers = t => t.layers.filter(l=>l.episode<=S.ep);
+const isLive = t => visibleLayers(t).length>0;
+const firstEp = t => t.layers[0].episode;
+const liveTopics = ()=> TOPICS.filter(t=>isLive(t) && (S.filter==='all'||t.branch===S.filter));
+
+/* ============================== map layout ==============================
+   Two-pass: render nodes into the canvas, measure real heights, then place.
+   Nothing is positioned by percentages, so leaves can never overlap.       */
+const GAP_LEAF=12, GAP_SUB=8, GAP_GROUP=40, COL_W=236, LEAF_W=268, SUB_INDENT=26;
+const HUB_W=206, COL_GAP=118, SIDE_PAD=56;
+
+function buildMap(){
+  const canvas=$('#canvas'), wires=$('#wires');
+  canvas.querySelectorAll('.hub,.bnode,.leaf').forEach(n=>n.remove());
+  wires.innerHTML='';
+
+  const live = liveTopics();
+  const groups = BRANCHES
+    .map(b=>({b, tops: live.filter(t=>t.branch===b.id)}))
+    .filter(g=>g.tops.length);
+
+  if(!groups.length){
+    canvas.style.width='760px'; canvas.style.height='420px';
+    const p=document.createElement('div');
+    p.className='hub'; p.style.left='277px'; p.style.top='170px';
+    p.innerHTML='<b>Nothing here yet</b><span>move the episode slider</span>';
+    canvas.appendChild(p); fit(); return;
+  }
+
+  /* order topics inside a branch: parents first, children right after their parent */
+  groups.forEach(g=>{
+    const roots=g.tops.filter(t=>!t.parent || !g.tops.some(o=>o.id===t.parent));
+    const kids=t=>g.tops.filter(o=>o.parent===t.id);
+    const out=[];
+    roots.sort((a,b)=>firstEp(a)-firstEp(b)).forEach(r=>{out.push({t:r,depth:0});kids(r).sort((a,b)=>firstEp(a)-firstEp(b)).forEach(k=>out.push({t:k,depth:1}))});
+    g.rows=out;
+  });
+
+  /* pass 1 — create DOM (unpositioned) and measure */
+  const mk=(g,row,side)=>{
+    const t=row.t, vis=visibleLayers(t), latest=vis[vis.length-1];
+    const btn=document.createElement('button');
+    btn.className='leaf'+(row.depth?' sub':'');
+    btn.style.setProperty('--c',g.b.color);
+    btn.dataset.id=t.id;
+    btn.setAttribute('aria-current', S.sel===t.id?'true':'false');
+    const eps = vis.length>1 ? `EP ${vis[0].episode}–${latest.episode}` : `EP ${latest.episode}`;
+    btn.innerHTML =
+      `<span class="lt">${esc(t.title)}</span>`+
+      `<span class="lg">${esc(row.depth?latest.heading:t.gist)}</span>`+
+      `<span class="lm"><i class="pip"></i><span class="eps">${eps}</span>`+
+      (vis.length>1?`<span class="grow">${vis.length} layers</span>`:'')+`</span>`;
+    btn.onclick=()=>select(t.id);
+    row.el=btn; row.side=side;
+    canvas.appendChild(btn);
+  };
+  const heads=[];
+  groups.forEach(g=>{
+    const h=document.createElement('div');
+    h.className='bnode'; h.style.setProperty('--c',g.b.color);
+    const layerCount=g.tops.reduce((n,t)=>n+visibleLayers(t).length,0);
+    h.innerHTML=`<h3>${esc(g.b.name)}</h3><p>${esc(g.b.blurb)}</p>`+
+      `<div class="tally">${g.tops.length} concept${g.tops.length>1?'s':''} · ${layerCount} layer${layerCount>1?'s':''}</div>`;
+    g.head=h; heads.push(g); canvas.appendChild(h);
+    g.rows.forEach(r=>mk(g,r,null));
+  });
+
+  /* measured group height, then pack groups into balanced columns */
+  const groupH=g=>{
+    let h=g.head.offsetHeight+16;
+    g.rows.forEach((r,i)=>{ h+=r.el.offsetHeight+(i?(r.depth?GAP_SUB:GAP_LEAF):0) });
+    return h;
+  };
+  groups.forEach(g=>g.h=groupH(g));
+
+  /* choose column count so the map stays wide-ish rather than a long ribbon */
+  const totalH=groups.reduce((s,g)=>s+g.h+GAP_GROUP,0);
+  const stageBox=$('#stage').getBoundingClientRect();
+  const aspect=Math.max(1.1,(stageBox.width||1200)/(stageBox.height||700));
+  const colInner=Math.max(COL_W,LEAF_W)+SUB_INDENT;
+  let perSide=1;
+  while(perSide<4){
+    const cols=perSide*2;
+    const hEst=totalH/cols;
+    const wEst=cols*colInner+(cols-1)*72+HUB_W+COL_GAP*2;
+    if(wEst/hEst>=aspect*0.78) break;
+    perSide++;
+  }
+  const nCols=perSide*2;
+
+  /* longest-processing-time packing keeps columns even */
+  const cols=Array.from({length:nCols},()=>({items:[],h:0}));
+  groups.slice().sort((a,b)=>b.h-a.h).forEach(g=>{
+    const c=cols.reduce((m,c)=>c.h<m.h?c:m,cols[0]);
+    c.items.push(g); c.h+=g.h+GAP_GROUP;
+  });
+  const order=g=>BRANCHES.findIndex(b=>b.id===g.b.id);
+  cols.forEach(c=>c.items.sort((a,b)=>order(a)-order(b)));
+
+  /* inner columns (nearest the hub) first on each side */
+  const leftCols=cols.slice(0,perSide).reverse();   // index 0 = innermost left
+  const rightCols=cols.slice(perSide);
+  const stackH=c=>c.items.reduce((s,g,i)=>s+g.h+(i?GAP_GROUP:0),0);
+  const H=Math.max(...cols.map(stackH),380)+SIDE_PAD*2;
+
+
+  /* geometry: [outer..inner] left cols | hub | inner..outer right cols */
+  const leftBlockW=perSide*colInner+(perSide-1)*76;
+  const originL=SIDE_PAD;
+  const hubLeft=originL+leftBlockW+COL_GAP;
+  const originR=hubLeft+HUB_W+COL_GAP;
+  const W=originR+leftBlockW+SIDE_PAD;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  wires.setAttribute('width',W); wires.setAttribute('height',H);
+  wires.setAttribute('viewBox',`0 0 ${W} ${H}`);
+
+  const hub=document.createElement('div');
+  hub.className='hub';
+  hub.innerHTML='<b>Spanish</b><span>Language Transfer</span>';
+  canvas.appendChild(hub);
+  const hubY=H/2-hub.offsetHeight/2;
+  hub.style.left=hubLeft+'px'; hub.style.top=hubY+'px';
+  const hubMid=hubY+hub.offsetHeight/2;
+
+  /* pass 2 — place */
+  const wire=(x1,y1,x2,y2,cls)=>{
+    const dx=Math.max(30,Math.abs(x2-x1)*.48);
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M${x1} ${y1} C${x1+(x2>x1?dx:-dx)} ${y1} ${x2+(x2>x1?-dx:dx)} ${y2} ${x2} ${y2}`);
+    if(cls) p.setAttribute('class',cls);
+    wires.appendChild(p);
+  };
+
+  const placeCol=(col,isL,depthIdx)=>{
+    /* depthIdx 0 = nearest the hub */
+    const right0 = isL
+      ? hubLeft-COL_GAP-depthIdx*(colInner+76)          // right edge of this left column
+      : null;
+    const left0 = !isL
+      ? originR+depthIdx*(colInner+76)                  // left edge of this right column
+      : null;
+    const hh=stackH(col);
+    let y=SIDE_PAD+Math.max(0,(H-SIDE_PAD*2-hh)/2);
+    col.items.forEach(g=>{
+      const hw=g.head.offsetWidth;
+      const hx=isL? right0-hw : left0;
+      g.head.style.left=hx+'px'; g.head.style.top=y+'px';
+      const hMid=y+g.head.offsetHeight/2;
+      /* trunk: from hub (innermost) or from the previous column's outer edge */
+      const anchorX = isL ? hubLeft : hubLeft+HUB_W;
+      wire(anchorX, hubMid, isL?hx+hw:hx, hMid, 'trunk');
+      const spineX = isL ? hx+hw-18 : hx+18;
+      let ly=y+g.head.offsetHeight+16;
+      g.rows.forEach((r,i)=>{
+        if(i) ly+=(r.depth?GAP_SUB:GAP_LEAF);
+        const w=r.el.offsetWidth, indent=r.depth?SUB_INDENT:0;
+        const lx=isL? right0-w-indent : left0+indent;
+        r.el.style.left=lx+'px'; r.el.style.top=ly+'px';
+        const mid=ly+r.el.offsetHeight/2;
+        const parentRow=r.depth? g.rows.find(o=>o.t.id===r.t.parent):null;
+        if(parentRow && parentRow.el.style.top){
+          const px=parseFloat(parentRow.el.style.left), pw=parentRow.el.offsetWidth;
+          const py=parseFloat(parentRow.el.style.top)+parentRow.el.offsetHeight/2;
+          wire(isL?px:px+pw, py, isL?lx+w:lx, mid, 'dim');
+        }else{
+          wire(spineX, hMid, isL?lx+w:lx, mid);
+        }
+        ly+=r.el.offsetHeight;
+      });
+      y+=g.h+GAP_GROUP;
+    });
+  };
+  leftCols.forEach((c,i)=>placeCol(c,true,i));
+  rightCols.forEach((c,i)=>placeCol(c,false,i));
+
+  canvas.dataset.w=W; canvas.dataset.h=H;
+}
+
+/* ============================== pan & zoom ============================== */
+function applyView(){
+  $('#canvas').style.transform=`translate(${S.x}px,${S.y}px) scale(${S.scale})`;
+  $('#zVal').textContent=Math.round(S.scale*100)+'%';
+}
+function zoomTo(next,cx,cy){
+  const st=$('#stage').getBoundingClientRect();
+  const px=(cx??st.width/2), py=(cy??st.height/2);
+  const k=Math.min(2.2,Math.max(.28,next));
+  S.x = px-(px-S.x)*(k/S.scale); S.y = py-(py-S.y)*(k/S.scale);
+  S.scale=k; applyView();
+}
+function fit(){
+  const st=$('#stage').getBoundingClientRect(), c=$('#canvas');
+  const w=+c.dataset.w||1200, h=+c.dataset.h||700;
+  const raw=Math.min((st.width-36)/w,(st.height-36)/h);
+  /* never shrink past readability — pan instead */
+  S.scale=Math.min(1.05,Math.max(.62,raw));
+  /* centre on the hub rather than the whole bounding box */
+  const hub=$('#canvas .hub');
+  if(hub){
+    const hx=parseFloat(hub.style.left)+hub.offsetWidth/2;
+    const hy=parseFloat(hub.style.top)+hub.offsetHeight/2;
+    S.x=st.width/2-hx*S.scale; S.y=st.height/2-hy*S.scale;
+  }else{
+    S.x=(st.width-w*S.scale)/2; S.y=(st.height-h*S.scale)/2;
+  }
+  applyView();
+}
+function centerOn(id){
+  const el=$(`.leaf[data-id="${id}"]`); if(!el) return;
+  const st=$('#stage').getBoundingClientRect();
+  const cx=parseFloat(el.style.left)+el.offsetWidth/2, cy=parseFloat(el.style.top)+el.offsetHeight/2;
+  S.x=st.width/2-cx*S.scale; S.y=st.height/2-cy*S.scale; applyView();
+}
+
+/* ============================== inspector ============================== */
+function renderSide(){
+  const side=$('#side');
+  const t=TOPICS.find(x=>x.id===S.sel);
+  if(!t || !isLive(t)){
+    const live=liveTopics(), layers=live.reduce((n,x)=>n+visibleLayers(x).length,0);
+    side.innerHTML=
+      `<div class="kicker">Episode ${S.ep}</div>`+
+      `<h2>${live.length} concept${live.length===1?'':'s'} in play.</h2>`+
+      `<p class="empty">${layers} explanation layer${layers===1?'':'s'} unlocked across ${new Set(live.map(x=>x.branch)).size} branches. `+
+      `Pick a leaf on the map to read it. Concepts don't multiply as you go — they gain layers, so the same node deepens instead of splitting.</p>`;
+    return;
+  }
+  const b=BR[t.branch], vis=visibleLayers(t), ahead=t.layers.length-vis.length;
+  side.innerHTML =
+    `<div class="kicker" style="color:${b.color}">${esc(b.name)}</div>`+
+    `<h2>${esc(t.title)}</h2>`+
+    `<p class="gist">${esc(t.gist)}</p>`+
+    vis.map(l=>
+      `<section class="layer"><div class="lhd"><span class="badge">EP ${l.episode}</span><h4>${esc(l.heading)}</h4></div>`+
+      `<p>${esc(l.text)}</p>`+
+      (l.examples?.length?`<ul class="exs">${l.examples.map(e=>{
+        const [sp,en]=String(e).split(/\s+—\s+/);
+        return `<li><b>${esc(sp)}</b>${en?` <em>— ${esc(en)}</em>`:''}</li>`}).join('')}</ul>`:'')+
+      `</section>`).join('')+
+    (ahead?`<div class="newer">${ahead} further layer${ahead>1?'s':''} of this same idea arrive${ahead>1?'':'s'} at episode ${t.layers[vis.length].episode}. Slide forward when you get there.</div>`:'')+
+    (t.vocab?.length?`<div class="bank"><h3>Words from this thread</h3><div class="chips">${
+      t.vocab.map(v=>{const [sp,en]=String(v).split(/\s+—\s+/);
+      return `<span class="chip"><b>${esc(sp)}</b>${en?` <span>${esc(en)}</span>`:''}</span>`}).join('')}</div></div>`:'');
+}
+function select(id){
+  S.sel=id;
+  document.querySelectorAll('.leaf').forEach(el=>el.setAttribute('aria-current',el.dataset.id===id?'true':'false'));
+  renderSide();
+  const st=store.get(); st.sel=id; store.set(st);
+}
+
+/* ============================== episode list ============================== */
+function renderList(){
+  const wrap=$('#listView');
+  const rows=LESSONS.map((les,i)=>{
+    const ep=i+1;
+    const hits=TOPICS.flatMap(t=>t.layers.filter(l=>l.episode===ep).map(l=>({t,l})));
+    const reached=ep<=S.ep;
+    const teaser = hits.length
+      ? hits.map(h=>h.l.heading).slice(0,3).join(' · ')
+      : 'Consolidation and practice — no new mechanism introduced.';
+    return `<details class="epc ${reached?'reached':'ahead'}"${ep===S.ep?' open':''}>
+      <summary><span class="no">${String(ep).padStart(2,'0')}</span>
+        <span><h3>${esc(les)}</h3><p class="sub">${esc(teaser)}</p></span>
+        <span class="flag">${hits.length?hits.length+' × layer':'review'}</span></summary>
+      <div class="inner">${
+        hits.length? hits.map(h=>`<div class="row">
+            <div class="tp" style="color:${BR[h.t.branch].color}">${esc(BR[h.t.branch].name)} → ${esc(h.t.title)}</div>
+            <h4>${esc(h.l.heading)}</h4><p>${esc(h.l.text)}</p>
+            ${h.l.examples?.length?`<ul class="exs">${h.l.examples.map(e=>{const [sp,en]=String(e).split(/\s+—\s+/);
+              return `<li><b>${esc(sp)}</b>${en?` <em>— ${esc(en)}</em>`:''}</li>`}).join('')}</ul>`:''}
+            <button class="goto" data-goto="${h.t.id}" data-ep="${ep}">Open “${esc(h.t.title)}” on the map</button>
+          </div>`).join('')
+        : `<div class="row"><p>This lesson recycles machinery you already have. If it felt hard, the gap is usually one of the concepts on the map — reopen the branch it belongs to rather than re-listening cold.</p></div>`}
+      </div></details>`;
+  }).join('');
+
+  const bank = BRANCHES.map(b=>{
+    const words=TOPICS.filter(t=>t.branch===b.id && isLive(t)).flatMap(t=>t.vocab||[]);
+    if(!words.length) return '';
+    return `<div class="vgroup"><h4 style="color:${b.color}">${esc(b.name)}</h4><div class="chips">${
+      [...new Set(words)].map(v=>{const [sp,en]=String(v).split(/\s+—\s+/);
+      return `<span class="chip"><b>${esc(sp)}</b>${en?` <span>${esc(en)}</span>`:''}</span>`}).join('')}</div></div>`;
+  }).join('');
+  const total=[...new Set(TOPICS.filter(isLive).flatMap(t=>t.vocab||[]))].length;
+
+  wrap.innerHTML=
+    `<div class="list-head"><div class="kicker">Episode index</div>
+      <h1>Every lesson, and what it actually added.</h1>
+      <p>Each entry lists the layers that episode contributed to the map, so a skipped week is a short read rather than a re-listen. Faded entries sit ahead of your slider.</p></div>
+     <div class="eps-wrap">${rows}</div>
+     <div class="vault"><div class="top"><h2>Vocabulary bank</h2><span class="n">${total} entries up to episode ${S.ep}</span></div>${bank||'<p class="empty">Move the slider to collect words.</p>'}</div>`;
+
+  wrap.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
+    setView('map'); select(b.dataset.goto); requestAnimationFrame(()=>centerOn(b.dataset.goto));
+  });
+}
+
+/* ============================== orchestration ============================== */
+function setEp(v,{redraw=true}={}){
+  S.ep=Math.min(MAXEP,Math.max(1,+v||1));
+  const r=$('#epRange'); r.value=S.ep;
+  r.style.setProperty('--fill',((S.ep-1)/(MAXEP-1)*100)+'%');
+  $('#epNum').textContent=S.ep;
+  const live=liveTopics();
+  $('#epCount').textContent=`${live.length} concepts · ${live.reduce((n,t)=>n+visibleLayers(t).length,0)} layers`;
+  if(redraw){
+    if(S.view==='map'){ buildMap(); } else { renderList(); }
+    if(S.sel && !isLive(TOPICS.find(t=>t.id===S.sel)||{layers:[]})) S.sel=null;
+    renderSide();
+  }
+  const st=store.get(); st.ep=S.ep; store.set(st);
+}
+function setView(v){
+  S.view=v;
+  $('#mapView').style.display = v==='map'?'grid':'none';
+  $('#listView').classList.toggle('on',v==='list');
+  $('#tabMap').setAttribute('aria-selected',v==='map');
+  $('#tabList').setAttribute('aria-selected',v==='list');
+  if(v==='map'){ buildMap(); if(!S.scale||S.scale===1) fit(); else applyView(); } else renderList();
+  const st=store.get(); st.view=v; store.set(st);
+}
+
+function wireUI(){
+  const sel=$('#branchFilter');
+  BRANCHES.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;sel.appendChild(o)});
+  sel.onchange=()=>{S.filter=sel.value;buildMap();fit();renderSide()};
+
+  $('#epRange').oninput=e=>setEp(e.target.value);
+  $('#epPrev').onclick=()=>setEp(S.ep-1);
+  $('#epNext').onclick=()=>setEp(S.ep+1);
+  $('#tabMap').onclick=()=>setView('map');
+  $('#tabList').onclick=()=>setView('list');
+  $('#zIn').onclick=()=>zoomTo(S.scale*1.2);
+  $('#zOut').onclick=()=>zoomTo(S.scale/1.2);
+  $('#zFit').onclick=fit;
+
+  const stage=$('#stage');
+  stage.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const r=stage.getBoundingClientRect();
+    zoomTo(S.scale*(e.deltaY<0?1.1:1/1.1), e.clientX-r.left, e.clientY-r.top);
+  },{passive:false});
+  stage.addEventListener('dblclick',fit);
+
+  let drag=null;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.leaf,.tools button')) return;
+    drag={sx:e.clientX,sy:e.clientY,x:S.x,y:S.y};
+    stage.classList.add('grabbing'); stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    S.x=drag.x+e.clientX-drag.sx; S.y=drag.y+e.clientY-drag.sy; applyView();
+  });
+  ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{drag=null;stage.classList.remove('grabbing')}));
+
+  addEventListener('keydown',e=>{
+    if(/input|select|textarea/i.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight') setEp(S.ep+1);
+    if(e.key==='ArrowLeft') setEp(S.ep-1);
+    if(e.key==='f') fit();
+  });
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==='map'){buildMap();applyView()}},160)});
+}
+
+async function boot(){
+  const res=await fetch('curriculum.json',{cache:'no-store'});
+  const data=await res.json();
+  TOPICS=data.topics; LESSONS=data.lessons; MAXEP=LESSONS.length;
+  TOPICS.forEach(t=>t.layers.sort((a,b)=>a.episode-b.episode));
+  $('#epRange').max=MAXEP;
+  wireUI();
+  const st=store.get();
+  setEp(st.ep||1,{redraw:false});
+  setView(st.view==='list'?'list':'map');
+  if(st.sel && TOPICS.some(t=>t.id===st.sel)) select(st.sel); else renderSide();
+  setEp(S.ep);
+  if(S.view==='map') fit();
+}
+boot().catch(e=>{
+  $('#side').innerHTML='<div class="kicker">Problem</div><h2>Curriculum failed to load</h2><p class="empty">'+esc(e.message)+'</p>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1560 @@
+{
+ "lessons": [
+  "The lesson that doesn't exist",
+  "Similar Words - words ending 'al'",
+  "Similar Words - words ending 'ant', 'ent', 'ably', 'ibly'",
+  "Similar Words - words ending 'ion'",
+  "Starting to use the Thinking Method",
+  "Intento and Spanish H and V",
+  "Voy a and verbs of movement",
+  "Por qué, venir and debo",
+  "Saber, si and long sentences",
+  "Spanish verbs, the future and more on Tener (to have)",
+  "Verb groups, ar endings and it",
+  "How to know which words are feminine and how verbs ending 'er' and 'ir' work",
+  "Hacer (to do), qué (what), puedo (I can) and Esperar (I wait/hope)",
+  "Sé, el, ella, yo, tengo que and Poner",
+  "Pasar, 'Softening verbs', Pensar, Intender and Perder",
+  "Empezar, more verb softening, dormir, encontrar and mostrar",
+  "Colgar, Tomar, Cerrar and the we form of verbs",
+  "The we form for 'er' and 'ir' verbs",
+  "Working backwards to find verbs and genders",
+  "Using the present tense to describe future events",
+  "Using the present tense to describe past events",
+  "He and him, they and them and the formal you",
+  "Words ending 'ma' and Sentir",
+  "Dar (to give) and Ustedes",
+  "Cocinar, Quedar and telling the time",
+  "'Have to', more Quedar and Llamar",
+  "Adjectives (Describing Words)",
+  "Adjectives, nouns, genders and English words ending 'ive'",
+  "'To be' - Ser or Estar?",
+  "Using 'estar' in all sorts of ways",
+  "Using 'ser' in all sorts of ways",
+  "Using 'Ser' and 'Estar' to change meanings",
+  "More Ser and Estar usage examples",
+  "English words ending 'ing' in Spanish",
+  "'ing' Practice - Being, Leaving and Buying",
+  "The future tense using 'I will'",
+  "'Lo' and 'le' - 'him' and 'to him' explained",
+  "When 'le' and 'les' become 'se'",
+  "With, for, to - Prepositions",
+  "More prepositions - with, to, of, from",
+  "Will, would and itself",
+  "To like, I like, I would like, I could",
+  "I would, I should",
+  "This, that and these and those",
+  "It interests / It seems / It Appears",
+  "Past Tense: The Line in the Past",
+  "Past Tense: The Line in the Past with Reflexive Verbs",
+  "Past Tense: The Line in the Past with 'er' and 'ir' verbs",
+  "Past Tense (Line): Llamar, Tener, Ver, Ser and Ir",
+  "When to use 'Para' or 'Por' (Part 1)",
+  "When to use 'Para' or 'Por' (Part 2) + false friends",
+  "Para as 'In order to', two ways to say 'I was' and more 'ing' stuff",
+  "Past Tense (line): Could, Had and Would",
+  "Verbs after 'haber' as adjectives (explaining words)",
+  "Should have, Could have and the irregulars",
+  "Prepositions (Who, that, for, with, etc.) in detail",
+  "The many uses of 'Lo'",
+  "Past Tense: The dot in the past with 'ar' verbs",
+  "Past Tense: The dot in the past with 'er' and 'ir' verbs",
+  "Past Tense: The dot in the past with the 'We' form of verbs",
+  "Past Tense: When the line and the dot meet",
+  "'Gave' and why 'le' sometimes becomes 'se'",
+  "To Remember and To Like",
+  "Past Tense: The dot in the past with 'er' and 'ir' verbs",
+  "'Nothing else', 'Another time', everybody, my, yours, his and more!",
+  "'Posession, Ownership ... and pain!'",
+  "Written Spanish rules and tips for accents",
+  "This and that and How Many"
+ ],
+ "topics": [
+  {
+   "id": "cognate-suffixes",
+   "branch": "cognates",
+   "parent": null,
+   "title": "English endings that convert",
+   "gist": "Whole families of English words become Spanish by swapping the ending — this is the fastest vocabulary you will ever get.",
+   "layers": [
+    {
+     "episode": 1,
+     "heading": "The lesson that doesn't exist",
+     "text": "The course opens by refusing to teach vocabulary lists. You already carry thousands of Spanish words because English borrowed heavily from Latin. The job is not memorising but noticing which English words are already Spanish with a different coat of paint.",
+     "examples": [
+      "natural — natural",
+      "normal — normal",
+      "hospital — hospital"
+     ]
+    },
+    {
+     "episode": 2,
+     "heading": "Words ending -al",
+     "text": "English words ending -al are almost always identical in Spanish, spelt the same or nearly so. The stress moves to the final syllable when you say them aloud.",
+     "examples": [
+      "central — central",
+      "general — general",
+      "total — total"
+     ]
+    },
+    {
+     "episode": 3,
+     "heading": "-ant, -ent, -able, -ible",
+     "text": "English -ant and -ent stay as -ante and -ente. English -ably and -ibly become -ablemente and -iblemente. The -mente ending is Spanish's equivalent of -ly.",
+     "examples": [
+      "important — importante",
+      "different — diferente",
+      "probably — probablemente"
+     ]
+    },
+    {
+     "episode": 4,
+     "heading": "-tion becomes -ción",
+     "text": "Take off -tion and add -ción. These words are almost always feminine, so they take la. This single rule unlocks an enormous slice of the language.",
+     "examples": [
+      "information — información",
+      "conversation — conversación",
+      "situation — situación"
+     ]
+    },
+    {
+     "episode": 11,
+     "heading": "-tion to a verb: add -r",
+     "text": "The trick runs in reverse to build verbs. Find the English -tion noun, remove -tion, add -r, and you have the Spanish infinitive. This is how you invent a verb you were never taught.",
+     "examples": [
+      "toleration → tolerar — to tolerate",
+      "contamination → contaminar — to contaminate",
+      "recommendation → recomendar — to recommend"
+     ]
+    },
+    {
+     "episode": 23,
+     "heading": "Words ending -ma",
+     "text": "Greek-derived words ending -ma are masculine despite the -a ending, which normally signals feminine. They are a small, memorable exception rather than a broken rule.",
+     "examples": [
+      "el problema — the problem",
+      "el sistema — the system",
+      "el programa — the programme"
+     ]
+    },
+    {
+     "episode": 28,
+     "heading": "Words ending -ive",
+     "text": "English -ive becomes -ivo or -iva depending on the gender of what it describes, joining the adjective agreement system.",
+     "examples": [
+      "adictivo — addictive",
+      "positivo — positive",
+      "creativa — creative (fem.)"
+     ]
+    },
+    {
+     "episode": 51,
+     "heading": "False friends",
+     "text": "A few transfers betray you. Words that look identical can carry a different meaning, so when a sentence stops making sense, suspect a false friend before doubting the grammar.",
+     "examples": [
+      "embarazada — pregnant, not embarrassed",
+      "realizar — to carry out, not to realise",
+      "actualmente — currently, not actually"
+     ]
+    }
+   ],
+   "vocab": [
+    "información — information",
+    "importante — important",
+    "probablemente — probably",
+    "el problema — the problem",
+    "tolerar — to tolerate",
+    "adictivo — addictive"
+   ]
+  },
+  {
+   "id": "spanish-sounds",
+   "branch": "sound",
+   "parent": null,
+   "title": "How Spanish sounds and spells",
+   "gist": "Spanish is pronounced exactly as written, so the spelling rules and the accent rules are the same single system.",
+   "layers": [
+    {
+     "episode": 6,
+     "heading": "Silent H, and V like B",
+     "text": "The letter h is always silent in Spanish. The letter v is pronounced close to an English b. Knowing this stops you hunting for words you have already heard but could not spell.",
+     "examples": [
+      "hablar — to speak (the h is silent)",
+      "vivir — to live (sounds like bibir)"
+     ]
+    },
+    {
+     "episode": 29,
+     "heading": "Add an e before sp- and st-",
+     "text": "English words beginning sp or st gain an e at the front in Spanish. When you suspect a word starts sp- or st-, think again and prefix the e.",
+     "examples": [
+      "special — especial",
+      "student — estudiante",
+      "strict — estricto",
+      "Spain — España"
+     ]
+    },
+    {
+     "episode": 67,
+     "heading": "The three accent rules",
+     "text": "Rule one: Spanish is spoken as it is written, so a letter pair always sounds the same. Rule two: if a word ends in a vowel, n or s, the stress falls on the second-to-last syllable. Rule three: if it ends in anything else, the stress falls on the last syllable. A written accent marks the exceptions — which is exactly why habló needs one and hablo does not.",
+     "examples": [
+      "hablamos — we speak (stress: -bla-)",
+      "hablar — to speak (stress: -blar)",
+      "habló — he spoke (accent breaks the rule)"
+     ]
+    }
+   ],
+   "vocab": [
+    "especial — special",
+    "estudiante — student",
+    "España — Spain",
+    "estricto — strict"
+   ]
+  },
+  {
+   "id": "thinking-method",
+   "branch": "structure",
+   "parent": null,
+   "title": "The thinking method itself",
+   "gist": "Never memorise a form you can derive. Every lesson hands you a rule you can run in both directions.",
+   "layers": [
+    {
+     "episode": 5,
+     "heading": "Deriving instead of recalling",
+     "text": "Rather than storing sentences, you store a small number of rules and run them at speed. When a word is missing, you reconstruct it from a pattern instead of freezing. Being roughly right is enough — a Spanish speaker will understand and correct you, and that correction is the lesson.",
+     "examples": [
+      "Intento hablar. — I try to speak."
+     ]
+    },
+    {
+     "episode": 9,
+     "heading": "Building long sentences early",
+     "text": "Two small words let you chain clauses long before you know much vocabulary: si for if, and que for that. Long sentences are not advanced — they are just short sentences glued together.",
+     "examples": [
+      "No sé si puedo. — I don't know if I can.",
+      "Sé que es importante. — I know that it's important."
+     ]
+    }
+   ],
+   "vocab": [
+    "intento — I try",
+    "si — if",
+    "que — that",
+    "no sé — I don't know"
+   ]
+  },
+  {
+   "id": "present-tense-endings",
+   "branch": "verbs-present",
+   "parent": null,
+   "title": "Verb groups and person endings",
+   "gist": "Every Spanish verb ends -ar, -er or -ir; strip that ending and the person endings do all the remaining work.",
+   "layers": [
+    {
+     "episode": 11,
+     "heading": "The three groups and -ar endings",
+     "text": "All Spanish infinitives end -ar, -er or -ir. Remove that ending to get the stem, then add the person ending. For -ar verbs: yo -o, tú -as, él/ella/usted -a, nosotros -amos, ellos/ustedes -an. The key vowel running through the whole -ar family is a.",
+     "examples": [
+      "hablar → hablo — I speak",
+      "habla — he/she/you (formal) speaks",
+      "hablas — you (informal) speak",
+      "hablan — they/you all speak"
+     ]
+    },
+    {
+     "episode": 12,
+     "heading": "-er and -ir endings",
+     "text": "For -er and -ir verbs the person endings are: yo -o, tú -es, él/ella/usted -e, ellos/ustedes -en. Note that -er and -ir verbs behave identically everywhere in the language except one place, which the next layer covers.",
+     "examples": [
+      "comer → como — I eat",
+      "come — he eats",
+      "comes — you eat",
+      "vivir → vivo — I live"
+     ]
+    },
+    {
+     "episode": 17,
+     "heading": "The we form for -ar verbs",
+     "text": "For the nosotros form of an -ar verb, replace -ar with -amos. The stress lands on that ending, which is why a stem vowel that normally splits stays intact here.",
+     "examples": [
+      "hablar → hablamos — we speak",
+      "tomar → tomamos — we take"
+     ]
+    },
+    {
+     "episode": 18,
+     "heading": "The we form for -er and -ir verbs",
+     "text": "This is the single place where -er and -ir part ways. Replace -er with -emos, and replace -ir with -imos. Everywhere else in the language, what applies to an -er verb applies to an -ir verb and vice versa.",
+     "examples": [
+      "comer → comemos — we eat",
+      "vivir → vivimos — we live",
+      "preferir → preferimos — we prefer",
+      "venir → venimos — we come"
+     ]
+    },
+    {
+     "episode": 19,
+     "heading": "Running the rule backwards",
+     "text": "Because the we form shows the verb family plainly and carries no split vowel, it is the best form to reverse-engineer from. Strip -amos, -emos or -imos, restore -ar, -er or -ir, and you have the infinitive — then you can generate every other person from it. This is not a second concept, just the same rule read right-to-left.",
+     "examples": [
+      "hablamos → hablar → habla — he speaks",
+      "venimos → venir — to come",
+      "vamos → ir — to go"
+     ]
+    }
+   ],
+   "vocab": [
+    "hablar — to speak",
+    "comer — to eat",
+    "vivir — to live",
+    "hablamos — we speak",
+    "comemos — we eat",
+    "vivimos — we live"
+   ]
+  },
+  {
+   "id": "stem-changes",
+   "branch": "verbs-present",
+   "parent": "present-tense-endings",
+   "title": "Vowel softening in the stem",
+   "gist": "When the stress falls on a stem e or o, it often splits into ie or ue — and relaxes back when the stress moves away.",
+   "layers": [
+    {
+     "episode": 15,
+     "heading": "e splits into ie",
+     "text": "In many verbs the stem e splits into ie precisely in the forms where you press on it verbally — the I, you, he and they forms. The infinitive keeps the plain e because the stress sits on the ending.",
+     "examples": [
+      "pensar → pienso — I think",
+      "perder → pierdo — I lose",
+      "entender → entiendo — I understand"
+     ]
+    },
+    {
+     "episode": 16,
+     "heading": "o splits into ue",
+     "text": "The same pressure splits a stem o into ue. You have already met this in puedo from poder. It does not happen in every verb — comer keeps its o — and no rule predicts which; the intuition builds with exposure.",
+     "examples": [
+      "poder → puedo — I can",
+      "dormir → duermo — I sleep",
+      "encontrar → encuentro — I find",
+      "mostrar → muestro — I show"
+     ]
+    },
+    {
+     "episode": 17,
+     "heading": "More splitting verbs",
+     "text": "The pattern keeps recurring as new verbs arrive, which is the point: you are not learning new verbs one at a time, you are applying one habit to more material.",
+     "examples": [
+      "colgar → cuelgo — I hang",
+      "cerrar → cierro — I close",
+      "querer → quiero — I want"
+     ]
+    },
+    {
+     "episode": 18,
+     "heading": "Why the we form never splits",
+     "text": "In the nosotros form the stress moves onto the -amos, -emos or -imos ending, so there is no pressure on the stem and the vowel stays whole. This is why preferimos has a plain e while prefiero splits.",
+     "examples": [
+      "prefiero → preferimos — I prefer → we prefer",
+      "puedo → podemos — I can → we can",
+      "duermo → dormimos — I sleep → we sleep"
+     ]
+    },
+    {
+     "episode": 66,
+     "heading": "Doler follows the same habit",
+     "text": "Doler splits its o to ue exactly like poder, so the pattern you learned early still pays off fifty lessons later.",
+     "examples": [
+      "Me duele. — It hurts me.",
+      "Me duele la pierna. — My leg hurts."
+     ]
+    }
+   ],
+   "vocab": [
+    "quiero — I want",
+    "puedo — I can",
+    "duermo — I sleep",
+    "pienso — I think",
+    "entiendo — I understand",
+    "me duele — it hurts me"
+   ]
+  },
+  {
+   "id": "core-irregulars",
+   "branch": "verbs-present",
+   "parent": "present-tense-endings",
+   "title": "The verbs that break the rules",
+   "gist": "A small set of high-frequency verbs are irregular — and they are irregular in patterned, learnable ways.",
+   "layers": [
+    {
+     "episode": 7,
+     "heading": "Voy a — going to",
+     "text": "Ir, to go, gives voy for I go. Followed by a and an infinitive it becomes the everyday way of talking about the future, exactly like English going to.",
+     "examples": [
+      "Voy a hablar. — I am going to speak.",
+      "Voy a comer. — I am going to eat."
+     ]
+    },
+    {
+     "episode": 8,
+     "heading": "Venir and debo",
+     "text": "Venir, to come, and deber, to owe or ought, join the small stock of verbs you use constantly. Debo means I should or I must.",
+     "examples": [
+      "Vengo. — I come.",
+      "Debo hablar. — I should speak.",
+      "¿Por qué? — Why?"
+     ]
+    },
+    {
+     "episode": 9,
+     "heading": "Saber — the shortened I form",
+     "text": "Saber, to know, has an unusually short I form: sé. Only saber and haber shorten like this, so once you have both there are no more surprises of this shape.",
+     "examples": [
+      "Sé — I know",
+      "No sé si puedo. — I don't know if I can."
+     ]
+    },
+    {
+     "episode": 10,
+     "heading": "Tener — to have",
+     "text": "Tener means to have in the sense of possessing. Its I form is tengo, and the stem e splits to ie in the other pressed forms.",
+     "examples": [
+      "tengo — I have",
+      "tiene — he has",
+      "tienen — they have"
+     ]
+    },
+    {
+     "episode": 13,
+     "heading": "Hacer, puedo, esperar",
+     "text": "Hacer, to do or make, gives hago. Puedo, I can, comes from poder. Esperar covers both waiting and hoping — one verb for two English ideas.",
+     "examples": [
+      "hago — I do/make",
+      "¿Qué haces? — What are you doing?",
+      "espero — I wait / I hope"
+     ]
+    },
+    {
+     "episode": 14,
+     "heading": "Poner and the -go I form",
+     "text": "Poner, to put, gives pongo. A cluster of common verbs take this -go ending in the I form only, which is worth recognising as a family rather than four separate oddities.",
+     "examples": [
+      "pongo — I put",
+      "tengo — I have",
+      "hago — I do",
+      "vengo — I come"
+     ]
+    },
+    {
+     "episode": 24,
+     "heading": "Dar — to give",
+     "text": "Dar, to give, has the irregular I form doy. It is one of only four verbs whose I form ends -oy.",
+     "examples": [
+      "doy — I give",
+      "Me doy cuenta. — I realise (lit. I give myself account)."
+     ]
+    },
+    {
+     "episode": 29,
+     "heading": "The four -oy verbs",
+     "text": "Exactly four Spanish verbs end their I form in -oy: soy, estoy, voy and doy. Once you have met all four, that irregularity is closed.",
+     "examples": [
+      "soy — I am (ser)",
+      "estoy — I am (estar)",
+      "voy — I go (ir)",
+      "doy — I give (dar)"
+     ]
+    }
+   ],
+   "vocab": [
+    "voy — I go",
+    "tengo — I have",
+    "sé — I know",
+    "hago — I do",
+    "pongo — I put",
+    "doy — I give",
+    "vengo — I come"
+   ]
+  },
+  {
+   "id": "noun-gender",
+   "branch": "nouns",
+   "parent": null,
+   "title": "Gender, articles and plurals",
+   "gist": "Endings tell you a noun's gender, and the article has to agree with it.",
+   "layers": [
+    {
+     "episode": 12,
+     "heading": "Spotting feminine nouns",
+     "text": "Nouns ending -a are usually feminine and take la; nouns ending -o are usually masculine and take el. Words ending -ción and -dad are reliably feminine. Greek-derived -ma words are the notable masculine exception.",
+     "examples": [
+      "la casa — the house",
+      "el auto — the car",
+      "la información — the information"
+     ]
+    },
+    {
+     "episode": 19,
+     "heading": "Reading gender from the sentence",
+     "text": "When a noun's ending is ambiguous, the words around it give it away. An article or an adjective agreeing nearby tells you the gender without a dictionary.",
+     "examples": [
+      "el problema grande — the big problem",
+      "la ciudad grande — the big city"
+     ]
+    },
+    {
+     "episode": 27,
+     "heading": "Making things plural",
+     "text": "Add -s after a vowel and -es after a consonant. The article pluralises too: la becomes las, and el becomes the less obvious los.",
+     "examples": [
+      "la casa → las casas — the houses",
+      "el auto → los autos — the cars",
+      "la ciudad → las ciudades — the cities"
+     ]
+    }
+   ],
+   "vocab": [
+    "el — the (masc.)",
+    "la — the (fem.)",
+    "los — the (masc. pl.)",
+    "las — the (fem. pl.)",
+    "la casa — the house",
+    "el auto — the car"
+   ]
+  },
+  {
+   "id": "adjective-agreement",
+   "branch": "nouns",
+   "parent": null,
+   "title": "Adjectives that agree",
+   "gist": "Describing words follow the noun and copy its gender and number.",
+   "layers": [
+    {
+     "episode": 27,
+     "heading": "Position and agreement",
+     "text": "The adjective normally sits after the noun, and it takes the noun's gender and number. Treat agreement as part of the word's job rather than an extra rule to remember.",
+     "examples": [
+      "la casa blanca — the white house",
+      "el auto rojo — the red car",
+      "las casas grandes — the big houses"
+     ]
+    },
+    {
+     "episode": 28,
+     "heading": "-ive words joining in",
+     "text": "English -ive words arrive as -ivo or -iva and then agree like any other adjective, so the transfer rule and the agreement rule combine.",
+     "examples": [
+      "un libro adictivo — an addictive book",
+      "una idea positiva — a positive idea"
+     ]
+    },
+    {
+     "episode": 68,
+     "heading": "How many, and quantity words",
+     "text": "Quantity words behave like adjectives and agree with what they count. Cuánto asks how much or how many and changes shape to match.",
+     "examples": [
+      "¿Cuántos autos? — How many cars?",
+      "¿Cuántas casas? — How many houses?",
+      "mucho — a lot",
+      "poco — a little"
+     ]
+    }
+   ],
+   "vocab": [
+    "grande — big",
+    "rojo — red",
+    "blanco — white",
+    "¿cuántos? — how many?",
+    "mucho — a lot"
+   ]
+  },
+  {
+   "id": "this-that",
+   "branch": "nouns",
+   "parent": "adjective-agreement",
+   "title": "This, that, these and those",
+   "gist": "Spanish points at things across three distances, not two.",
+   "layers": [
+    {
+     "episode": 44,
+     "heading": "Three degrees of distance",
+     "text": "Este is this, near you. Ese is that, near the listener. Aquel is that one over there, away from both. Each agrees in gender and number with the noun it points at.",
+     "examples": [
+      "este auto — this car",
+      "esta casa — this house",
+      "esos autos — those cars",
+      "aquella casa — that house over there"
+     ]
+    },
+    {
+     "episode": 68,
+     "heading": "Pointing without the noun",
+     "text": "You can drop the noun and let the pointing word stand alone, which is how you answer which one without repeating yourself.",
+     "examples": [
+      "Quiero este. — I want this one.",
+      "Esa es mía. — That one is mine."
+     ]
+    }
+   ],
+   "vocab": [
+    "este — this",
+    "esta — this (fem.)",
+    "ese — that",
+    "aquel — that over there"
+   ]
+  },
+  {
+   "id": "subject-pronouns",
+   "branch": "pronouns",
+   "parent": null,
+   "title": "Who is doing it",
+   "gist": "The verb ending already names the subject, so pronouns are for emphasis and for the formal register.",
+   "layers": [
+    {
+     "episode": 14,
+     "heading": "Yo, él, ella",
+     "text": "Because the ending identifies the person, subject pronouns are optional. You add yo, él or ella when you want contrast or clarity, not as a default.",
+     "examples": [
+      "Yo hablo, él no. — I speak, he doesn't.",
+      "Ella vive aquí. — She lives here."
+     ]
+    },
+    {
+     "episode": 22,
+     "heading": "The formal you",
+     "text": "Usted is the polite you, and crucially it takes the same ending as he and she. So one form covers three meanings, which is fewer endings to learn, not more.",
+     "examples": [
+      "Usted habla. — You (formal) speak.",
+      "habla — he/she/you (formal) speaks"
+     ]
+    },
+    {
+     "episode": 24,
+     "heading": "Ustedes for you all",
+     "text": "Ustedes addresses more than one person and shares its ending with they. Latin American Spanish uses it for every plural you, formal or not.",
+     "examples": [
+      "Ustedes hablan. — You all speak.",
+      "¿Ustedes vienen? — Are you all coming?"
+     ]
+    }
+   ],
+   "vocab": [
+    "yo — I",
+    "él — he",
+    "ella — she",
+    "usted — you (formal)",
+    "ustedes — you all"
+   ]
+  },
+  {
+   "id": "object-pronouns",
+   "branch": "pronouns",
+   "parent": null,
+   "title": "It, him, and to him",
+   "gist": "Spanish separates the thing acted on from the person it is done for — lo versus le.",
+   "layers": [
+    {
+     "episode": 11,
+     "heading": "Where it goes",
+     "text": "The word for it comes before the conjugated verb, not after it as in English. Lo stands for a masculine thing, la for a feminine one.",
+     "examples": [
+      "Lo tolero. — I tolerate it.",
+      "La veo. — I see her/it."
+     ]
+    },
+    {
+     "episode": 17,
+     "heading": "Plural objects",
+     "text": "Los and las cover them, matching the gender of what they replace, and sit in the same slot before the verb.",
+     "examples": [
+      "Los cuelgan. — They hang them.",
+      "Los cuelga. — She hangs them."
+     ]
+    },
+    {
+     "episode": 22,
+     "heading": "Him and them as objects",
+     "text": "The same set covers people as well as things, so lo can mean him and los can mean them. Context, not a new word, carries the difference.",
+     "examples": [
+      "Lo veo. — I see him.",
+      "Los veo. — I see them."
+     ]
+    },
+    {
+     "episode": 37,
+     "heading": "Lo versus le",
+     "text": "Lo is the direct object — the thing or person acted on. Le is the indirect object — the one the action is done to or for. English hides this distinction; Spanish marks it, and getting it right is what makes give it to him possible.",
+     "examples": [
+      "Lo veo. — I see him.",
+      "Le hablo. — I speak to him.",
+      "Le doy el libro. — I give him the book."
+     ]
+    },
+    {
+     "episode": 39,
+     "heading": "Stacking two pronouns",
+     "text": "When both an indirect and a direct pronoun appear, the indirect comes first. The mnemonic me lo di sounds like melody, which is the order to keep.",
+     "examples": [
+      "Me lo das. — You give it to me.",
+      "Te lo digo. — I tell it to you."
+     ]
+    },
+    {
+     "episode": 57,
+     "heading": "The many uses of lo",
+     "text": "Beyond meaning it, lo turns an adjective into an abstract noun and forms set phrases, so the same small word does several jobs.",
+     "examples": [
+      "lo importante — the important thing",
+      "lo mismo — the same thing",
+      "Lo sé. — I know (it)."
+     ]
+    }
+   ],
+   "vocab": [
+    "lo — it/him",
+    "la — it/her",
+    "los — them",
+    "le — to him/her",
+    "les — to them",
+    "lo importante — the important thing"
+   ]
+  },
+  {
+   "id": "le-becomes-se",
+   "branch": "pronouns",
+   "parent": "object-pronouns",
+   "title": "When le turns into se",
+   "gist": "Two l-pronouns will not sit together, so le and les change to se.",
+   "layers": [
+    {
+     "episode": 38,
+     "heading": "The collision rule",
+     "text": "When le or les would be followed directly by lo, la, los or las, the first one becomes se. It is a sound rule, not a meaning change — se here still means to him, to her or to them.",
+     "examples": [
+      "Se lo doy. — I give it to him.",
+      "Se las doy. — I give them to her."
+     ]
+    },
+    {
+     "episode": 62,
+     "heading": "Meeting it again in the past",
+     "text": "The same collision applies once you are working in the past tense, so the habit transfers without adjustment.",
+     "examples": [
+      "Se lo di. — I gave it to him.",
+      "Se lo dije. — I told it to him."
+     ]
+    }
+   ],
+   "vocab": [
+    "se lo doy — I give it to him",
+    "se lo di — I gave it to him"
+   ]
+  },
+  {
+   "id": "reflexives",
+   "branch": "pronouns",
+   "parent": "object-pronouns",
+   "title": "Doing it to yourself",
+   "gist": "A verb turns reflexive by pointing back at the doer, which changes its meaning in useful ways.",
+   "layers": [
+    {
+     "episode": 16,
+     "heading": "Me duermo",
+     "text": "Adding me before the verb points the action back at yourself and can shift the meaning: dormir is to sleep, but me duermo is I fall asleep.",
+     "examples": [
+      "Duermo. — I sleep.",
+      "Me duermo. — I fall asleep."
+     ]
+    },
+    {
+     "episode": 26,
+     "heading": "Me quedo, me llamo",
+     "text": "Reflexive versions of everyday verbs cover staying somewhere and being called something — both are among the first things you actually need to say.",
+     "examples": [
+      "Me quedo aquí. — I'm staying here.",
+      "Me llamo Kevin. — My name is Kevin."
+     ]
+    },
+    {
+     "episode": 41,
+     "heading": "Itself and se",
+     "text": "Se covers itself, himself, herself and themselves, and also builds impersonal statements where English would say one or you in general.",
+     "examples": [
+      "Se llama Ana. — Her name is Ana.",
+      "Se dice que… — It is said that…"
+     ]
+    },
+    {
+     "episode": 47,
+     "heading": "Reflexives in the past line",
+     "text": "The reflexive pronoun keeps its place in front of the verb when you move into the past, so nothing new has to be learned to talk about habits you used to have.",
+     "examples": [
+      "Me quedaba aquí. — I used to stay here.",
+      "Me llamaba Ana. — I was called Ana."
+     ]
+    }
+   ],
+   "vocab": [
+    "me quedo — I stay",
+    "me llamo — my name is",
+    "me duermo — I fall asleep",
+    "se llama — his/her name is"
+   ]
+  },
+  {
+   "id": "ser-vs-estar",
+   "branch": "ser-estar",
+   "parent": null,
+   "title": "Ser or estar",
+   "gist": "Two verbs for to be: one frames what something is, the other how it currently is.",
+   "layers": [
+    {
+     "episode": 29,
+     "heading": "The real distinction",
+     "text": "Ser covers identity and defining characteristics; estar covers states, conditions and location. Do not learn this as permanent versus temporary — that framing collapses in too many real cases. Both I forms end -oy: soy and estoy.",
+     "examples": [
+      "Soy estudiante. — I am a student.",
+      "Estoy cansado. — I am tired."
+     ]
+    },
+    {
+     "episode": 30,
+     "heading": "Estar in practice",
+     "text": "Estar handles how and where. Apart from the I form estoy, it follows the ordinary -ar endings, so estás, está, estamos and están all come free.",
+     "examples": [
+      "Estoy aquí. — I am here.",
+      "¿Dónde estás? — Where are you?",
+      "Está bien. — It's fine."
+     ]
+    },
+    {
+     "episode": 31,
+     "heading": "Ser in practice",
+     "text": "Ser handles what something fundamentally is: origin, profession, material, the time. Its forms are soy, eres, es, somos, son.",
+     "examples": [
+      "Es importante. — It is important.",
+      "Soy de España. — I am from Spain.",
+      "Son las tres. — It's three o'clock."
+     ]
+    },
+    {
+     "episode": 32,
+     "heading": "The same adjective, two meanings",
+     "text": "Because the two verbs frame differently, swapping them changes the meaning of the adjective rather than just the tone. This is the clearest proof that the distinction is about framing, not duration.",
+     "examples": [
+      "Es aburrido. — He is boring.",
+      "Está aburrido. — He is bored.",
+      "Es listo. — He is clever.",
+      "Está listo. — He is ready."
+     ]
+    },
+    {
+     "episode": 33,
+     "heading": "Settling the habit",
+     "text": "More paired examples turn the choice from a calculation into a reflex. When you hesitate, ask whether you are naming the thing or describing its current state.",
+     "examples": [
+      "Está rico. — It tastes delicious.",
+      "Es rico. — He is rich."
+     ]
+    }
+   ],
+   "vocab": [
+    "soy — I am (identity)",
+    "estoy — I am (state)",
+    "es — he/she/it is",
+    "está — he/she/it is (state)",
+    "somos — we are",
+    "estamos — we are"
+   ]
+  },
+  {
+   "id": "ing-forms",
+   "branch": "verbs-present",
+   "parent": null,
+   "title": "The -ing form",
+   "gist": "Spanish builds its -ing with -ando and -iendo, and uses it far less freely than English.",
+   "layers": [
+    {
+     "episode": 34,
+     "heading": "-ando and -iendo",
+     "text": "Take off -ar and add -ando; take off -er or -ir and add -iendo. Paired with estar it describes something happening right now.",
+     "examples": [
+      "hablar → hablando — speaking",
+      "comer → comiendo — eating",
+      "Estoy hablando. — I am speaking."
+     ]
+    },
+    {
+     "episode": 35,
+     "heading": "Being, leaving, buying",
+     "text": "Practice across common verbs shows where Spanish declines to use the -ing form: after a preposition, and where English uses it as a noun, Spanish uses the plain infinitive instead.",
+     "examples": [
+      "saliendo — leaving",
+      "comprando — buying",
+      "Sin hablar. — Without speaking."
+     ]
+    },
+    {
+     "episode": 52,
+     "heading": "Two ways to say I was doing",
+     "text": "You can say what was going on with estaba plus the -ing form, or with the past line on its own. Both are correct; the first foregrounds the action in progress.",
+     "examples": [
+      "Estaba hablando. — I was speaking.",
+      "Hablaba. — I was speaking / I used to speak."
+     ]
+    }
+   ],
+   "vocab": [
+    "hablando — speaking",
+    "comiendo — eating",
+    "saliendo — leaving",
+    "estoy hablando — I am speaking"
+   ]
+  },
+  {
+   "id": "future-with-going-to",
+   "branch": "verbs-future",
+   "parent": null,
+   "title": "Reaching the future without a tense",
+   "gist": "Present tense plus a time word, or voy a plus an infinitive, covers most future talk.",
+   "layers": [
+    {
+     "episode": 7,
+     "heading": "Voy a plus infinitive",
+     "text": "Voy a followed by an infinitive is the everyday future, mirroring English going to. It needs no new endings at all.",
+     "examples": [
+      "Voy a hablar. — I am going to speak.",
+      "Vamos a verla. — We are going to see her."
+     ]
+    },
+    {
+     "episode": 20,
+     "heading": "Present tense plus future context",
+     "text": "A time expression is enough to push the present tense into the future, exactly as English does with I see her tomorrow. Useful context words: mañana, más tarde, esta noche, pronto.",
+     "examples": [
+      "La veo más tarde. — I'm seeing her later.",
+      "Desayuno con ellos mañana. — I'm having breakfast with them tomorrow."
+     ]
+    }
+   ],
+   "vocab": [
+    "voy a — I'm going to",
+    "mañana — tomorrow",
+    "más tarde — later",
+    "esta noche — tonight",
+    "pronto — soon"
+   ]
+  },
+  {
+   "id": "future-tense",
+   "branch": "verbs-future",
+   "parent": "future-with-going-to",
+   "title": "The real future tense",
+   "gist": "Add the endings to the whole infinitive — nothing is stripped away first.",
+   "layers": [
+    {
+     "episode": 36,
+     "heading": "Endings on the infinitive",
+     "text": "Unusually, the future endings attach to the complete infinitive rather than to a stem: -é, -ás, -á, -emos, -án. Because nothing is removed, the verb stays recognisable.",
+     "examples": [
+      "hablar → hablaré — I will speak",
+      "comer → comeré — I will eat",
+      "hablaremos — we will speak"
+     ]
+    },
+    {
+     "episode": 37,
+     "heading": "Applying it to dar",
+     "text": "Once the pattern is fixed you generate every person for any verb without memorising a table.",
+     "examples": [
+      "daré — I will give",
+      "darás — you will give",
+      "daremos — we will give",
+      "darán — they will give"
+     ]
+    },
+    {
+     "episode": 41,
+     "heading": "Will and would side by side",
+     "text": "The conditional uses the same trick with -ía endings on the infinitive, so will and would are one pattern with two ending sets.",
+     "examples": [
+      "hablaré — I will speak",
+      "hablaría — I would speak"
+     ]
+    }
+   ],
+   "vocab": [
+    "hablaré — I will speak",
+    "daré — I will give",
+    "hablaría — I would speak"
+   ]
+  },
+  {
+   "id": "conditional",
+   "branch": "verbs-future",
+   "parent": "future-tense",
+   "title": "Would and should",
+   "gist": "The conditional is the future's twin: same base, different endings.",
+   "layers": [
+    {
+     "episode": 42,
+     "heading": "I would like, I could",
+     "text": "Querría and me gustaría both soften a request to I would like. Podría is I could. These are the politeness gears of the language.",
+     "examples": [
+      "Me gustaría hablar. — I would like to speak.",
+      "¿Podría ayudarme? — Could you help me?"
+     ]
+    },
+    {
+     "episode": 43,
+     "heading": "I would, I should",
+     "text": "The conditional endings -ía, -ías, -ía, -íamos, -ían go on the full infinitive. Debería is should, from deber.",
+     "examples": [
+      "hablaría — I would speak",
+      "debería hablar — I should speak",
+      "tendría — I would have"
+     ]
+    }
+   ],
+   "vocab": [
+    "me gustaría — I would like",
+    "podría — I could",
+    "debería — I should",
+    "querría — I would want"
+   ]
+  },
+  {
+   "id": "haber-perfect",
+   "branch": "verbs-perfect",
+   "parent": null,
+   "title": "Have done: haber and participles",
+   "gist": "Spanish has two verbs for have — tener for things, haber for things you have done.",
+   "layers": [
+    {
+     "episode": 21,
+     "heading": "The two haves",
+     "text": "Tener is for possession; haber is for the have of have eaten. Haber's forms are built from two sounds: the e sound gives he for I and hemos for we, and the a sound gives ha for he/she/you and han for they. Like saber, its I form shortens.",
+     "examples": [
+      "He terminado. — I have finished.",
+      "Hemos dormido. — We have slept.",
+      "Han bailado. — They have danced."
+     ]
+    },
+    {
+     "episode": 22,
+     "heading": "Reading a participle backwards",
+     "text": "A participle tells you its verb family, so you can reverse it into the infinitive and then generate every other form. Seeing terminado, the -ado tells you it is an -ar verb, giving terminar, and from there termino, terminas, termina, terminamos, terminan.",
+     "examples": [
+      "terminado → terminar — to finish",
+      "Lo he terminado. — I have finished it."
+     ]
+    },
+    {
+     "episode": 46,
+     "heading": "The participle endings",
+     "text": "For -ar verbs remove -ar and add -ado. For -er and -ir verbs remove the ending and add -ido. The useful check is: am I using haber and talking about the past? If so, this rule applies whatever form of haber you use.",
+     "examples": [
+      "hablar → hablado — spoken",
+      "comer → comido — eaten",
+      "vivir → vivido — lived"
+     ]
+    },
+    {
+     "episode": 54,
+     "heading": "Participles as describing words",
+     "text": "The same participle can act as an adjective, at which point it agrees in gender and number like any other describing word.",
+     "examples": [
+      "una puerta cerrada — a closed door",
+      "los libros vendidos — the sold books"
+     ]
+    },
+    {
+     "episode": 55,
+     "heading": "Should have, could have, and irregulars",
+     "text": "Combine the conditional of haber with a participle to get should have and could have. A handful of participles are irregular and simply have to be met: hecho, dicho, visto, puesto.",
+     "examples": [
+      "Habría podido salir. — I would have been able to go out.",
+      "Debería haber hablado. — I should have spoken.",
+      "hacer → hecho — done"
+     ]
+    }
+   ],
+   "vocab": [
+    "he — I have (done)",
+    "hemos — we have (done)",
+    "hablado — spoken",
+    "comido — eaten",
+    "hecho — done",
+    "dicho — said"
+   ]
+  },
+  {
+   "id": "past-line",
+   "branch": "verbs-past",
+   "parent": null,
+   "title": "The line in the past",
+   "gist": "The line is for what was going on, what used to happen, and the background of a story.",
+   "layers": [
+    {
+     "episode": 21,
+     "heading": "Line and dot, first sight",
+     "text": "English has three ways to look back: I ate, I was eating, I have eaten. Spanish sorts these into a dot for a completed point and a line for something extended or habitual. Naming the two shapes now makes the later machinery obvious.",
+     "examples": [
+      "I was eating — the line",
+      "I ate — the dot"
+     ]
+    },
+    {
+     "episode": 46,
+     "heading": "-ar endings",
+     "text": "For -ar verbs the line endings are -aba, -abas, -aba, -ábamos, -aban. It translates as both I was speaking and I used to speak.",
+     "examples": [
+      "hablaba — I was speaking / I used to speak",
+      "hablábamos — we used to speak",
+      "hablaban — they used to speak"
+     ]
+    },
+    {
+     "episode": 47,
+     "heading": "With reflexive verbs",
+     "text": "Reflexive pronouns keep their usual slot before the verb, so describing what you used to do to yourself needs no extra rule.",
+     "examples": [
+      "Me quedaba aquí. — I used to stay here.",
+      "Se llamaba Ana. — She was called Ana."
+     ]
+    },
+    {
+     "episode": 48,
+     "heading": "-er and -ir endings",
+     "text": "For -er and -ir verbs the line endings are -ía, -ías, -ía, -íamos, -ían. As everywhere except the present-tense we form, the two families behave identically.",
+     "examples": [
+      "comía — I was eating",
+      "vivía — I used to live",
+      "comíamos — we used to eat"
+     ]
+    },
+    {
+     "episode": 49,
+     "heading": "The line irregulars",
+     "text": "Only three verbs are irregular in the line, which makes this the most forgiving tense in the language: ser gives era, ir gives iba, and ver gives veía.",
+     "examples": [
+      "era — I/he was",
+      "iba — I/he was going",
+      "veía — I/he used to see",
+      "tenía — I had"
+     ]
+    },
+    {
+     "episode": 53,
+     "heading": "Could, had and would in the past",
+     "text": "The line carries the past sense of could, had and used to, so podía is I could in the sense of I was able to.",
+     "examples": [
+      "podía — I could / I was able to",
+      "tenía que — I had to",
+      "quería — I wanted"
+     ]
+    }
+   ],
+   "vocab": [
+    "hablaba — I was speaking",
+    "comía — I was eating",
+    "vivía — I used to live",
+    "era — I/he was",
+    "iba — I/he was going",
+    "tenía — I had",
+    "podía — I could"
+   ]
+  },
+  {
+   "id": "past-dot",
+   "branch": "verbs-past",
+   "parent": null,
+   "title": "The dot in the past",
+   "gist": "The dot is a single completed event — it happened, it finished, story moves on.",
+   "layers": [
+    {
+     "episode": 58,
+     "heading": "-ar verbs: é and ó",
+     "text": "For -ar verbs, remove -ar and add -é for I, or -ó for he/she/you formal. Watch the accent: hablo with no accent is I speak, while habló with the accent is he spoke. The written accent is doing real work here.",
+     "examples": [
+      "hablé — I spoke",
+      "habló — he/she/you (formal) spoke",
+      "Dejarlo así. — Leave it like that."
+     ]
+    },
+    {
+     "episode": 59,
+     "heading": "-er and -ir verbs",
+     "text": "For -er and -ir verbs, remove the ending and add -í for I, or -ió for he/she/you formal.",
+     "examples": [
+      "comí — I ate",
+      "comió — he ate",
+      "viví — I lived",
+      "salió — he left"
+     ]
+    },
+    {
+     "episode": 60,
+     "heading": "The we form of the dot",
+     "text": "For -ar verbs the we form is -amos, which is identical to the present tense, so context tells you which is meant. For -er and -ir verbs it is -imos.",
+     "examples": [
+      "hablamos — we spoke / we speak",
+      "comimos — we ate",
+      "vivimos — we lived / we live"
+     ]
+    },
+    {
+     "episode": 62,
+     "heading": "Gave, and se again",
+     "text": "Dar in the dot gives di for I gave and dio for he gave. Combining it with pronouns brings back the rule that le becomes se.",
+     "examples": [
+      "Se lo di. — I gave it to him.",
+      "dio — he gave"
+     ]
+    },
+    {
+     "episode": 64,
+     "heading": "You informal and they",
+     "text": "Completing the set: for -ar verbs, -aste for you informal and -aron for they. For -er and -ir verbs, -iste and -ieron.",
+     "examples": [
+      "hablaste — you spoke",
+      "hablaron — they spoke",
+      "comiste — you ate",
+      "comieron — they ate"
+     ]
+    }
+   ],
+   "vocab": [
+    "hablé — I spoke",
+    "habló — he spoke",
+    "comí — I ate",
+    "di — I gave",
+    "hablaste — you spoke",
+    "comieron — they ate"
+   ]
+  },
+  {
+   "id": "line-meets-dot",
+   "branch": "verbs-past",
+   "parent": "past-dot",
+   "title": "When the line meets the dot",
+   "gist": "One action was unfolding when another one landed — this is how stories get their shape.",
+   "layers": [
+    {
+     "episode": 61,
+     "heading": "Combining the two",
+     "text": "Put the line on the ongoing background and the dot on the completed event that interrupts it, joined by cuando. Choosing which verb gets which shape is the whole skill.",
+     "examples": [
+      "Me parecía bien pero cuando lo vi no me gustó. — It seemed good to me but when I saw it I didn't like it.",
+      "Estudiaba cuando llegaste. — I was studying when you arrived."
+     ]
+    }
+   ],
+   "vocab": [
+    "cuando — when",
+    "pero — but",
+    "lo vi — I saw it"
+   ]
+  },
+  {
+   "id": "prepositions",
+   "branch": "structure",
+   "parent": null,
+   "title": "With, for, to, of, from",
+   "gist": "A small set of prepositions carries most of the connective work in a sentence.",
+   "layers": [
+    {
+     "episode": 39,
+     "heading": "The core set",
+     "text": "Con is with, para is for, a is to. These attach to verbs in fixed ways that will not always match English, so learn the pairing along with the verb.",
+     "examples": [
+      "con — with",
+      "para — for",
+      "a — to",
+      "Voy con ella. — I'm going with her."
+     ]
+    },
+    {
+     "episode": 40,
+     "heading": "De and desde",
+     "text": "De covers of and from and forms possession. Desde is from in the sense of starting point, in space or time.",
+     "examples": [
+      "de — of/from",
+      "el libro de Ana — Ana's book",
+      "desde aquí — from here"
+     ]
+    },
+    {
+     "episode": 56,
+     "heading": "Who, that and relative clauses",
+     "text": "Que links clauses as who or that, and quien is used for people after a preposition. This is what lets one sentence carry two ideas.",
+     "examples": [
+      "el hombre que habla — the man who speaks",
+      "con quien hablo — with whom I speak"
+     ]
+    }
+   ],
+   "vocab": [
+    "con — with",
+    "para — for",
+    "a — to",
+    "de — of/from",
+    "desde — from",
+    "que — that/who"
+   ]
+  },
+  {
+   "id": "para-vs-por",
+   "branch": "structure",
+   "parent": "prepositions",
+   "title": "Para or por",
+   "gist": "Para points forward to a destination or purpose; por points at a cause, a route or an exchange.",
+   "layers": [
+    {
+     "episode": 50,
+     "heading": "The basic split",
+     "text": "Para looks ahead: a recipient, a deadline, a goal. Por looks at the reason behind something, the route through it, or the price paid.",
+     "examples": [
+      "Es para ti. — It's for you.",
+      "Gracias por todo. — Thanks for everything.",
+      "por la calle — along the street"
+     ]
+    },
+    {
+     "episode": 51,
+     "heading": "Harder cases and false friends",
+     "text": "Some pairings must simply be met, and a few English lookalikes will mislead you. When a phrase resists the rule, treat it as vocabulary.",
+     "examples": [
+      "por eso — that's why",
+      "para siempre — forever",
+      "por fin — finally"
+     ]
+    },
+    {
+     "episode": 52,
+     "heading": "Para as in order to",
+     "text": "Para plus an infinitive means in order to, which is how you attach a purpose to any action.",
+     "examples": [
+      "Estudio para aprender. — I study in order to learn.",
+      "para hablar — in order to speak"
+     ]
+    }
+   ],
+   "vocab": [
+    "para — for/in order to",
+    "por — for/because of",
+    "por eso — that's why",
+    "por fin — finally"
+   ]
+  },
+  {
+   "id": "questions-negation",
+   "branch": "structure",
+   "parent": null,
+   "title": "Asking and denying",
+   "gist": "No goes in front of the verb, and questions need no reordering at all.",
+   "layers": [
+    {
+     "episode": 8,
+     "heading": "Por qué and question words",
+     "text": "Question words open the sentence and the word order stays as a statement. Spanish marks the question with intonation and with an opening inverted mark in writing.",
+     "examples": [
+      "¿Por qué? — Why?",
+      "¿Qué quieres? — What do you want?",
+      "¿Dónde viven? — Where do they live?"
+     ]
+    },
+    {
+     "episode": 13,
+     "heading": "Qué and more question words",
+     "text": "Qué is what, cuándo when, cómo how, quién who. Each simply sits at the front.",
+     "examples": [
+      "¿Cuándo empiezas? — When do you start?",
+      "¿Cómo estás? — How are you?"
+     ]
+    },
+    {
+     "episode": 19,
+     "heading": "Negating with no",
+     "text": "Put no directly before the verb. Stacking negatives is normal and correct in Spanish rather than a mistake.",
+     "examples": [
+      "No vivo aquí. — I don't live here.",
+      "¿Por qué no las ves? — Why don't you see them?"
+     ]
+    },
+    {
+     "episode": 65,
+     "heading": "Nothing else, another time",
+     "text": "Set negative and quantity phrases arrive as ready-made blocks worth keeping whole.",
+     "examples": [
+      "nada más — nothing else",
+      "otra vez — another time",
+      "todo el mundo — everybody"
+     ]
+    }
+   ],
+   "vocab": [
+    "¿por qué? — why?",
+    "¿qué? — what?",
+    "¿dónde? — where?",
+    "¿cuándo? — when?",
+    "no — not",
+    "nada más — nothing else"
+   ]
+  },
+  {
+   "id": "gustar-verbs",
+   "branch": "expressions",
+   "parent": null,
+   "title": "Backwards verbs: liking and seeming",
+   "gist": "Spanish says it pleases me rather than I like it, so the thing becomes the subject.",
+   "layers": [
+    {
+     "episode": 42,
+     "heading": "To like, I like",
+     "text": "Gustar works backwards from English. Me gusta means it pleases me, so the verb agrees with the thing liked, not with you. Plural things take gustan.",
+     "examples": [
+      "Me gusta. — I like it.",
+      "Me gustan. — I like them.",
+      "Me gusta hablar. — I like speaking."
+     ]
+    },
+    {
+     "episode": 45,
+     "heading": "It interests, it seems, it appears",
+     "text": "A family of verbs shares this shape: interesar, parecer, apetecer. All use the it form with an indirect pronoun.",
+     "examples": [
+      "Me interesa. — It interests me.",
+      "Me parece bien. — It seems good to me."
+     ]
+    },
+    {
+     "episode": 63,
+     "heading": "To remember and to like in the past",
+     "text": "The same backwards shape holds in the past, and acordarse covers remembering. Because the thing is the subject, the verb takes the he/she/it form.",
+     "examples": [
+      "No me gustó. — I didn't like it.",
+      "Me acuerdo. — I remember."
+     ]
+    },
+    {
+     "episode": 66,
+     "heading": "And pain",
+     "text": "Doler joins the family: you do not hurt something, it hurts you. Its o splits to ue under pressure, like poder.",
+     "examples": [
+      "Me duele la pierna. — My leg hurts me.",
+      "el dolor — the pain"
+     ]
+    }
+   ],
+   "vocab": [
+    "me gusta — I like it",
+    "me gustan — I like them",
+    "me parece — it seems to me",
+    "me interesa — it interests me",
+    "me duele — it hurts me"
+   ]
+  },
+  {
+   "id": "everyday-verbs",
+   "branch": "expressions",
+   "parent": null,
+   "title": "Verbs you will use hourly",
+   "gist": "A rotating cast of high-frequency verbs, each introduced as a chance to rerun the endings rules.",
+   "layers": [
+    {
+     "episode": 15,
+     "heading": "Pasar, pensar, perder",
+     "text": "Pasar covers passing, happening and spending time. Pensar is to think, perder to lose — both split their e to ie under pressure.",
+     "examples": [
+      "¿Qué pasa? — What's happening?",
+      "Pienso que sí. — I think so.",
+      "Pierdo — I lose"
+     ]
+    },
+    {
+     "episode": 16,
+     "heading": "Empezar and comenzar",
+     "text": "Both mean to start. Comenzar is easier to remember from English commence and does not split, but empezar is the one you will hear more — and it splits its e to ie.",
+     "examples": [
+      "Empiezo — I start",
+      "¿Cuándo empiezas? — When are you starting?"
+     ]
+    },
+    {
+     "episode": 25,
+     "heading": "Cocinar, quedar and telling the time",
+     "text": "Quedar is unusually useful: to stay, to remain, to arrange to meet. Telling the time uses ser: son las tres.",
+     "examples": [
+      "Son las tres. — It's three o'clock.",
+      "Quedamos a las ocho. — Let's meet at eight."
+     ]
+    },
+    {
+     "episode": 26,
+     "heading": "Have to, and llamar",
+     "text": "Tengo que plus an infinitive is I have to. Hay que is the impersonal one has to. Llamar covers calling and, reflexively, being named.",
+     "examples": [
+      "Tengo que hablar. — I have to speak.",
+      "Hay que hacerlo. — It has to be done.",
+      "Me llamo Kevin. — My name is Kevin."
+     ]
+    },
+    {
+     "episode": 65,
+     "heading": "Everyday set phrases",
+     "text": "Fixed expressions and possessive words that resist analysis are best stored whole.",
+     "examples": [
+      "todo el mundo — everybody",
+      "otra vez — again",
+      "mi — my",
+      "tuyo — yours"
+     ]
+    }
+   ],
+   "vocab": [
+    "¿qué pasa? — what's happening?",
+    "empiezo — I start",
+    "tengo que — I have to",
+    "quedamos — we arrange to meet",
+    "son las tres — it's three o'clock"
+   ]
+  },
+  {
+   "id": "possession",
+   "branch": "expressions",
+   "parent": null,
+   "title": "Whose is it",
+   "gist": "Possession runs through de and a small set of agreeing words.",
+   "layers": [
+    {
+     "episode": 65,
+     "heading": "My, yours, his",
+     "text": "Mi, tu and su come before the noun and agree in number. The longer forms mío, tuyo and suyo stand alone or follow the noun.",
+     "examples": [
+      "mi casa — my house",
+      "mis casas — my houses",
+      "Es mío. — It's mine."
+     ]
+    },
+    {
+     "episode": 66,
+     "heading": "Possession and ownership",
+     "text": "De is the workhorse of possession, standing in for the English apostrophe-s, which Spanish does not have.",
+     "examples": [
+      "el libro de Ana — Ana's book",
+      "la casa de mi madre — my mother's house"
+     ]
+    }
+   ],
+   "vocab": [
+    "mi — my",
+    "tu — your",
+    "su — his/her/their",
+    "mío — mine",
+    "de — of"
+   ]
+  }
+ ]
+}
