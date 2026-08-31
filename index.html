@@ -39,8 +39,8 @@ button{cursor:pointer;background:none;border:0}
 .brand small{display:block;font-weight:450;font-size:11px;color:var(--faint);letter-spacing:.01em}
 
 .ep{display:flex;align-items:center;gap:12px;flex:1;min-width:320px}
-.ep-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.ep-num{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;color:var(--pine);min-width:2.2ch;text-align:right}
+.ep-lab{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;line-height:1.15;max-width:72px}
+.ep-num{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;color:var(--pine);min-width:4.5ch;text-align:left;white-space:nowrap}
 .slider{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:none;cursor:pointer}
 .slider::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--fill,20%),var(--line-2) var(--fill,20%))}
 .slider::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--fill,20%),var(--line-2) var(--fill,20%))}
@@ -260,8 +260,8 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .brand small{display:block;font-size:9px;line-height:1.1;letter-spacing:0;color:var(--faint);white-space:nowrap}
   .brand{font-size:14px;gap:8px}
   .tabs button{padding:6px 10px;font-size:12px}
-  .ep-lab{display:none}
-  .ep-num{font-size:20px;min-width:2.4ch;text-align:left}
+  .ep-lab{display:block;font-size:9px;max-width:58px}
+  .ep-num{font-size:20px;min-width:4.8ch;text-align:left}
   /* thumbs and steppers stay finger-sized */
   .stepper button{width:34px;height:34px}
   .slider::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8px}
@@ -284,8 +284,8 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
     <div class="brand"><span class="mk">↗</span><span>Transfer Map<small>Spanish study aid · taught by Language Transfer</small></span></div> <!-- Language Transfer attribution stays visible on the first page -->
 
     <div class="ep">
-      <span class="ep-lab">Episode</span>
-      <span class="ep-num" id="epNum">1</span>
+      <span class="ep-lab">Lesson<br>progress</span>
+      <span class="ep-num" id="epNum" aria-label="Current lesson">1 / 68</span>
       <div class="stepper"><button id="epPrev" aria-label="Previous episode">−</button><button id="epNext" aria-label="Next episode">+</button></div>
       <input class="slider" id="epRange" type="range" min="1" max="68" value="1" aria-label="Reveal concepts up to episode">
       <span class="count" id="epCount"></span>
@@ -968,7 +968,8 @@ function setEp(v,{redraw=true}={}){
   S.ep=Math.min(MAXEP,Math.max(1,+v||1));
   const r=$('#epRange'); r.value=S.ep;
   r.style.setProperty('--fill',((S.ep-1)/(MAXEP-1)*100)+'%');
-  $('#epNum').textContent=S.ep;
+  $('#epNum').textContent=`${S.ep} / ${MAXEP}`;
+  $('#epNum').setAttribute('aria-label',`Lesson ${S.ep} of ${MAXEP}`);
   const live=liveTopics();
   $('#epCount').textContent=`${live.length} concepts · ${live.reduce((n,t)=>n+visibleLayers(t).length,0)} layers`;
   if(redraw){
