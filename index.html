@@ -107,6 +107,11 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .tools button:hover{background:var(--pine-2)}
 .tools .z{align-self:center;font-size:11px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 .hintbar{position:absolute;left:14px;bottom:16px;font-size:11px;color:var(--faint);z-index:6;background:#f6f4eecc;padding:4px 8px;border-radius:7px;backdrop-filter:blur(3px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;
+  max-width:min(88vw,460px);background:var(--ink);color:#f4f3ec;font-size:13px;
+  padding:11px 16px;border-radius:11px;box-shadow:0 12px 34px #17251f38;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- inspector ---------- */
 .side{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:22px 22px 34px}
@@ -290,12 +295,13 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
       <div class="canvas" id="canvas">
         <svg class="wires" id="wires" aria-hidden="true"></svg>
       </div>
-      <div class="hintbar">Drag to pan · scroll to zoom · double-click to fit</div>
+      <div class="hintbar">Drag to pan · scroll or pinch to zoom · ⤢ fits the chart · ↧ saves a PNG</div>
       <div class="tools">
-        <button id="zOut" aria-label="Zoom out">−</button>
+        <button id="zOut" aria-label="Zoom out" title="Zoom out">−</button>
         <span class="z" id="zVal">100%</span>
-        <button id="zIn" aria-label="Zoom in">+</button>
-        <button id="zFit" aria-label="Fit to view">⤢</button>
+        <button id="zIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zFit" aria-label="Fit the whole chart in view" title="Fit whole chart (F)">⤢</button>
+        <button id="zPng" aria-label="Export the map as a PNG image" title="Export PNG">↧</button>
       </div>
     </div>
 
@@ -400,6 +406,9 @@ const BRANCHES = [
 ];
 const BR = Object.fromEntries(BRANCHES.map(b=>[b.id,b]));
 let TOPICS = [], LESSONS = [], MAXEP = 68;
+/* geometry captured on every rebuild, so PNG export can redraw the map exactly */
+let LAYOUT = null;
+const WIRELOG = [];
 
 /* ============================== state ============================== */
 const S = {ep:1, filter:'all', sel:null, scale:1, x:0, y:0, view:'map', collapsed:{}};
@@ -425,6 +434,7 @@ function buildMap(){
   const canvas=$('#canvas'), wires=$('#wires');
   canvas.querySelectorAll('.hub,.bnode,.leaf').forEach(n=>n.remove());
   wires.innerHTML='';
+  WIRELOG.length=0;
 
   const live = liveTopics();
   const groups = BRANCHES
@@ -560,9 +570,11 @@ function buildMap(){
   const wire=(x1,y1,x2,y2,cls)=>{
     const dx=Math.max(30,Math.abs(x2-x1)*.48);
     const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-    p.setAttribute('d',`M${x1} ${y1} C${x1+(x2>x1?dx:-dx)} ${y1} ${x2+(x2>x1?-dx:dx)} ${y2} ${x2} ${y2}`);
+    const c1x=x1+(x2>x1?dx:-dx), c2x=x2+(x2>x1?-dx:dx);
+    p.setAttribute('d',`M${x1} ${y1} C${c1x} ${y1} ${c2x} ${y2} ${x2} ${y2}`);
     if(cls) p.setAttribute('class',cls);
     wires.appendChild(p);
+    WIRELOG.push({x1,y1,c1x,c2x,x2,y2,cls:cls||''});
   };
 
   const placeCol=(col,isL,depthIdx)=>{
@@ -607,6 +619,20 @@ function buildMap(){
   leftCols.forEach((c,i)=>placeCol(c,true,i));
   rightCols.forEach((c,i)=>placeCol(c,false,i));
 
+  /* record the finished geometry so PNG export can redraw it on a canvas
+     (drawing by hand avoids foreignObject taint and webfont embedding) */
+  LAYOUT={W,H,wires:WIRELOG.slice(),
+    hub:{x:hubLeft,y:hubY,w:hub.offsetWidth,h:hub.offsetHeight},
+    heads:groups.map(g=>({x:parseFloat(g.head.style.left),y:parseFloat(g.head.style.top),
+      w:g.head.offsetWidth,h:g.head.offsetHeight,color:g.b.color,
+      title:g.b.name,blurb:g.b.blurb,
+      tally:g.head.querySelector('.tally').textContent,folded:g.folded})),
+    leaves:groups.flatMap(g=>g.rows.map(r=>({x:parseFloat(r.el.style.left),y:parseFloat(r.el.style.top),
+      w:r.el.offsetWidth,h:r.el.offsetHeight,color:g.b.color,depth:r.depth,
+      title:r.t.title,gist:r.el.querySelector('.lg').textContent,
+      eps:r.el.querySelector('.eps').textContent,
+      grow:(r.el.querySelector('.grow')||{}).textContent||''})))};
+
   canvas.dataset.w=W; canvas.dataset.h=H;
 }
 
@@ -622,13 +648,20 @@ function zoomTo(next,cx,cy){
   S.x = px-(px-S.x)*(k/S.scale); S.y = py-(py-S.y)*(k/S.scale);
   S.scale=k; applyView();
 }
+/* fitAll: show the entire chart, whatever that costs in scale.
+   fitReadable: used on load — never shrink below legibility, pan instead. */
+function fitAll(){
+  const st=$('#stage').getBoundingClientRect(), c=$('#canvas');
+  const w=+c.dataset.w||1200, h=+c.dataset.h||700;
+  S.scale=Math.max(.12,Math.min(1.6,Math.min((st.width-32)/w,(st.height-32)/h)));
+  S.x=(st.width-w*S.scale)/2; S.y=(st.height-h*S.scale)/2;
+  applyView();
+}
 function fit(){
   const st=$('#stage').getBoundingClientRect(), c=$('#canvas');
   const w=+c.dataset.w||1200, h=+c.dataset.h||700;
   const raw=Math.min((st.width-36)/w,(st.height-36)/h);
-  /* never shrink past readability — pan instead */
   S.scale=Math.min(1.05,Math.max(.62,raw));
-  /* centre on the hub rather than the whole bounding box */
   const hub=$('#canvas .hub');
   if(hub){
     const hx=parseFloat(hub.style.left)+hub.offsetWidth/2;
@@ -638,6 +671,146 @@ function fit(){
     S.x=(st.width-w*S.scale)/2; S.y=(st.height-h*S.scale)/2;
   }
   applyView();
+}
+/* ============================== PNG export ==============================
+   Redraws the captured LAYOUT onto a 2x canvas. Hand-drawing rather than
+   serialising the DOM keeps the canvas untainted (no foreignObject) and
+   avoids having to embed webfonts. */
+function roundRect(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+function wrapText(c,text,x,y,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/).filter(Boolean);
+  const lines=[]; let line='';
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(c.measureText(t).width>maxW && line){ lines.push(line); line=w; }
+    else line=t;
+  }
+  if(line) lines.push(line);
+  const kept=maxLines?lines.slice(0,maxLines):lines;
+  /* if anything was dropped, mark the last kept line so truncation is visible */
+  if(maxLines && lines.length>maxLines && kept.length){
+    let last=kept[kept.length-1];
+    while(c.measureText(last+'…').width>maxW && last.length>1) last=last.slice(0,-1);
+    kept[kept.length-1]=last.replace(/[\s,;:.]+$/,'')+'…';
+  }
+  kept.forEach((l,i)=>c.fillText(l,x,y+i*lh));
+  return kept.length;
+}
+async function exportPNG(){
+  if(!LAYOUT){ toast('Open the map first'); return; }
+  const btn=$('#zPng'); btn.disabled=true; btn.textContent='…';
+  try{
+    const cssVal=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const INK=cssVal('--ink')||'#161c1a', MUT=cssVal('--muted')||'#6d7a75',
+          FAINT=cssVal('--faint')||'#98a49f', PAPER=cssVal('--paper')||'#f6f4ee',
+          PANEL=cssVal('--panel')||'#fffdf7', LINE=cssVal('--line')||'#e1e0d5',
+          LINE2=cssVal('--line-2')||'#cfd2c8', PINE=cssVal('--pine')||'#1c5c4e';
+    const solve=v=>{ /* turn var(--x) into a real colour */
+      const m=/^var\((--[\w-]+)\)$/.exec(v||''); return m?(cssVal(m[1])||'#888'):(v||'#888'); };
+
+    const PAD=52, HEAD=104, FOOT=44, R=2;         // R = device pixel ratio
+    const W=LAYOUT.W+PAD*2, H=LAYOUT.H+PAD*2+HEAD+FOOT;
+    const cv=document.createElement('canvas');
+    cv.width=W*R; cv.height=H*R;
+    const c=cv.getContext('2d');
+    c.scale(R,R);
+    c.textBaseline='top';
+    const SANS='Inter,system-ui,-apple-system,"Segoe UI",sans-serif';
+    const SERIF='Fraunces,Georgia,serif';
+
+    c.fillStyle=PAPER; c.fillRect(0,0,W,H);
+
+    /* header */
+    c.fillStyle=PINE; c.font=`500 30px ${SERIF}`;
+    c.fillText('Transfer Map — Spanish',PAD,34);
+    c.fillStyle=MUT; c.font=`400 14px ${SANS}`;
+    const live=liveTopics(), layers=live.reduce((n,t)=>n+visibleLayers(t).length,0);
+    const filt=S.filter==='all'?'all branches':(BR[S.filter]?.name||S.filter);
+    c.fillText(`Episode 1–${S.ep} · ${live.length} concepts · ${layers} layers · ${filt}`,PAD,72);
+
+    const ox=PAD, oy=PAD+HEAD;
+
+    /* wires first, so cards sit on top */
+    LAYOUT.wires.forEach(w=>{
+      c.strokeStyle = w.cls==='trunk' ? '#c6c9bd' : (w.cls==='dim' ? '#e6e5da' : LINE2);
+      c.lineWidth   = w.cls==='trunk' ? 2.4 : 1.6;
+      c.lineCap='round';
+      c.beginPath();
+      c.moveTo(ox+w.x1,oy+w.y1);
+      c.bezierCurveTo(ox+w.c1x,oy+w.y1,ox+w.c2x,oy+w.y2,ox+w.x2,oy+w.y2);
+      c.stroke();
+    });
+
+    /* hub */
+    const hb=LAYOUT.hub;
+    c.fillStyle=PINE; roundRect(c,ox+hb.x,oy+hb.y,hb.w,hb.h,16); c.fill();
+    c.fillStyle='#fff'; c.font=`400 20px ${SERIF}`; c.textAlign='center';
+    c.fillText('Spanish',ox+hb.x+hb.w/2,oy+hb.y+16);
+    c.fillStyle='#a9cec1'; c.font=`700 10px ${SANS}`;
+    c.fillText('LANGUAGE TRANSFER',ox+hb.x+hb.w/2,oy+hb.y+46);
+    c.textAlign='left';
+
+    const card=(b,{title,sub,meta,tf,sf,mf,tc,sc,mc,accent,subLines})=>{
+      c.fillStyle=PANEL; roundRect(c,ox+b.x,oy+b.y,b.w,b.h,12); c.fill();
+      c.strokeStyle=LINE; c.lineWidth=1; c.stroke();
+      /* accent rail on the left edge, clipped to the rounded corner */
+      c.save(); roundRect(c,ox+b.x,oy+b.y,b.w,b.h,12); c.clip();
+      c.fillStyle=accent; c.fillRect(ox+b.x,oy+b.y,4,b.h); c.restore();
+      const tx=ox+b.x+14, maxW=b.w-30, bottom=oy+b.y+b.h;
+      let y=oy+b.y+10;
+      c.fillStyle=tc; c.font=tf;
+      y+=wrapText(c,title,tx,y,maxW,19,2)*19-2;
+      if(sub){
+        c.fillStyle=sc; c.font=sf;
+        /* only draw as many gist lines as the measured card actually has room for */
+        const room=Math.max(1,Math.floor((bottom-14-(y+2))/15));
+        y+=wrapText(c,sub,tx,y+2,maxW,15,Math.min(subLines||3,room))*15;
+      }
+      if(meta){ c.fillStyle=mc; c.font=mf; c.fillText(meta,tx,Math.min(y+4,bottom-14)); }
+    };
+
+    LAYOUT.heads.forEach(h=>{
+      const a=solve(h.color);
+      card(h,{title:h.title, sub:h.blurb, meta:(h.folded?'▸ ':'')+h.tally.toUpperCase(),
+        tf:`500 16px ${SERIF}`, sf:`400 11.5px ${SANS}`, mf:`700 10px ${SANS}`,
+        tc:INK, sc:MUT, mc:a, accent:a});
+    });
+    LAYOUT.leaves.forEach(l=>{
+      const a=solve(l.color);
+      card(l,{title:l.title, sub:l.gist, meta:(l.eps+(l.grow?'  ·  '+l.grow.toUpperCase():'')),
+        tf:`600 13px ${SANS}`, sf:`400 11.5px ${SANS}`, mf:`400 10.5px ${SANS}`,
+        tc:INK, sc:MUT, mc:FAINT, accent:a});
+    });
+
+    /* footer credit — the material is not mine, so it travels with the image */
+    c.fillStyle=FAINT; c.font=`400 12px ${SANS}`;
+    c.fillText('Material taught by Language Transfer (languagetransfer.org) · notes from languagetransfertribute.com',PAD,H-FOOT+8);
+
+    const name=`transfer-map-ep${String(S.ep).padStart(2,'0')}${S.filter!=='all'?'-'+S.filter:''}.png`;
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(!blob) throw new Error('canvas produced no image');
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast(`Saved ${name}`);
+  }catch(err){
+    toast('Export failed: '+err.message);
+  }finally{
+    btn.disabled=false; btn.textContent='↧';
+  }
+}
+let toastT;
+function toast(msg){
+  let el=$('#toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); }
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2600);
 }
 function centerOn(id){
   const el=$(`.leaf[data-id="${id}"]`); if(!el) return;
@@ -830,7 +1003,8 @@ function wireUI(){
   $('#tabAbout').onclick=()=>setView('about');
   $('#zIn').onclick=()=>zoomTo(S.scale*1.2);
   $('#zOut').onclick=()=>zoomTo(S.scale/1.2);
-  $('#zFit').onclick=fit;
+  $('#zFit').onclick=fitAll;
+  $('#zPng').onclick=exportPNG;
 
   const stage=$('#stage');
   stage.addEventListener('wheel',e=>{
@@ -838,7 +1012,7 @@ function wireUI(){
     const r=stage.getBoundingClientRect();
     zoomTo(S.scale*(e.deltaY<0?1.1:1/1.1), e.clientX-r.left, e.clientY-r.top);
   },{passive:false});
-  stage.addEventListener('dblclick',fit);
+  stage.addEventListener('dblclick',fitAll);
 
   /* ---- pan, and true two-finger pinch zoom ---- */
   const pts=new Map();          // active pointers on the stage
@@ -905,7 +1079,8 @@ function wireUI(){
     if(/input|select|textarea/i.test(e.target.tagName)) return;
     if(e.key==='ArrowRight') setEp(S.ep+1);
     if(e.key==='ArrowLeft') setEp(S.ep-1);
-    if(e.key==='f') fit();
+    if(e.key==='f') fitAll();
+    if(e.key==='e' && S.view==='map') exportPNG();
   });
   let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==='map'){buildMap();applyView()}},160)});
   wireSheet();
@@ -925,33 +1100,67 @@ function snapSheet(vh){
   setSheet(SNAPS.reduce((b,s)=>Math.abs(s-vh)<Math.abs(b-vh)?s:b,SNAPS[0]));
 }
 function wireSheet(){
-  const grip=$('#grip'), side=$('#side');
+  const grip=$('#grip'), side=$('#side'), body=$('#sheetBody');
   let g=null;
-  grip.addEventListener('pointerdown',e=>{
-    g={y:e.clientY, h:side.getBoundingClientRect().height, moved:false};
+
+  const start=(e,from)=>{
+    g={y:e.clientY, h:side.getBoundingClientRect().height, moved:false, from,
+       t0:Date.now(), lastY:e.clientY, v:0};
     side.classList.add('dragging');
-    try{ grip.setPointerCapture(e.pointerId); }catch(_){}
-  });
-  grip.addEventListener('pointermove',e=>{
+  };
+  const move=e=>{
     if(!g) return;
     const dy=g.y-e.clientY;
     if(Math.abs(dy)>4) g.moved=true;
+    g.v=e.clientY-g.lastY; g.lastY=e.clientY;      // for flick detection
     setSheet((g.h+dy)/innerHeight*100,{animate:false});
-  });
-  const done=e=>{
+  };
+  const end=()=>{
     if(!g) return;
     side.classList.remove('dragging');
-    if(!g.moved){
-      /* a tap cycles peek -> half -> full -> peek */
+    const flick=Math.abs(g.v)>7 && Date.now()-g.t0<500;
+    if(!g.moved && g.from==='grip'){
+      /* a tap on the handle cycles peek -> half -> full */
       const cur=S.sheet||46;
       const i=SNAPS.findIndex(s=>Math.abs(s-cur)<6);
       snapSheet(SNAPS[(i+1)%SNAPS.length] ?? SNAPS[1]);
-    }else{
+    }else if(flick){
+      /* a hard flick goes all the way, as you'd expect from a native sheet */
+      setSheet(g.v<0 ? SNAPS[SNAPS.length-1] : SNAPS[0]);
+    }else if(g.moved){
       snapSheet(S.sheet);
     }
     g=null;
   };
-  ['pointerup','pointercancel'].forEach(t=>grip.addEventListener(t,done));
+
+  grip.addEventListener('pointerdown',e=>{
+    start(e,'grip');
+    try{ grip.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  grip.addEventListener('pointermove',move);
+  ['pointerup','pointercancel'].forEach(t=>grip.addEventListener(t,end));
+
+  /* dragging the card body also resizes the sheet — but only from the top of
+     the scroll, otherwise it would hijack normal reading */
+  let armed=false;
+  body.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse') return;               // desktop keeps plain scrolling
+    if(e.target.closest('a,button')) return;
+    armed = body.scrollTop<=0;
+    if(armed) start(e,'body');
+  });
+  body.addEventListener('pointermove',e=>{
+    if(!g||g.from!=='body') return;
+    const pullingDown=e.clientY>g.y;
+    /* at the top of the scroll, a downward pull shrinks the sheet;
+       an upward pull only grows it if there is room left */
+    if(pullingDown || S.sheet<SNAPS[SNAPS.length-1]-1){
+      e.preventDefault();
+      move(e);
+    }
+  },{passive:false});
+  ['pointerup','pointercancel'].forEach(t=>body.addEventListener(t,()=>{ if(g&&g.from==='body') end(); }));
+
   /* opening a concept on mobile lifts the sheet to a readable height */
   window.__liftSheet=()=>{ if(innerWidth<=1080 && (S.sheet||0)<40) snapSheet(46); };
 }
