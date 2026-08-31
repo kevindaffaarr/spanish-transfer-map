@@ -255,7 +255,9 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .body.reading .tools{opacity:0;transform:translateY(-10px);pointer-events:none}
 }
 @media(max-width:620px){
-  .brand small{display:none}
+  /* Keep attribution visible on the first mobile screen too. The previous
+     display:none hid the entire subtitle, including Language Transfer. */
+  .brand small{display:block;font-size:9px;line-height:1.1;letter-spacing:0;color:var(--faint);white-space:nowrap}
   .brand{font-size:14px;gap:8px}
   .tabs button{padding:6px 10px;font-size:12px}
   .ep-lab{display:none}
