@@ -1,6 +1,6 @@
 {
-  "name": "Transfer Map — Spanish",
-  "short_name": "Transfer Map",
+  "name": "Spanish Map",
+  "short_name": "Spanish Map",
   "description": "A mind map for reviewing the Language Transfer Spanish course. Concepts gain layers as episodes progress.",
   "start_url": "./?src=pwa",
   "scope": "./",

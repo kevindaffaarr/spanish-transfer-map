@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Transfer Map — Spanish, the thinking method</title>
+<title>Spanish Map — Language Transfer study aid</title>
 <meta name="description" content="A mind map for reviewing the Language Transfer Spanish course. Concepts gain layers as episodes progress.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c5c4e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Transfer Map">
+<meta name="apple-mobile-web-app-title" content="Spanish Map">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,7 +281,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
 <div class="shell">
 
   <header class="bar">
-    <div class="brand"><span class="mk">↗</span><span>Transfer Map<small>Spanish study aid · taught by Language Transfer</small></span></div> <!-- Language Transfer attribution stays visible on the first page -->
+    <div class="brand"><span class="mk">↗</span><span>Spanish Map<small>Language Transfer study aid</small></span></div> <!-- Language Transfer attribution stays visible on the first page -->
 
     <div class="ep">
       <span class="ep-lab">Lesson<br>progress</span>
@@ -737,7 +737,7 @@ async function exportPNG(){
 
     /* header */
     c.fillStyle=PINE; c.font=`500 30px ${SERIF}`;
-    c.fillText('Transfer Map — Spanish',PAD,34);
+    c.fillText('Spanish Map',PAD,34);
     c.fillStyle=MUT; c.font=`400 14px ${SANS}`;
     const live=liveTopics(), layers=live.reduce((n,t)=>n+visibleLayers(t).length,0);
     const filt=S.filter==='all'?'all branches':(BR[S.filter]?.name||S.filter);
@@ -801,7 +801,7 @@ async function exportPNG(){
     c.fillStyle=FAINT; c.font=`400 12px ${SANS}`;
     c.fillText('Material taught by Language Transfer (languagetransfer.org) · notes from languagetransfertribute.com',PAD,H-FOOT+8);
 
-    const name=`transfer-map-ep${String(S.ep).padStart(2,'0')}${S.filter!=='all'?'-'+S.filter:''}.png`;
+    const name=`spanish-map-lesson${String(S.ep).padStart(2,'0')}${S.filter!=='all'?'-'+S.filter:''}.png`;
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     if(!blob) throw new Error('canvas produced no image');
     const url=URL.createObjectURL(blob);

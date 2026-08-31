@@ -1,4 +1,4 @@
-# Transfer Map — Spanish (Language Transfer)
+# Spanish Map (Language Transfer)
 
 A read-only, interactive mind map for reviewing the **Language Transfer** Spanish
 course (the Thinking Method, by Mihalis Eleftheriou). Built for getting back in
