@@ -1026,13 +1026,22 @@ function wireUI(){
 
   /* ---- pan, and true two-finger pinch zoom ---- */
   const pts=new Map();          // active pointers on the stage
-  let drag=null, pinch=null;
+  let drag=null, pinch=null, suppressClickUntil=0;
+  const isTool=e=>e.target.closest('.tools button');
+
+  /* A card tap keeps its normal select/collapse action. A card drag becomes
+     a canvas pan, and the synthetic click released after that drag is muted. */
+  document.addEventListener('click',e=>{
+    if(performance.now()<suppressClickUntil){
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  },true);
 
   const mid=()=>{ const a=[...pts.values()]; return {x:(a[0].x+a[1].x)/2, y:(a[0].y+a[1].y)/2}; };
   const dist=()=>{ const a=[...pts.values()]; return Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); };
 
   stage.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.leaf,.bnode,.tools button')) return;
+    if(isTool(e)) return;
     const r=stage.getBoundingClientRect();
     pts.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
     /* capture is a nicety; never let it abort gesture setup */
@@ -1047,12 +1056,24 @@ function wireUI(){
              cx:(m.x-S.x)/S.scale, cy:(m.y-S.y)/S.scale};
       stage.classList.remove('grabbing');
     }else if(pts.size===1){
-      drag={sx:e.clientX,sy:e.clientY,x:S.x,y:S.y};
+      const fromCard=!!e.target.closest('.leaf,.bnode');
+      drag={sx:e.clientX,sy:e.clientY,x:S.x,y:S.y,fromCard,moved:false};
       stage.classList.add('grabbing');
     }
   });
 
+  const panThreshold=6; // pixels before a card touch becomes a pan
+  function cardPanStarted(e){
+    if(!drag || !drag.fromCard || drag.moved) return;
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>=panThreshold){
+      drag.moved=true;
+      suppressClickUntil=performance.now()+450;
+      e.preventDefault();
+    }
+  }
+
   stage.addEventListener('pointermove',e=>{
+    cardPanStarted(e);
     const r=stage.getBoundingClientRect();
     if(pts.has(e.pointerId)) pts.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
 
