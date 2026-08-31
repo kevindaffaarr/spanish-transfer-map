@@ -50,6 +50,13 @@ async def main(url, jsfile, w=390, h=844):
                    deviceScaleFactor=2, mobile=True)
         await send("Emulation.setTouchEmulationEnabled", enabled=True, maxTouchPoints=5)
         await send("Emulation.setEmitTouchEventsForMouse", enabled=True, configuration="mobile")
+        # start from a clean slate: persisted state must not leak between tests
+        try:
+            await send("Storage.clearDataForOrigin",
+                       origin=url.split('/')[0] + '//' + url.split('/')[2],
+                       storageTypes="local_storage,service_workers,cache_storage")
+        except Exception:
+            pass
         await send("Page.navigate", url=url)
         await asyncio.sleep(3.2)
 

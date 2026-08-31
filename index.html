@@ -245,6 +245,14 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .ep{order:4;flex:1 1 100%;min-width:0;gap:9px}
   .ep .slider{min-width:0}
   .count{display:none}
+  /* the drawer owns the bottom of the screen, so the map tools move to the
+     top-right of the stage and sit above it */
+  .tools{top:12px;right:12px;bottom:auto;z-index:45;
+    transition:opacity .22s,transform .22s}
+  /* opened past halfway the sheet covers the map entirely, so its controls go
+     away rather than floating over the text — collapsing the sheet restores
+     them, and the handle is right there */
+  .body.reading .tools{opacity:0;transform:translateY(-10px);pointer-events:none}
 }
 @media(max-width:620px){
   .brand small{display:none}
@@ -1094,6 +1102,8 @@ function setSheet(vh,{animate=true}={}){
   if(!animate) side.classList.add('dragging');
   side.style.setProperty('--sheet',S.sheet+'vh');
   if(!animate) requestAnimationFrame(()=>side.classList.remove('dragging'));
+  /* past halfway the map is mostly covered, so hide its controls */
+  $('#mapView').classList.toggle('reading', S.sheet>58);
   const st=store.get(); st.sheet=S.sheet; store.set(st);
 }
 function snapSheet(vh){
@@ -1174,7 +1184,9 @@ async function boot(){
   wireUI();
   const st=store.get();
   S.collapsed=(st.collapsed && typeof st.collapsed==='object')?st.collapsed:{};
-  if(innerWidth<=1080) setSheet(st.sheet||16,{animate:false});
+  /* never restore a fully-open sheet: you should always land on the map,
+     not on a wall of text covering it */
+  if(innerWidth<=1080) setSheet(Math.min(st.sheet||16,SNAPS[1]),{animate:false});
   setEp(st.ep||1,{redraw:false});
   /* manifest shortcuts can open straight into a view */
   const qv=new URLSearchParams(location.search).get('view');
