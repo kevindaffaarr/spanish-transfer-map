@@ -64,10 +64,14 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .hub b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;line-height:1.15}
 .hub span{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#a9cec1}
 
-.bnode{position:absolute;width:236px;padding:11px 14px;border-radius:13px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-left:4px solid var(--c)}
+.bnode{position:absolute;width:236px;padding:11px 34px 11px 14px;border-radius:13px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-left:4px solid var(--c);text-align:left;cursor:pointer;transition:box-shadow .16s,border-color .16s}
+.bnode:hover{border-color:var(--c);box-shadow:0 6px 18px #17251f14}
+.bnode:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .bnode h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16.5px;letter-spacing:-.01em}
 .bnode p{margin:3px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}
 .bnode .tally{margin-top:7px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.bnode.collapsed .twist{transform:rotate(-90deg)}
+.bnode .twist{top:12px}
 
 .leaf{position:absolute;width:var(--w,268px);text-align:left;padding:10px 12px;border-radius:11px;background:var(--panel);
   border:1px solid var(--line);box-shadow:0 1px 2px #17251f08;transition:box-shadow .16s,border-color .16s,transform .16s}
@@ -101,6 +105,8 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .side h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:29px;line-height:1.08;letter-spacing:-.025em;margin:9px 0 8px}
 .side .gist{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 18px}
 .side .empty{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.side .credit{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--faint)}
+.side .credit a{color:var(--pine);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pine) 35%,transparent)}
 .layer{border-top:1px solid var(--line);padding:15px 0 3px}
 .layer .lhd{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
 .layer .badge{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--pine);background:var(--pine-2);padding:3px 7px;border-radius:5px;white-space:nowrap}
@@ -161,6 +167,36 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
   letter-spacing:.05em;color:var(--faint)}
 @media(max-width:620px){.vgrid{grid-template-columns:1fr 1fr;gap:7px}.vcard b{font-size:13px}}
 
+/* ---------- about ---------- */
+.about{max-width:680px;margin:0 auto;padding-bottom:20px}
+.about h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(31px,4.6vw,47px);
+  line-height:1.03;letter-spacing:-.032em;margin:9px 0 22px;text-wrap:pretty}
+.about .lede{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 8px;text-wrap:pretty}
+.about .lede strong{font-weight:600;color:var(--ink)}
+.ab{border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
+.ab h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:-.015em;margin:0 0 11px}
+.ab p{font-size:14.5px;line-height:1.68;color:var(--ink-2);margin:0 0 13px;text-wrap:pretty}
+.ab p:last-of-type{margin-bottom:0}
+.ab a{color:var(--pine);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pine) 35%,transparent)}
+.ab a:hover{border-bottom-color:var(--pine)}
+.ab em{font-style:italic;color:var(--ink)}
+ul.plain{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:9px}
+ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.btn{display:inline-block;font-size:13.5px;font-weight:600;padding:10px 15px;border-radius:10px;
+  border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--panel);transition:.15s}
+.btn:hover{border-color:var(--pine);box-shadow:0 4px 12px #17251f10;transform:translateY(-1px)}
+.btn.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn.primary:hover{background:#174f43}
+.about .sig{margin:34px 0 0;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--pine);
+  border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:620px){
+  .about h1{font-size:29px}
+  .about .lede{font-size:15.5px}
+  .ab p,ul.plain li{font-size:14px}
+  .btn{width:100%;text-align:center}
+}
+
 @media(max-width:1080px){
   .body{grid-template-columns:1fr}
   .side{border-left:0;border-top:1px solid var(--line);max-height:44vh}
@@ -218,6 +254,7 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
       <button role="tab" id="tabMap" aria-selected="true" aria-controls="mapView">Map</button>
       <button role="tab" id="tabList" aria-selected="false" aria-controls="listView">Episodes</button>
       <button role="tab" id="tabVocab" aria-selected="false" aria-controls="vocabView">Vocabulary</button>
+      <button role="tab" id="tabAbout" aria-selected="false" aria-controls="aboutView">About</button>
     </div>
   </header>
 
@@ -240,6 +277,81 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 
   <div class="list" id="listView"></div>
   <div class="list" id="vocabView"></div>
+
+  <div class="list" id="aboutView">
+    <div class="about">
+      <div class="kicker">A tribute</div>
+      <h1>This exists because someone gave the work away.</h1>
+
+      <p class="lede">Every idea on the map was taught by <strong>Language&nbsp;Transfer</strong>,
+      the free audio course created by <strong>Mihalis Eleftheriou</strong>. None of the teaching
+      here is mine. This app is only a way of looking at his course sideways — as one growing
+      structure rather than a queue of episodes.</p>
+
+      <section class="ab">
+        <h2>The Thinking Method</h2>
+        <p>Language Transfer does not hand you lists to memorise. It shows you what you already
+        know — that English is full of Spanish, that a handful of endings unlock thousands of
+        words — and then makes you derive the rest yourself, out loud, in real time. The lessons
+        are recorded live with a real learner making real mistakes, which is exactly why they
+        work: you hear the thinking, not just the answer.</p>
+        <p>That method is the reason this map is built the way it is. Concepts here
+        <em>accumulate layers</em> instead of multiplying, because that is how the course
+        actually teaches: episode 18 does not give you a new fact, it deepens the one from
+        episode 11.</p>
+      </section>
+
+      <section class="ab">
+        <h2>It is free, and it is funded by people who use it</h2>
+        <p>The complete course is available at no cost, on the Language Transfer website,
+        SoundCloud and YouTube — deliberately, so that cost is never the reason someone cannot
+        learn. It survives on donations. If this map has been useful to you, the debt is owed
+        upstream, not to me.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.languagetransfer.org/support" target="_blank" rel="noopener">Donate to Language Transfer</a>
+          <a class="btn" href="https://www.languagetransfer.org" target="_blank" rel="noopener">languagetransfer.org</a>
+        </div>
+      </section>
+
+      <section class="ab">
+        <h2>The written notes</h2>
+        <p>The text this map is built from comes from
+        <a href="https://languagetransfertribute.com/lessons/" target="_blank" rel="noopener">languagetransfertribute.com</a>,
+        an independent tribute site that transcribes each Spanish lesson into writing. Its author
+        describes the gap it fills better than I could: the recordings are excellent, but
+        <em>“you can't skim listen”</em> — you remember there was a useful rule without remembering
+        where it was.</p>
+        <p>This app is one further step along that same line. The tribute site closed the loop
+        from audio to text; the map closes it from text to structure, so a concept can be found
+        by what it <em>is</em> rather than by which episode happened to mention it.</p>
+        <div class="cta">
+          <a class="btn" href="https://languagetransfertribute.com/lessons/" target="_blank" rel="noopener">Read the lesson notes</a>
+        </div>
+      </section>
+
+      <section class="ab">
+        <h2>What this app is, honestly</h2>
+        <ul class="plain">
+          <li>A personal study aid, built for getting back in after skipped days.</li>
+          <li>Not affiliated with, endorsed by, or reviewed by Language Transfer.</li>
+          <li>Read-only. No account, no backend, no analytics, no tracking. Your episode and
+              open concept are kept in your own browser and nowhere else.</li>
+          <li>Condensed by nature — it will never replace listening. If a layer here does not
+              click, the answer is the audio, not more text.</li>
+        </ul>
+      </section>
+
+      <section class="ab">
+        <h2>Corrections</h2>
+        <p>Any error in a summary, ending or example is mine, introduced in the condensing —
+        not the course's. The material and tools live at
+        <a href="https://github.com/kevindaffaarr/spanish-transfer-map" target="_blank" rel="noopener">github.com/kevindaffaarr/spanish-transfer-map</a>
+        if something needs fixing.</p>
+      </section>
+
+      <p class="sig">Gracias, Mihalis.</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -299,17 +411,21 @@ function buildMap(){
   }
 
   /* order topics inside a branch: parents first, children right after their parent.
-     A collapsed parent hides its children but stays on the map itself. */
+     Two fold levels: a branch card folds its whole group; a topic with
+     sub-branches folds just those. Both are expanded by default. */
   groups.forEach(g=>{
     const roots=g.tops.filter(t=>!t.parent || !g.tops.some(o=>o.id===t.parent));
     const kids=t=>g.tops.filter(o=>o.parent===t.id);
     const out=[];
-    roots.sort((a,b)=>firstEp(a)-firstEp(b)).forEach(r=>{
-      const ch=kids(r).sort((a,b)=>firstEp(a)-firstEp(b));
-      out.push({t:r,depth:0,kids:ch.length});
-      if(!S.collapsed[r.id]) ch.forEach(k=>out.push({t:k,depth:1,kids:0}));
-    });
+    if(!S.collapsed['branch:'+g.b.id]){
+      roots.sort((a,b)=>firstEp(a)-firstEp(b)).forEach(r=>{
+        const ch=kids(r).sort((a,b)=>firstEp(a)-firstEp(b));
+        out.push({t:r,depth:0,kids:ch.length});
+        if(!S.collapsed[r.id]) ch.forEach(k=>out.push({t:k,depth:1,kids:0}));
+      });
+    }
     g.rows=out;
+    g.folded=!!S.collapsed['branch:'+g.b.id];
   });
 
   /* pass 1 — create DOM (unpositioned) and measure */
@@ -340,18 +456,23 @@ function buildMap(){
   };
   const heads=[];
   groups.forEach(g=>{
-    const h=document.createElement('div');
-    h.className='bnode'; h.style.setProperty('--c',g.b.color);
+    const h=document.createElement('button');
+    h.className='bnode'+(g.folded?' collapsed':'');
+    h.style.setProperty('--c',g.b.color);
+    h.dataset.branchCard=g.b.id;
     const layerCount=g.tops.reduce((n,t)=>n+visibleLayers(t).length,0);
     h.innerHTML=`<h3>${esc(g.b.name)}</h3><p>${esc(g.b.blurb)}</p>`+
-      `<div class="tally">${g.tops.length} concept${g.tops.length>1?'s':''} · ${layerCount} layer${layerCount>1?'s':''}</div>`;
+      `<div class="tally">${g.tops.length} concept${g.tops.length>1?'s':''} · ${layerCount} layer${layerCount>1?'s':''}</div>`+
+      `<span class="twist" title="${g.folded?'Expand':'Collapse'} this branch">▾</span>`;
+    h.onclick=()=>toggleKids('branch:'+g.b.id);
     g.head=h; heads.push(g); canvas.appendChild(h);
     g.rows.forEach(r=>mk(g,r,null));
   });
 
   /* measured group height, then pack groups into balanced columns */
   const groupH=g=>{
-    let h=g.head.offsetHeight+16;
+    let h=g.head.offsetHeight;
+    if(g.rows.length) h+=16;
     g.rows.forEach((r,i)=>{ h+=r.el.offsetHeight+(i?(r.depth?GAP_SUB:GAP_LEAF):0) });
     return h;
   };
@@ -506,7 +627,8 @@ function renderSide(){
       `<div class="kicker">Episode ${S.ep}</div>`+
       `<h2>${live.length} concept${live.length===1?'':'s'} in play.</h2>`+
       `<p class="empty">${layers} explanation layer${layers===1?'':'s'} unlocked across ${new Set(live.map(x=>x.branch)).size} branches. `+
-      `Pick a leaf on the map to read it. Concepts don't multiply as you go — they gain layers, so the same node deepens instead of splitting.</p>`;
+      `Pick a leaf on the map to read it. Concepts don't multiply as you go — they gain layers, so the same node deepens instead of splitting.</p>`+
+      `<p class="credit">Taught by <a href="https://www.languagetransfer.org/support" target="_blank" rel="noopener">Language Transfer</a>, free and donation-funded.</p>`;
     return;
   }
   const b=BR[t.branch], vis=visibleLayers(t), ahead=t.layers.length-vis.length;
@@ -636,7 +758,7 @@ function setEp(v,{redraw=true}={}){
   if(redraw){
     if(S.view==='map') buildMap();
     else if(S.view==='list') renderList();
-    else renderVocab();
+    else if(S.view==='vocab') renderVocab();
     if(S.sel && !isLive(TOPICS.find(t=>t.id===S.sel)||{layers:[]})) S.sel=null;
     renderSide();
   }
@@ -647,12 +769,17 @@ function setView(v){
   $('#mapView').style.display = v==='map'?'grid':'none';
   $('#listView').classList.toggle('on',v==='list');
   $('#vocabView').classList.toggle('on',v==='vocab');
+  $('#aboutView').classList.toggle('on',v==='about');
   $('#tabMap').setAttribute('aria-selected',v==='map');
   $('#tabList').setAttribute('aria-selected',v==='list');
   $('#tabVocab').setAttribute('aria-selected',v==='vocab');
+  $('#tabAbout').setAttribute('aria-selected',v==='about');
+  /* the episode control and branch filter only apply to the views that use them */
+  $('.ep').style.visibility = v==='about' ? 'hidden' : '';
+  $('#branchFilter').style.display = v==='map' ? '' : 'none';
   if(v==='map'){ buildMap(); if(!S.scale||S.scale===1) fit(); else applyView(); }
   else if(v==='list') renderList();
-  else renderVocab();
+  else if(v==='vocab') renderVocab();
   const st=store.get(); st.view=v; store.set(st);
 }
 
@@ -667,6 +794,7 @@ function wireUI(){
   $('#tabMap').onclick=()=>setView('map');
   $('#tabList').onclick=()=>setView('list');
   $('#tabVocab').onclick=()=>setView('vocab');
+  $('#tabAbout').onclick=()=>setView('about');
   $('#zIn').onclick=()=>zoomTo(S.scale*1.2);
   $('#zOut').onclick=()=>zoomTo(S.scale/1.2);
   $('#zFit').onclick=fit;
@@ -681,7 +809,7 @@ function wireUI(){
 
   let drag=null;
   stage.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.leaf,.tools button')) return;
+    if(e.target.closest('.leaf,.bnode,.tools button')) return;
     drag={sx:e.clientX,sy:e.clientY,x:S.x,y:S.y};
     stage.classList.add('grabbing'); stage.setPointerCapture(e.pointerId);
   });
@@ -710,7 +838,7 @@ async function boot(){
   const st=store.get();
   S.collapsed=(st.collapsed && typeof st.collapsed==='object')?st.collapsed:{};
   setEp(st.ep||1,{redraw:false});
-  setView(st.view==='list'?'list':(st.view==='vocab'?'vocab':'map'));
+  setView(['list','vocab','about'].includes(st.view)?st.view:'map');
   if(st.sel && TOPICS.some(t=>t.id===st.sel)) select(st.sel); else renderSide();
   setEp(S.ep);
   if(S.view==='map') fit();
