@@ -88,6 +88,11 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
   border:1px solid var(--line);box-shadow:0 1px 2px #17251f08;transition:box-shadow .16s,border-color .16s,transform .16s}
 .leaf:hover{border-color:var(--c);box-shadow:0 6px 18px #17251f14;transform:translateY(-1px)}
 .leaf[aria-current=true]{border-color:var(--c);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 22%,transparent)}
+/* A topic whose latest layer was introduced in the selected lesson gets a
+   clear, text-labelled marker so new users do not have to infer it from color. */
+.leaf.new-now{border-color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--panel)),var(--panel) 58%)}
+.leaf.new-now::after{content:'NEW IN THIS LESSON';position:absolute;top:7px;right:9px;font-size:8px;font-weight:800;letter-spacing:.07em;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--panel));padding:3px 5px;border-radius:4px}
+.leaf.new-now .lt{padding-right:86px}
 .leaf .lt{display:block;font-size:13px;font-weight:600;line-height:1.3}
 .leaf .lg{display:block;margin-top:3px;font-size:11.5px;line-height:1.42;color:var(--muted)}
 .leaf .lm{display:flex;align-items:center;gap:6px;margin-top:8px}
@@ -493,7 +498,9 @@ function buildMap(){
     btn.style.setProperty('--c',g.b.color);
     btn.dataset.id=t.id;
     btn.setAttribute('aria-current', S.sel===t.id?'true':'false');
+    const isNewNow=latest.episode===S.ep;
     const eps = vis.length>1 ? `EP ${vis[0].episode}–${latest.episode}` : `EP ${latest.episode}`;
+    if(isNewNow) btn.classList.add('new-now');
     btn.innerHTML =
       `<span class="lt">${esc(t.title)}</span>`+
       `<span class="lg">${esc(row.depth?latest.heading:t.gist)}</span>`+
