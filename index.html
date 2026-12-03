@@ -1092,8 +1092,11 @@ function wireUI(){
     if(isTool(e)) return;
     const r=stage.getBoundingClientRect();
     pts.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
-    /* capture is a nicety; never let it abort gesture setup */
-    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+    /* Capture is a nicety; never let it abort gesture setup. On a card, wait
+       until the touch turns into a pan: capturing at pointerdown retargets the
+       desktop mouse click to the stage, so the leaf never receives it. */
+    const onCard=!!e.target.closest('.leaf,.bnode');
+    if(!onCard){ try{ stage.setPointerCapture(e.pointerId); }catch(_){} }
 
     if(pts.size===2){
       /* second finger down: stop panning, start pinching */
@@ -1116,6 +1119,7 @@ function wireUI(){
     if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>=panThreshold){
       drag.moved=true;
       suppressClickUntil=performance.now()+450;
+      try{ stage.setPointerCapture(e.pointerId); }catch(_){}
       e.preventDefault();
     }
   }
