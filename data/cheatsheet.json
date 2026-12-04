@@ -84,6 +84,7 @@
    "cols": ["You hear", "You say", "Meaning"],
    "rows": [
     ["¿Qué te pongo?", "**¿Me pones** un café con leche?", "What can I get you? — Can I have a white coffee?"],
+    ["Hola, buenos días.", "Buenos días. **Quiero** un café, por favor.", "Hi, good morning. — I want a coffee, please. (fine, keep the por favor)"],
     ["¿Qué vas a tomar?", "**Para mí**, un cortado.", "What are you having? — For me, a cortado."],
     ["Dime.", "Un café solo, **por favor**.", "Go ahead. — An espresso, please."],
     ["¿Para tomar aquí o para llevar?", "**Para llevar.** / **Para tomar aquí.**", "Here or to go? — To go. / Here."],

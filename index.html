@@ -39,6 +39,7 @@ button{cursor:pointer;background:none;border:0}
 .brand small{display:block;font-weight:450;font-size:11px;color:var(--faint);letter-spacing:.01em}
 
 .ep{display:flex;align-items:center;gap:12px;flex:1;min-width:320px}
+.ep.off{visibility:hidden}
 .ep-lab{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;line-height:1.15;max-width:72px}
 .ep-num{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;color:var(--pine);min-width:4.5ch;text-align:left;white-space:nowrap}
 .slider{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:none;cursor:pointer}
@@ -271,6 +272,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .tabs{order:2;flex:0 0 auto}
   select.ctl{order:3;flex:1 1 100%;max-width:none;width:100%}
   .ep{order:4;flex:1 1 100%;min-width:0;gap:9px}
+  .ep.off{display:none}  /* no empty band under the tabs on mobile */
   .ep .slider{min-width:0}
   .count{display:none}
   /* the drawer owns the bottom of the screen, so the map tools move to the
@@ -1098,7 +1100,7 @@ function setView(v){
   $('#tabAbout').setAttribute('aria-selected',v==='about');
   $('#tabCheat').setAttribute('aria-selected',v==='cheat');
   /* the episode control and branch filter only apply to the views that use them */
-  $('.ep').style.visibility = v==='about'||v==='cheat' ? 'hidden' : '';
+  $('.ep').classList.toggle('off', v==='about'||v==='cheat');
   $('#branchFilter').style.display = v==='map' ? '' : 'none';
   if(v==='map'){ buildMap(); if(!S.scale||S.scale===1) fit(); else applyView(); }
   else if(v==='list') renderList();
