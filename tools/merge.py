@@ -52,12 +52,29 @@ def main():
                     continue
                 if any(x["episode"] == ep and x["heading"] == l["heading"] for x in m["layers"]):
                     continue
-                m["layers"].append({
+                layer = {
                     "episode": ep,
                     "heading": l["heading"].strip(),
                     "text": " ".join(l["text"].split()),
                     "examples": [" ".join(str(e).split()) for e in (l.get("examples") or [])][:5],
-                })
+                }
+                if "trick" in l:
+                    if isinstance(l["trick"], str) and l["trick"].strip():
+                        layer["trick"] = " ".join(l["trick"].split())
+                    else:
+                        problems.append(f"{tid}@{ep}: trick must be a non-empty string")
+                if "table" in l:
+                    tb = l["table"]
+                    cols = tb.get("cols") if isinstance(tb, dict) else None
+                    rows = tb.get("rows") if isinstance(tb, dict) else None
+                    if (isinstance(cols, list) and cols and all(isinstance(c, str) for c in cols)
+                            and isinstance(rows, list) and rows
+                            and all(isinstance(r, list) and len(r) == len(cols)
+                                    and all(isinstance(c, str) for c in r) for r in rows)):
+                        layer["table"] = {"cols": cols, "rows": rows}
+                    else:
+                        problems.append(f"{tid}@{ep}: table needs string cols and rows of len(cols)")
+                m["layers"].append(layer)
             for v in t.get("vocab", []):
                 v = " ".join(str(v).split())
                 if v and v not in m["vocab"]:

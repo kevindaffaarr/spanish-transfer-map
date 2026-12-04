@@ -133,6 +133,16 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .layer .badge{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--pine);background:var(--pine-2);padding:3px 7px;border-radius:5px;white-space:nowrap}
 .layer h4{margin:0;font-size:13.5px;font-weight:650}
 .layer p{margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)}
+.trick{display:flex;align-items:baseline;gap:9px;margin:2px 0 10px;padding:9px 12px;border-radius:9px;
+  background:color-mix(in srgb,var(--c,var(--pine)) 9%,var(--panel));border-left:3px solid var(--c,var(--pine));
+  font-size:13.5px;font-weight:550;line-height:1.45;color:var(--ink)}
+.trick>span{flex:none;font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--c,var(--pine))}
+.trick strong,.tbl strong{color:var(--c,var(--pine));font-weight:700}
+.tbl{max-width:100%;overflow-x:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.35}
+.tbl th{text-align:left;font-size:11px;font-weight:650;color:var(--muted);background:#f3f1e6;padding:7px 8px;white-space:nowrap}
+.tbl td{padding:6px 8px;border-top:1px solid var(--line);color:var(--ink);vertical-align:top}
+.tbl td:first-child{color:var(--ink-2);min-width:4.5em}
 .exs{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px}
 .exs li{font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:8px;background:#f3f1e6;color:var(--ink)}
 .exs li em{font-style:normal;color:var(--muted)}
@@ -281,6 +291,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .epc>summary{grid-template-columns:34px 1fr;gap:10px;padding:12px 13px}
   .epc .flag{display:none}
   .epc .inner{padding:2px 13px 15px 47px}
+  .tbl table{font-size:12px}
 }
 </style>
 </head>
@@ -433,6 +444,17 @@ const WIRELOG = [];
 const S = {ep:1, filter:'all', sel:null, scale:1, x:0, y:0, view:'map', collapsed:{}};
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* escape first, then turn **x** into <strong>x</strong> */
+const fmt = s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+/* one layer as a reminder card: trick → table → text → examples */
+const layerBody = l =>
+  (l.trick?`<div class="trick"><span>TRICK</span><div>${fmt(l.trick)}</div></div>`:'')+
+  (l.table?`<div class="tbl"><table><thead><tr>${l.table.cols.map(c=>`<th>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${
+    l.table.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'')+
+  `<p>${fmt(l.text)}</p>`+
+  (l.examples?.length?`<ul class="exs">${l.examples.map(e=>{
+    const [sp,en]=String(e).split(/\s+—\s+/);
+    return `<li><b>${esc(sp)}</b>${en?` <em>— ${esc(en)}</em>`:''}</li>`}).join('')}</ul>`:'');
 const store = {
   get(){ try{return JSON.parse(localStorage.getItem('transfer-map')||'{}')}catch(e){return {}} },
   set(o){ try{localStorage.setItem('transfer-map',JSON.stringify(o))}catch(e){} }
@@ -877,17 +899,14 @@ function renderSide(){
     return;
   }
   const b=BR[t.branch], vis=visibleLayers(t), ahead=t.layers.length-vis.length;
+  side.style.setProperty('--c',b.color);
   side.innerHTML =
     `<div class="kicker" style="color:${b.color}">${esc(b.name)}</div>`+
     `<h2>${esc(t.title)}</h2>`+
     `<p class="gist">${esc(t.gist)}</p>`+
     vis.map(l=>
       `<section class="layer"><div class="lhd"><span class="badge">EP ${l.episode}</span><h4>${esc(l.heading)}</h4></div>`+
-      `<p>${esc(l.text)}</p>`+
-      (l.examples?.length?`<ul class="exs">${l.examples.map(e=>{
-        const [sp,en]=String(e).split(/\s+—\s+/);
-        return `<li><b>${esc(sp)}</b>${en?` <em>— ${esc(en)}</em>`:''}</li>`}).join('')}</ul>`:'')+
-      `</section>`).join('')+
+      layerBody(l)+`</section>`).join('')+
     (ahead?`<div class="newer">${ahead} further layer${ahead>1?'s':''} of this same idea arrive${ahead>1?'':'s'} at episode ${t.layers[vis.length].episode}. Slide forward when you get there.</div>`:'')+
     (t.vocab?.length?`<div class="bank"><h3>Words from this thread</h3><div class="chips">${
       t.vocab.map(v=>{const [sp,en]=String(v).split(/\s+—\s+/);
@@ -937,11 +956,9 @@ function renderList(){
         <span><h3>${esc(les)}</h3><p class="sub">${esc(teaser)}</p></span>
         <span class="flag">${hits.length?hits.length+' × layer':'review'}</span></summary>
       <div class="inner">${
-        hits.length? hits.map(h=>`<div class="row">
+        hits.length? hits.map(h=>`<div class="row" style="--c:${BR[h.t.branch].color}">
             <div class="tp" style="color:${BR[h.t.branch].color}">${esc(BR[h.t.branch].name)} → ${esc(h.t.title)}</div>
-            <h4>${esc(h.l.heading)}</h4><p>${esc(h.l.text)}</p>
-            ${h.l.examples?.length?`<ul class="exs">${h.l.examples.map(e=>{const [sp,en]=String(e).split(/\s+—\s+/);
-              return `<li><b>${esc(sp)}</b>${en?` <em>— ${esc(en)}</em>`:''}</li>`}).join('')}</ul>`:''}
+            <h4>${esc(h.l.heading)}</h4>${layerBody(h.l)}
             <button class="goto" data-goto="${h.t.id}" data-ep="${ep}">Open “${esc(h.t.title)}” on the map</button>
           </div>`).join('')
         : `<div class="row"><p>This lesson recycles machinery you already have. If it felt hard, the gap is usually one of the concepts on the map — reopen the branch it belongs to rather than re-listening cold.</p></div>`}

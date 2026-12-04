@@ -66,12 +66,26 @@ coverage gaps. `data/lessons.json` holds the 68 lesson titles.
   "layers": [
     { "episode": 18,
       "heading": "The we form for -er and -ir verbs",
+      "trick": "We form: **-er** → **-emos**, **-ir** → **-imos**",   // optional
+      "table": {                                                     // optional
+        "cols": ["Who", "-er (comer)", "-ir (vivir)"],
+        "rows": [["nosotros", "com**emos**", "viv**imos**"]]
+      },
       "text": "Explanation carrying the actual endings.",
       "examples": ["comer → comemos — we eat"] }
   ],
   "vocab": ["comemos — we eat"]
 }
 ```
+
+Each layer renders as a reminder card: heading → `trick` (one short line,
+under ~90 characters) → `table` → `text` → `examples`. `trick` and `table`
+are optional; add them only where the layer has a mechanical rule or a
+paradigm. In tricks and table cells, `**x**` renders bold in the branch colour
+(use it for endings). Keep tables small (≤ 4 columns, ≤ ~8 rows) and every
+row the same length as `cols` — `merge.py` rejects anything else. A table must
+only contain forms taught up to its own episode, since later layers stay
+hidden until the slider reaches them.
 
 Branch ids: `sound`, `cognates`, `nouns`, `pronouns`, `verbs-present`,
 `verbs-past`, `verbs-future`, `verbs-perfect`, `ser-estar`, `structure`,

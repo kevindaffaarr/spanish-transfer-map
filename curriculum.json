@@ -85,7 +85,8 @@
       "natural — natural",
       "normal — normal",
       "hospital — hospital"
-     ]
+     ],
+     "trick": "Before reaching for a dictionary, try the English word itself."
     },
     {
      "episode": 2,
@@ -95,7 +96,8 @@
       "central — central",
       "general — general",
       "total — total"
-     ]
+     ],
+     "trick": "English **-al** = Spanish **-al**: same word, stress on the end."
     },
     {
      "episode": 3,
@@ -105,7 +107,32 @@
       "important — importante",
       "different — diferente",
       "probably — probablemente"
-     ]
+     ],
+     "trick": "**-ant/-ent** → add **-e** · **-ly** → **-mente**",
+     "table": {
+      "cols": [
+       "English",
+       "Spanish",
+       "Example"
+      ],
+      "rows": [
+       [
+        "-ant",
+        "-ant**e**",
+        "important → important**e**"
+       ],
+       [
+        "-ent",
+        "-ent**e**",
+        "different → diferent**e**"
+       ],
+       [
+        "-ably / -ibly",
+        "-able**mente** / -ible**mente**",
+        "probably → probable**mente**"
+       ]
+      ]
+     }
     },
     {
      "episode": 4,
@@ -115,7 +142,8 @@
       "information — información",
       "conversation — conversación",
       "situation — situación"
-     ]
+     ],
+     "trick": "Remove **-tion**, add **-ción** — and it takes **la**."
     },
     {
      "episode": 11,
@@ -125,7 +153,8 @@
       "toleration → tolerar — to tolerate",
       "contamination → contaminar — to contaminate",
       "recommendation → recomendar — to recommend"
-     ]
+     ],
+     "trick": "Remove **-tion**, add **-r** → the Spanish verb."
     },
     {
      "episode": 23,
@@ -135,7 +164,8 @@
       "el problema — the problem",
       "el sistema — the system",
       "el programa — the programme"
-     ]
+     ],
+     "trick": "Greek **-ma** words are masculine: **el** problema."
     },
     {
      "episode": 28,
@@ -145,7 +175,8 @@
       "adictivo — addictive",
       "positivo — positive",
       "creativa — creative (fem.)"
-     ]
+     ],
+     "trick": "**-ive** → **-ivo** (masc.) / **-iva** (fem.)"
     },
     {
      "episode": 51,
@@ -155,7 +186,32 @@
       "embarazada — pregnant, not embarrassed",
       "realizar — to carry out, not to realise",
       "actualmente — currently, not actually"
-     ]
+     ],
+     "trick": "Sentence stops making sense? Suspect a false friend.",
+     "table": {
+      "cols": [
+       "Spanish",
+       "Means",
+       "Not"
+      ],
+      "rows": [
+       [
+        "embarazada",
+        "pregnant",
+        "embarrassed"
+       ],
+       [
+        "realizar",
+        "to carry out",
+        "to realise"
+       ],
+       [
+        "actualmente",
+        "currently",
+        "actually"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -181,7 +237,8 @@
      "examples": [
       "hablar — to speak (the h is silent)",
       "vivir — to live (sounds like bibir)"
-     ]
+     ],
+     "trick": "**h** is silent · **v** sounds like **b**"
     },
     {
      "episode": 29,
@@ -192,7 +249,8 @@
       "student — estudiante",
       "strict — estricto",
       "Spain — España"
-     ]
+     ],
+     "trick": "English **sp-** / **st-** → Spanish **esp-** / **est-**"
     },
     {
      "episode": 67,
@@ -202,7 +260,32 @@
       "hablamos — we speak (stress: -bla-)",
       "hablar — to speak (stress: -blar)",
       "habló — he spoke (accent breaks the rule)"
-     ]
+     ],
+     "trick": "Ends in vowel, n or s → stress second-to-last. Otherwise → last.",
+     "table": {
+      "cols": [
+       "Word ends in",
+       "Stress falls on",
+       "Example"
+      ],
+      "rows": [
+       [
+        "a vowel, **n** or **s**",
+        "second-to-last syllable",
+        "ha**bla**mos"
+       ],
+       [
+        "any other letter",
+        "last syllable",
+        "habl**ar**"
+       ],
+       [
+        "(written accent)",
+        "the accented syllable",
+        "habl**ó**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -225,7 +308,8 @@
      "text": "Rather than storing sentences, you store a small number of rules and run them at speed. When a word is missing, you reconstruct it from a pattern instead of freezing. Being roughly right is enough — a Spanish speaker will understand and correct you, and that correction is the lesson.",
      "examples": [
       "Intento hablar. — I try to speak."
-     ]
+     ],
+     "trick": "Store rules, not sentences — rebuild the word from the pattern."
     },
     {
      "episode": 9,
@@ -234,7 +318,8 @@
      "examples": [
       "No sé si puedo. — I don't know if I can.",
       "Sé que es importante. — I know that it's important."
-     ]
+     ],
+     "trick": "**si** = if · **que** = that — glue short sentences together."
     }
    ],
    "vocab": [
@@ -254,24 +339,84 @@
     {
      "episode": 11,
      "heading": "The three groups and -ar endings",
-     "text": "All Spanish infinitives end -ar, -er or -ir. Remove that ending to get the stem, then add the person ending. For -ar verbs: yo -o, tú -as, él/ella/usted -a, nosotros -amos, ellos/ustedes -an. The key vowel running through the whole -ar family is a.",
+     "text": "All Spanish infinitives end -ar, -er or -ir. Remove that ending to get the stem, then add the person ending. The key vowel running through the whole -ar family is a.",
      "examples": [
       "hablar → hablo — I speak",
       "habla — he/she/you (formal) speaks",
       "hablas — you (informal) speak",
       "hablan — they/you all speak"
-     ]
+     ],
+     "trick": "Drop **-ar**, then add the person ending. Key vowel: **a**.",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**o**"
+       ],
+       [
+        "tú",
+        "habl**as**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**a**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**an**"
+       ]
+      ]
+     }
     },
     {
      "episode": 12,
      "heading": "-er and -ir endings",
-     "text": "For -er and -ir verbs the person endings are: yo -o, tú -es, él/ella/usted -e, ellos/ustedes -en. Note that -er and -ir verbs behave identically everywhere in the language except one place, which the next layer covers.",
+     "text": "-er and -ir verbs share one set of endings, built on e where -ar verbs use a. The two behave identically everywhere in the language except one place, which a later layer covers.",
      "examples": [
       "comer → como — I eat",
       "come — he eats",
       "comes — you eat",
       "vivir → vivo — I live"
-     ]
+     ],
+     "trick": "Same moves for **-er** and **-ir**, but the key vowel is **e**.",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**o**",
+        "com**o**",
+        "viv**o**"
+       ],
+       [
+        "tú",
+        "habl**as**",
+        "com**es**",
+        "viv**es**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**a**",
+        "com**e**",
+        "viv**e**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**an**",
+        "com**en**",
+        "viv**en**"
+       ]
+      ]
+     }
     },
     {
      "episode": 17,
@@ -280,7 +425,8 @@
      "examples": [
       "hablar → hablamos — we speak",
       "tomar → tomamos — we take"
-     ]
+     ],
+     "trick": "We form: replace **-ar** with **-amos**."
     },
     {
      "episode": 18,
@@ -291,7 +437,48 @@
       "vivir → vivimos — we live",
       "preferir → preferimos — we prefer",
       "venir → venimos — we come"
-     ]
+     ],
+     "trick": "We form: **-er** → **-emos**, **-ir** → **-imos** — the one place they differ.",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**o**",
+        "com**o**",
+        "viv**o**"
+       ],
+       [
+        "tú",
+        "habl**as**",
+        "com**es**",
+        "viv**es**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**a**",
+        "com**e**",
+        "viv**e**"
+       ],
+       [
+        "nosotros",
+        "habl**amos**",
+        "com**emos**",
+        "viv**imos**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**an**",
+        "com**en**",
+        "viv**en**"
+       ]
+      ]
+     }
     },
     {
      "episode": 19,
@@ -301,7 +488,28 @@
       "hablamos → hablar → habla — he speaks",
       "venimos → venir — to come",
       "vamos → ir — to go"
-     ]
+     ],
+     "trick": "Strip **-amos/-emos/-imos**, restore **-ar/-er/-ir** → infinitive.",
+     "table": {
+      "cols": [
+       "We form",
+       "Infinitive"
+      ],
+      "rows": [
+       [
+        "habl**amos**",
+        "habl**ar**"
+       ],
+       [
+        "com**emos**",
+        "com**er**"
+       ],
+       [
+        "ven**imos**",
+        "ven**ir**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -328,7 +536,32 @@
       "pensar → pienso — I think",
       "perder → pierdo — I lose",
       "entender → entiendo — I understand"
-     ]
+     ],
+     "trick": "Stressed stem **e** → **ie** in I, you, he and they. Infinitive stays plain.",
+     "table": {
+      "cols": [
+       "Who",
+       "pensar"
+      ],
+      "rows": [
+       [
+        "yo",
+        "p**ie**nso"
+       ],
+       [
+        "tú",
+        "p**ie**nsas"
+       ],
+       [
+        "él / ella / usted",
+        "p**ie**nsa"
+       ],
+       [
+        "ellos / ustedes",
+        "p**ie**nsan"
+       ]
+      ]
+     }
     },
     {
      "episode": 16,
@@ -339,7 +572,37 @@
       "dormir → duermo — I sleep",
       "encontrar → encuentro — I find",
       "mostrar → muestro — I show"
-     ]
+     ],
+     "trick": "Same pressure splits stem **o** → **ue**: poder → p**ue**do.",
+     "table": {
+      "cols": [
+       "Who",
+       "poder",
+       "dormir"
+      ],
+      "rows": [
+       [
+        "yo",
+        "p**ue**do",
+        "d**ue**rmo"
+       ],
+       [
+        "tú",
+        "p**ue**des",
+        "d**ue**rmes"
+       ],
+       [
+        "él / ella / usted",
+        "p**ue**de",
+        "d**ue**rme"
+       ],
+       [
+        "ellos / ustedes",
+        "p**ue**den",
+        "d**ue**rmen"
+       ]
+      ]
+     }
     },
     {
      "episode": 17,
@@ -349,7 +612,8 @@
       "colgar → cuelgo — I hang",
       "cerrar → cierro — I close",
       "querer → quiero — I want"
-     ]
+     ],
+     "trick": "New verb, same habit: **e → ie**, **o → ue**."
     },
     {
      "episode": 18,
@@ -359,7 +623,42 @@
       "prefiero → preferimos — I prefer → we prefer",
       "puedo → podemos — I can → we can",
       "duermo → dormimos — I sleep → we sleep"
-     ]
+     ],
+     "trick": "We form: the stress sits on **-amos/-emos/-imos**, so the stem stays whole.",
+     "table": {
+      "cols": [
+       "Who",
+       "preferir (e → ie)",
+       "poder (o → ue)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "pref**ie**ro",
+        "p**ue**do"
+       ],
+       [
+        "tú",
+        "pref**ie**res",
+        "p**ue**des"
+       ],
+       [
+        "él / ella / usted",
+        "pref**ie**re",
+        "p**ue**de"
+       ],
+       [
+        "nosotros",
+        "prefer**imos**",
+        "pod**emos**"
+       ],
+       [
+        "ellos / ustedes",
+        "pref**ie**ren",
+        "p**ue**den"
+       ]
+      ]
+     }
     },
     {
      "episode": 66,
@@ -368,7 +667,8 @@
      "examples": [
       "Me duele. — It hurts me.",
       "Me duele la pierna. — My leg hurts."
-     ]
+     ],
+     "trick": "Doler splits **o → ue** like poder: me d**ue**le."
     }
    ],
    "vocab": [
@@ -394,7 +694,8 @@
      "examples": [
       "Voy a hablar. — I am going to speak.",
       "Voy a comer. — I am going to eat."
-     ]
+     ],
+     "trick": "**Voy a** + infinitive = I'm going to…"
     },
     {
      "episode": 8,
@@ -404,7 +705,8 @@
       "Vengo. — I come.",
       "Debo hablar. — I should speak.",
       "¿Por qué? — Why?"
-     ]
+     ],
+     "trick": "**Debo** + infinitive = I should / I must…"
     },
     {
      "episode": 9,
@@ -413,7 +715,8 @@
      "examples": [
       "Sé — I know",
       "No sé si puedo. — I don't know if I can."
-     ]
+     ],
+     "trick": "Saber's I form is just **sé**."
     },
     {
      "episode": 10,
@@ -423,7 +726,28 @@
       "tengo — I have",
       "tiene — he has",
       "tienen — they have"
-     ]
+     ],
+     "trick": "Tener: I form **tengo**; the other pressed forms split **e → ie**.",
+     "table": {
+      "cols": [
+       "Who",
+       "tener"
+      ],
+      "rows": [
+       [
+        "yo",
+        "ten**go**"
+       ],
+       [
+        "él / ella / usted",
+        "t**ie**ne"
+       ],
+       [
+        "ellos / ustedes",
+        "t**ie**nen"
+       ]
+      ]
+     }
     },
     {
      "episode": 13,
@@ -433,7 +757,8 @@
       "hago — I do/make",
       "¿Qué haces? — What are you doing?",
       "espero — I wait / I hope"
-     ]
+     ],
+     "trick": "hacer → ha**go** · poder → p**ue**do · esperar = wait / hope"
     },
     {
      "episode": 14,
@@ -444,7 +769,8 @@
       "tengo — I have",
       "hago — I do",
       "vengo — I come"
-     ]
+     ],
+     "trick": "A family of common verbs ends **-go** in the I form only."
     },
     {
      "episode": 24,
@@ -453,7 +779,8 @@
      "examples": [
       "doy — I give",
       "Me doy cuenta. — I realise (lit. I give myself account)."
-     ]
+     ],
+     "trick": "Dar → **doy**."
     },
     {
      "episode": 29,
@@ -464,7 +791,8 @@
       "estoy — I am (estar)",
       "voy — I go (ir)",
       "doy — I give (dar)"
-     ]
+     ],
+     "trick": "Only four I forms end **-oy**: soy, estoy, voy, doy."
     }
    ],
    "vocab": [
@@ -487,12 +815,42 @@
     {
      "episode": 12,
      "heading": "Spotting feminine nouns",
-     "text": "Nouns ending -a are usually feminine and take la; nouns ending -o are usually masculine and take el. Words ending -ción and -dad are reliably feminine. Greek-derived -ma words are the notable masculine exception.",
+     "text": "Nouns ending -a are usually feminine and take la; nouns ending -o are usually masculine and take el. Words ending -ción and -dad are reliably feminine.",
      "examples": [
       "la casa — the house",
       "el auto — the car",
       "la información — the information"
-     ]
+     ],
+     "trick": "**-a**, **-ción**, **-dad** → **la** · **-o** → **el**",
+     "table": {
+      "cols": [
+       "Ending",
+       "Article",
+       "Example"
+      ],
+      "rows": [
+       [
+        "-a",
+        "la",
+        "la cas**a**"
+       ],
+       [
+        "-o",
+        "el",
+        "el aut**o**"
+       ],
+       [
+        "-ción",
+        "la",
+        "la informa**ción**"
+       ],
+       [
+        "-dad",
+        "la",
+        "la comuni**dad**"
+       ]
+      ]
+     }
     },
     {
      "episode": 19,
@@ -501,7 +859,8 @@
      "examples": [
       "el problema grande — the big problem",
       "la ciudad grande — the big city"
-     ]
+     ],
+     "trick": "Ending unclear? The article or adjective next to it tells you."
     },
     {
      "episode": 27,
@@ -511,7 +870,27 @@
       "la casa → las casas — the houses",
       "el auto → los autos — the cars",
       "la ciudad → las ciudades — the cities"
-     ]
+     ],
+     "trick": "Vowel → add **-s** · consonant → add **-es** · el → **los**, la → **las**",
+     "table": {
+      "cols": [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "one",
+        "el",
+        "la"
+       ],
+       [
+        "many",
+        "**los**",
+        "la**s**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -538,7 +917,27 @@
       "la casa blanca — the white house",
       "el auto rojo — the red car",
       "las casas grandes — the big houses"
-     ]
+     ],
+     "trick": "Adjective goes after the noun and copies its gender and number.",
+     "table": {
+      "cols": [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "one",
+        "el auto roj**o**",
+        "la casa blanc**a**"
+       ],
+       [
+        "many",
+        "los autos roj**os**",
+        "las casas blanc**as**"
+       ]
+      ]
+     }
     },
     {
      "episode": 28,
@@ -547,7 +946,8 @@
      "examples": [
       "un libro adictivo — an addictive book",
       "una idea positiva — a positive idea"
-     ]
+     ],
+     "trick": "**-ive** → **-ivo / -iva**, then agree like any adjective."
     },
     {
      "episode": 68,
@@ -558,7 +958,32 @@
       "¿Cuántas casas? — How many houses?",
       "mucho — a lot",
       "poco — a little"
-     ]
+     ],
+     "trick": "Quantity words agree too: cuánt**o**, cuánt**a**, cuánt**os**, cuánt**as**.",
+     "table": {
+      "cols": [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "how much?",
+        "¿cuánt**o**?",
+        "¿cuánt**a**?"
+       ],
+       [
+        "how many?",
+        "¿cuánt**os**?",
+        "¿cuánt**as**?"
+       ],
+       [
+        "a lot (of)",
+        "much**o** · much**os**",
+        "much**a** · much**as**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -579,13 +1004,53 @@
     {
      "episode": 44,
      "heading": "Three degrees of distance",
-     "text": "Este is this, near you. Ese is that, near the listener. Aquel is that one over there, away from both. Each agrees in gender and number with the noun it points at.",
+     "text": "Este is this, near the speaker. Ese is that, near the listener. Aquel is that one over there, away from both. Each agrees in gender and number with the noun it points at.",
      "examples": [
       "este auto — this car",
       "esta casa — this house",
       "esos autos — those cars",
       "aquella casa — that house over there"
-     ]
+     ],
+     "trick": "**este** = near me · **ese** = near you · **aquel** = over there",
+     "table": {
+      "cols": [
+       "Pointing at",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "this",
+        "est**e**",
+        "est**a**"
+       ],
+       [
+        "these",
+        "est**os**",
+        "est**as**"
+       ],
+       [
+        "that (near you)",
+        "es**e**",
+        "es**a**"
+       ],
+       [
+        "those (near you)",
+        "es**os**",
+        "es**as**"
+       ],
+       [
+        "that (over there)",
+        "aquel",
+        "aquell**a**"
+       ],
+       [
+        "those (over there)",
+        "aquell**os**",
+        "aquell**as**"
+       ]
+      ]
+     }
     },
     {
      "episode": 68,
@@ -594,7 +1059,8 @@
      "examples": [
       "Quiero este. — I want this one.",
       "Esa es mía. — That one is mine."
-     ]
+     ],
+     "trick": "Drop the noun: **este** alone = this one."
     }
    ],
    "vocab": [
@@ -618,7 +1084,8 @@
      "examples": [
       "Yo hablo, él no. — I speak, he doesn't.",
       "Ella vive aquí. — She lives here."
-     ]
+     ],
+     "trick": "The ending already says who — add yo / él / ella only for contrast."
     },
     {
      "episode": 22,
@@ -627,7 +1094,8 @@
      "examples": [
       "Usted habla. — You (formal) speak.",
       "habla — he/she/you (formal) speaks"
-     ]
+     ],
+     "trick": "**Usted** takes the él / ella ending: usted habl**a**."
     },
     {
      "episode": 24,
@@ -636,7 +1104,52 @@
      "examples": [
       "Ustedes hablan. — You all speak.",
       "¿Ustedes vienen? — Are you all coming?"
-     ]
+     ],
+     "trick": "**Ustedes** takes the ellos ending: ustedes habl**an**.",
+     "table": {
+      "cols": [
+       "Pronoun",
+       "Meaning",
+       "hablar"
+      ],
+      "rows": [
+       [
+        "yo",
+        "I",
+        "habl**o**"
+       ],
+       [
+        "tú",
+        "you (informal)",
+        "habl**as**"
+       ],
+       [
+        "él / ella",
+        "he / she",
+        "habl**a**"
+       ],
+       [
+        "usted",
+        "you (formal)",
+        "habl**a**"
+       ],
+       [
+        "nosotros",
+        "we",
+        "habl**amos**"
+       ],
+       [
+        "ellos / ellas",
+        "they",
+        "habl**an**"
+       ],
+       [
+        "ustedes",
+        "you all",
+        "habl**an**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -661,7 +1174,8 @@
      "examples": [
       "Lo tolero. — I tolerate it.",
       "La veo. — I see her/it."
-     ]
+     ],
+     "trick": "It goes **before** the verb: **lo** (masc.) / **la** (fem.) tolero."
     },
     {
      "episode": 17,
@@ -670,7 +1184,27 @@
      "examples": [
       "Los cuelgan. — They hang them.",
       "Los cuelga. — She hangs them."
-     ]
+     ],
+     "trick": "Them = **los** / **las**, same slot before the verb.",
+     "table": {
+      "cols": [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "it",
+        "lo",
+        "la"
+       ],
+       [
+        "them",
+        "los",
+        "las"
+       ]
+      ]
+     }
     },
     {
      "episode": 22,
@@ -679,7 +1213,27 @@
      "examples": [
       "Lo veo. — I see him.",
       "Los veo. — I see them."
-     ]
+     ],
+     "trick": "Same words for people: **lo** veo = I see him.",
+     "table": {
+      "cols": [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      "rows": [
+       [
+        "it / him / her",
+        "lo",
+        "la"
+       ],
+       [
+        "them",
+        "los",
+        "las"
+       ]
+      ]
+     }
     },
     {
      "episode": 37,
@@ -689,7 +1243,27 @@
       "Lo veo. — I see him.",
       "Le hablo. — I speak to him.",
       "Le doy el libro. — I give him the book."
-     ]
+     ],
+     "trick": "Acted on → **lo / la** · done to or for → **le**",
+     "table": {
+      "cols": [
+       "",
+       "Acted on (direct)",
+       "To / for (indirect)"
+      ],
+      "rows": [
+       [
+        "him",
+        "**lo** veo",
+        "**le** hablo"
+       ],
+       [
+        "her",
+        "**la** veo",
+        "**le** hablo"
+       ]
+      ]
+     }
     },
     {
      "episode": 39,
@@ -698,7 +1272,8 @@
      "examples": [
       "Me lo das. — You give it to me.",
       "Te lo digo. — I tell it to you."
-     ]
+     ],
+     "trick": "Two pronouns: indirect first, then direct — **me lo**, think “melody”."
     },
     {
      "episode": 57,
@@ -708,7 +1283,8 @@
       "lo importante — the important thing",
       "lo mismo — the same thing",
       "Lo sé. — I know (it)."
-     ]
+     ],
+     "trick": "**lo** + adjective = “the … thing”: lo importante."
     }
    ],
    "vocab": [
@@ -734,7 +1310,32 @@
      "examples": [
       "Se lo doy. — I give it to him.",
       "Se las doy. — I give them to her."
-     ]
+     ],
+     "trick": "**le / les** + lo, la, los, las → **se** lo, se la…",
+     "table": {
+      "cols": [
+       "Would be",
+       "Becomes"
+      ],
+      "rows": [
+       [
+        "le lo",
+        "**se** lo"
+       ],
+       [
+        "le la",
+        "**se** la"
+       ],
+       [
+        "le los",
+        "**se** los"
+       ],
+       [
+        "les las",
+        "**se** las"
+       ]
+      ]
+     }
     },
     {
      "episode": 62,
@@ -743,7 +1344,8 @@
      "examples": [
       "Se lo di. — I gave it to him.",
       "Se lo dije. — I told it to him."
-     ]
+     ],
+     "trick": "Same swap in the past: **se** lo di."
     }
    ],
    "vocab": [
@@ -765,7 +1367,8 @@
      "examples": [
       "Duermo. — I sleep.",
       "Me duermo. — I fall asleep."
-     ]
+     ],
+     "trick": "**me** + verb points it back at yourself — and can shift the meaning."
     },
     {
      "episode": 26,
@@ -783,7 +1386,8 @@
      "examples": [
       "Se llama Ana. — Her name is Ana.",
       "Se dice que… — It is said that…"
-     ]
+     ],
+     "trick": "**se** = himself / herself / itself / themselves — or impersonal “one”."
     },
     {
      "episode": 47,
@@ -792,7 +1396,8 @@
      "examples": [
       "Me quedaba aquí. — I used to stay here.",
       "Me llamaba Ana. — I was called Ana."
-     ]
+     ],
+     "trick": "Pronoun stays in front in the past: **me** quedaba."
     }
    ],
    "vocab": [
@@ -816,7 +1421,27 @@
      "examples": [
       "Soy estudiante. — I am a student.",
       "Estoy cansado. — I am tired."
-     ]
+     ],
+     "trick": "**Ser** = what it is · **Estar** = how or where it is",
+     "table": {
+      "cols": [
+       "",
+       "Ser",
+       "Estar"
+      ],
+      "rows": [
+       [
+        "for",
+        "identity, defining traits",
+        "states, conditions, location"
+       ],
+       [
+        "I form",
+        "s**oy**",
+        "est**oy**"
+       ]
+      ]
+     }
     },
     {
      "episode": 30,
@@ -826,17 +1451,75 @@
       "Estoy aquí. — I am here.",
       "¿Dónde estás? — Where are you?",
       "Está bien. — It's fine."
-     ]
+     ],
+     "trick": "Estar = **estoy**, then the normal **-ar** endings.",
+     "table": {
+      "cols": [
+       "Who",
+       "estar"
+      ],
+      "rows": [
+       [
+        "yo",
+        "est**oy**"
+       ],
+       [
+        "tú",
+        "est**ás**"
+       ],
+       [
+        "él / ella / usted",
+        "est**á**"
+       ],
+       [
+        "nosotros",
+        "est**amos**"
+       ],
+       [
+        "ellos / ustedes",
+        "est**án**"
+       ]
+      ]
+     }
     },
     {
      "episode": 31,
      "heading": "Ser in practice",
-     "text": "Ser handles what something fundamentally is: origin, profession, material, the time. Its forms are soy, eres, es, somos, son.",
+     "text": "Ser handles what something fundamentally is: origin, profession, material, the time. Its forms are irregular, so they are worth knowing by sight.",
      "examples": [
       "Es importante. — It is important.",
       "Soy de España. — I am from Spain.",
       "Son las tres. — It's three o'clock."
-     ]
+     ],
+     "trick": "Ser = what it fundamentally is: origin, job, material, the time.",
+     "table": {
+      "cols": [
+       "Who",
+       "ser"
+      ],
+      "rows": [
+       [
+        "yo",
+        "soy"
+       ],
+       [
+        "tú",
+        "eres"
+       ],
+       [
+        "él / ella / usted",
+        "es"
+       ],
+       [
+        "nosotros",
+        "somos"
+       ],
+       [
+        "ellos / ustedes",
+        "son"
+       ]
+      ]
+     }
     },
     {
      "episode": 32,
@@ -847,7 +1530,27 @@
       "Está aburrido. — He is bored.",
       "Es listo. — He is clever.",
       "Está listo. — He is ready."
-     ]
+     ],
+     "trick": "Same adjective, other verb → other meaning.",
+     "table": {
+      "cols": [
+       "Adjective",
+       "with ser",
+       "with estar"
+      ],
+      "rows": [
+       [
+        "aburrido",
+        "boring",
+        "bored"
+       ],
+       [
+        "listo",
+        "clever",
+        "ready"
+       ]
+      ]
+     }
     },
     {
      "episode": 33,
@@ -856,7 +1559,22 @@
      "examples": [
       "Está rico. — It tastes delicious.",
       "Es rico. — He is rich."
-     ]
+     ],
+     "trick": "Naming the thing → **ser** · describing its current state → **estar**",
+     "table": {
+      "cols": [
+       "Adjective",
+       "with ser",
+       "with estar"
+      ],
+      "rows": [
+       [
+        "rico",
+        "rich",
+        "delicious (tastes)"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -883,7 +1601,32 @@
       "hablar → hablando — speaking",
       "comer → comiendo — eating",
       "Estoy hablando. — I am speaking."
-     ]
+     ],
+     "trick": "**-ar** → **-ando** · **-er/-ir** → **-iendo** · estar + it = right now",
+     "table": {
+      "cols": [
+       "Group",
+       "Add",
+       "Example"
+      ],
+      "rows": [
+       [
+        "-ar",
+        "-ando",
+        "habl**ando**"
+       ],
+       [
+        "-er",
+        "-iendo",
+        "com**iendo**"
+       ],
+       [
+        "-ir",
+        "-iendo",
+        "viv**iendo**"
+       ]
+      ]
+     }
     },
     {
      "episode": 35,
@@ -893,7 +1636,8 @@
       "saliendo — leaving",
       "comprando — buying",
       "Sin hablar. — Without speaking."
-     ]
+     ],
+     "trick": "After a preposition, use the infinitive: **sin hablar**."
     },
     {
      "episode": 52,
@@ -902,7 +1646,8 @@
      "examples": [
       "Estaba hablando. — I was speaking.",
       "Hablaba. — I was speaking / I used to speak."
-     ]
+     ],
+     "trick": "I was doing = **estaba** + -ando / -iendo, or just the line."
     }
    ],
    "vocab": [
@@ -926,7 +1671,8 @@
      "examples": [
       "Voy a hablar. — I am going to speak.",
       "Vamos a verla. — We are going to see her."
-     ]
+     ],
+     "trick": "**voy a** + infinitive = going to — no new endings."
     },
     {
      "episode": 20,
@@ -935,7 +1681,8 @@
      "examples": [
       "La veo más tarde. — I'm seeing her later.",
       "Desayuno con ellos mañana. — I'm having breakfast with them tomorrow."
-     ]
+     ],
+     "trick": "Present tense + a time word (mañana, más tarde) = future."
     }
    ],
    "vocab": [
@@ -956,12 +1703,53 @@
     {
      "episode": 36,
      "heading": "Endings on the infinitive",
-     "text": "Unusually, the future endings attach to the complete infinitive rather than to a stem: -é, -ás, -á, -emos, -án. Because nothing is removed, the verb stays recognisable.",
+     "text": "Unusually, the future endings attach to the complete infinitive rather than to a stem. Because nothing is removed, the verb stays recognisable — and all three groups share the same endings.",
      "examples": [
       "hablar → hablaré — I will speak",
       "comer → comeré — I will eat",
       "hablaremos — we will speak"
-     ]
+     ],
+     "trick": "Keep the whole infinitive, add **-é, -ás, -á, -emos, -án**.",
+     "table": {
+      "cols": [
+       "Who",
+       "hablar",
+       "comer",
+       "vivir"
+      ],
+      "rows": [
+       [
+        "yo",
+        "hablar**é**",
+        "comer**é**",
+        "vivir**é**"
+       ],
+       [
+        "tú",
+        "hablar**ás**",
+        "comer**ás**",
+        "vivir**ás**"
+       ],
+       [
+        "él / ella / usted",
+        "hablar**á**",
+        "comer**á**",
+        "vivir**á**"
+       ],
+       [
+        "nosotros",
+        "hablar**emos**",
+        "comer**emos**",
+        "vivir**emos**"
+       ],
+       [
+        "ellos / ustedes",
+        "hablar**án**",
+        "comer**án**",
+        "vivir**án**"
+       ]
+      ]
+     }
     },
     {
      "episode": 37,
@@ -972,7 +1760,8 @@
       "darás — you will give",
       "daremos — we will give",
       "darán — they will give"
-     ]
+     ],
+     "trick": "Any verb: infinitive + ending — dar**é**, dar**ás**, dar**emos**…"
     },
     {
      "episode": 41,
@@ -981,7 +1770,8 @@
      "examples": [
       "hablaré — I will speak",
       "hablaría — I would speak"
-     ]
+     ],
+     "trick": "will = infinitive + **-é** · would = infinitive + **-ía**"
     }
    ],
    "vocab": [
@@ -1004,17 +1794,53 @@
      "examples": [
       "Me gustaría hablar. — I would like to speak.",
       "¿Podría ayudarme? — Could you help me?"
-     ]
+     ],
+     "trick": "Soften it: **me gustaría** / **querría** = I'd like · **podría** = I could"
     },
     {
      "episode": 43,
      "heading": "I would, I should",
-     "text": "The conditional endings -ía, -ías, -ía, -íamos, -ían go on the full infinitive. Debería is should, from deber.",
+     "text": "The conditional endings go on the full infinitive, exactly like the future. Debería is should, from deber.",
      "examples": [
       "hablaría — I would speak",
       "debería hablar — I should speak",
       "tendría — I would have"
-     ]
+     ],
+     "trick": "Full infinitive + **-ía, -ías, -ía, -íamos, -ían**.",
+     "table": {
+      "cols": [
+       "Who",
+       "hablar",
+       "deber"
+      ],
+      "rows": [
+       [
+        "yo",
+        "hablar**ía**",
+        "deber**ía**"
+       ],
+       [
+        "tú",
+        "hablar**ías**",
+        "deber**ías**"
+       ],
+       [
+        "él / ella / usted",
+        "hablar**ía**",
+        "deber**ía**"
+       ],
+       [
+        "nosotros",
+        "hablar**íamos**",
+        "deber**íamos**"
+       ],
+       [
+        "ellos / ustedes",
+        "hablar**ían**",
+        "deber**ían**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -1039,7 +1865,32 @@
       "He terminado. — I have finished.",
       "Hemos dormido. — We have slept.",
       "Han bailado. — They have danced."
-     ]
+     ],
+     "trick": "**tener** = to own · **haber** + participle = have done",
+     "table": {
+      "cols": [
+       "Who",
+       "haber"
+      ],
+      "rows": [
+       [
+        "yo",
+        "**he**"
+       ],
+       [
+        "él / ella / usted",
+        "**ha**"
+       ],
+       [
+        "nosotros",
+        "**hemos**"
+       ],
+       [
+        "ellos / ustedes",
+        "**han**"
+       ]
+      ]
+     }
     },
     {
      "episode": 22,
@@ -1048,7 +1899,8 @@
      "examples": [
       "terminado → terminar — to finish",
       "Lo he terminado. — I have finished it."
-     ]
+     ],
+     "trick": "**-ado** → it's an -ar verb: terminado → terminar."
     },
     {
      "episode": 46,
@@ -1058,7 +1910,8 @@
       "hablar → hablado — spoken",
       "comer → comido — eaten",
       "vivir → vivido — lived"
-     ]
+     ],
+     "trick": "**-ar** → **-ado** · **-er/-ir** → **-ido**"
     },
     {
      "episode": 54,
@@ -1067,7 +1920,8 @@
      "examples": [
       "una puerta cerrada — a closed door",
       "los libros vendidos — the sold books"
-     ]
+     ],
+     "trick": "Participle as adjective agrees: cerrad**o**, cerrad**a**, cerrad**os**, cerrad**as**."
     },
     {
      "episode": 55,
@@ -1077,7 +1931,37 @@
       "Habría podido salir. — I would have been able to go out.",
       "Debería haber hablado. — I should have spoken.",
       "hacer → hecho — done"
-     ]
+     ],
+     "trick": "would have = **habría** + participle · should have = **debería haber** + participle",
+     "table": {
+      "cols": [
+       "Infinitive",
+       "Participle",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        "hacer",
+        "hecho",
+        "done"
+       ],
+       [
+        "decir",
+        "dicho",
+        "said"
+       ],
+       [
+        "ver",
+        "visto",
+        "seen"
+       ],
+       [
+        "poner",
+        "puesto",
+        "put"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -1103,17 +1987,67 @@
      "examples": [
       "I was eating — the line",
       "I ate — the dot"
-     ]
+     ],
+     "trick": "**Line** = ongoing or habitual · **Dot** = one completed point",
+     "table": {
+      "cols": [
+       "English",
+       "In Spanish"
+      ],
+      "rows": [
+       [
+        "I was eating",
+        "the line"
+       ],
+       [
+        "I ate",
+        "the dot"
+       ],
+       [
+        "I have eaten",
+        "haber + participle"
+       ]
+      ]
+     }
     },
     {
      "episode": 46,
      "heading": "-ar endings",
-     "text": "For -ar verbs the line endings are -aba, -abas, -aba, -ábamos, -aban. It translates as both I was speaking and I used to speak.",
+     "text": "It translates as both I was speaking and I used to speak. Watch the written accent in the we form: hablábamos.",
      "examples": [
       "hablaba — I was speaking / I used to speak",
       "hablábamos — we used to speak",
       "hablaban — they used to speak"
-     ]
+     ],
+     "trick": "-ar line: drop **-ar**, add **-aba**.",
+     "table": {
+      "cols": [
+       "Who",
+       "hablar"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**aba**"
+       ],
+       [
+        "tú",
+        "habl**abas**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**aba**"
+       ],
+       [
+        "nosotros",
+        "habl**ábamos**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**aban**"
+       ]
+      ]
+     }
     },
     {
      "episode": 47,
@@ -1122,17 +2056,59 @@
      "examples": [
       "Me quedaba aquí. — I used to stay here.",
       "Se llamaba Ana. — She was called Ana."
-     ]
+     ],
+     "trick": "Pronoun stays in front: **me** quedaba, **se** llamaba."
     },
     {
      "episode": 48,
      "heading": "-er and -ir endings",
-     "text": "For -er and -ir verbs the line endings are -ía, -ías, -ía, -íamos, -ían. As everywhere except the present-tense we form, the two families behave identically.",
+     "text": "The -er and -ir families share one set of line endings. As everywhere except the present-tense we form, the two behave identically.",
      "examples": [
       "comía — I was eating",
       "vivía — I used to live",
       "comíamos — we used to eat"
-     ]
+     ],
+     "trick": "-er/-ir line: drop the ending, add **-ía**.",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**aba**",
+        "com**ía**",
+        "viv**ía**"
+       ],
+       [
+        "tú",
+        "habl**abas**",
+        "com**ías**",
+        "viv**ías**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**aba**",
+        "com**ía**",
+        "viv**ía**"
+       ],
+       [
+        "nosotros",
+        "habl**ábamos**",
+        "com**íamos**",
+        "viv**íamos**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**aban**",
+        "com**ían**",
+        "viv**ían**"
+       ]
+      ]
+     }
     },
     {
      "episode": 49,
@@ -1143,7 +2119,48 @@
       "iba — I/he was going",
       "veía — I/he used to see",
       "tenía — I had"
-     ]
+     ],
+     "trick": "Only three line irregulars: **era**, **iba**, **veía**.",
+     "table": {
+      "cols": [
+       "Who",
+       "ser",
+       "ir",
+       "ver"
+      ],
+      "rows": [
+       [
+        "yo",
+        "era",
+        "iba",
+        "veía"
+       ],
+       [
+        "tú",
+        "eras",
+        "ibas",
+        "veías"
+       ],
+       [
+        "él / ella / usted",
+        "era",
+        "iba",
+        "veía"
+       ],
+       [
+        "nosotros",
+        "éramos",
+        "íbamos",
+        "veíamos"
+       ],
+       [
+        "ellos / ustedes",
+        "eran",
+        "iban",
+        "veían"
+       ]
+      ]
+     }
     },
     {
      "episode": 53,
@@ -1153,7 +2170,8 @@
       "podía — I could / I was able to",
       "tenía que — I had to",
       "quería — I wanted"
-     ]
+     ],
+     "trick": "Past could / had / wanted, as a state → the line: podía, tenía, quería."
     }
    ],
    "vocab": [
@@ -1181,7 +2199,27 @@
       "hablé — I spoke",
       "habló — he/she/you (formal) spoke",
       "Dejarlo así. — Leave it like that."
-     ]
+     ],
+     "trick": "-ar dot: I → **-é**, he / she → **-ó**. The accent matters.",
+     "table": {
+      "cols": [
+       "Who",
+       "Present",
+       "Dot (past)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**o**",
+        "habl**é**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**a**",
+        "habl**ó**"
+       ]
+      ]
+     }
     },
     {
      "episode": 59,
@@ -1192,7 +2230,30 @@
       "comió — he ate",
       "viví — I lived",
       "salió — he left"
-     ]
+     ],
+     "trick": "-er/-ir dot: I → **-í**, he / she → **-ió**.",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**é**",
+        "com**í**",
+        "viv**í**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**ó**",
+        "com**ió**",
+        "viv**ió**"
+       ]
+      ]
+     }
     },
     {
      "episode": 60,
@@ -1202,7 +2263,36 @@
       "hablamos — we spoke / we speak",
       "comimos — we ate",
       "vivimos — we lived / we live"
-     ]
+     ],
+     "trick": "We form: **-amos** (same as present) · **-imos** for -er and -ir",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**é**",
+        "com**í**",
+        "viv**í**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**ó**",
+        "com**ió**",
+        "viv**ió**"
+       ],
+       [
+        "nosotros",
+        "habl**amos**",
+        "com**imos**",
+        "viv**imos**"
+       ]
+      ]
+     }
     },
     {
      "episode": 62,
@@ -1211,7 +2301,8 @@
      "examples": [
       "Se lo di. — I gave it to him.",
       "dio — he gave"
-     ]
+     ],
+     "trick": "Dar in the dot: **di** (I gave), **dio** (he gave)."
     },
     {
      "episode": 64,
@@ -1222,7 +2313,48 @@
       "hablaron — they spoke",
       "comiste — you ate",
       "comieron — they ate"
-     ]
+     ],
+     "trick": "tú → **-aste / -iste** · they → **-aron / -ieron**",
+     "table": {
+      "cols": [
+       "Who",
+       "-ar (hablar)",
+       "-er (comer)",
+       "-ir (vivir)"
+      ],
+      "rows": [
+       [
+        "yo",
+        "habl**é**",
+        "com**í**",
+        "viv**í**"
+       ],
+       [
+        "tú",
+        "habl**aste**",
+        "com**iste**",
+        "viv**iste**"
+       ],
+       [
+        "él / ella / usted",
+        "habl**ó**",
+        "com**ió**",
+        "viv**ió**"
+       ],
+       [
+        "nosotros",
+        "habl**amos**",
+        "com**imos**",
+        "viv**imos**"
+       ],
+       [
+        "ellos / ustedes",
+        "habl**aron**",
+        "com**ieron**",
+        "viv**ieron**"
+       ]
+      ]
+     }
     }
    ],
    "vocab": [
@@ -1248,7 +2380,8 @@
      "examples": [
       "Me parecía bien pero cuando lo vi no me gustó. — It seemed good to me but when I saw it I didn't like it.",
       "Estudiaba cuando llegaste. — I was studying when you arrived."
-     ]
+     ],
+     "trick": "Background → **line** · the event that cuts in → **dot**, joined by **cuando**."
     }
    ],
    "vocab": [
@@ -1273,7 +2406,8 @@
       "para — for",
       "a — to",
       "Voy con ella. — I'm going with her."
-     ]
+     ],
+     "trick": "**con** = with · **para** = for · **a** = to"
     },
     {
      "episode": 40,
@@ -1283,7 +2417,8 @@
       "de — of/from",
       "el libro de Ana — Ana's book",
       "desde aquí — from here"
-     ]
+     ],
+     "trick": "**de** = of / from / 's · **desde** = from (a starting point)"
     },
     {
      "episode": 56,
@@ -1292,7 +2427,8 @@
      "examples": [
       "el hombre que habla — the man who speaks",
       "con quien hablo — with whom I speak"
-     ]
+     ],
+     "trick": "**que** = who / that · after a preposition, people take **quien**"
     }
    ],
    "vocab": [
@@ -1319,7 +2455,32 @@
       "Es para ti. — It's for you.",
       "Gracias por todo. — Thanks for everything.",
       "por la calle — along the street"
-     ]
+     ],
+     "trick": "**Para** looks ahead · **por** looks at what's behind or through",
+     "table": {
+      "cols": [
+       "",
+       "Para",
+       "Por"
+      ],
+      "rows": [
+       [
+        "looks at",
+        "the goal ahead",
+        "the reason behind"
+       ],
+       [
+        "covers",
+        "recipient, deadline, goal",
+        "reason, route, price"
+       ],
+       [
+        "e.g.",
+        "Es **para** ti.",
+        "Gracias **por** todo."
+       ]
+      ]
+     }
     },
     {
      "episode": 51,
@@ -1329,7 +2490,8 @@
       "por eso — that's why",
       "para siempre — forever",
       "por fin — finally"
-     ]
+     ],
+     "trick": "When a phrase resists the rule, store it whole: por eso, para siempre."
     },
     {
      "episode": 52,
@@ -1338,7 +2500,8 @@
      "examples": [
       "Estudio para aprender. — I study in order to learn.",
       "para hablar — in order to speak"
-     ]
+     ],
+     "trick": "**para** + infinitive = in order to"
     }
    ],
    "vocab": [
@@ -1363,7 +2526,8 @@
       "¿Por qué? — Why?",
       "¿Qué quieres? — What do you want?",
       "¿Dónde viven? — Where do they live?"
-     ]
+     ],
+     "trick": "Question word first, then normal statement order: **¿Por qué?**"
     },
     {
      "episode": 13,
@@ -1372,7 +2536,40 @@
      "examples": [
       "¿Cuándo empiezas? — When do you start?",
       "¿Cómo estás? — How are you?"
-     ]
+     ],
+     "trick": "Question words carry an accent and sit at the front.",
+     "table": {
+      "cols": [
+       "Spanish",
+       "English"
+      ],
+      "rows": [
+       [
+        "qué",
+        "what"
+       ],
+       [
+        "cuándo",
+        "when"
+       ],
+       [
+        "cómo",
+        "how"
+       ],
+       [
+        "quién",
+        "who"
+       ],
+       [
+        "dónde",
+        "where"
+       ],
+       [
+        "por qué",
+        "why"
+       ]
+      ]
+     }
     },
     {
      "episode": 19,
@@ -1381,7 +2578,8 @@
      "examples": [
       "No vivo aquí. — I don't live here.",
       "¿Por qué no las ves? — Why don't you see them?"
-     ]
+     ],
+     "trick": "**no** right before the verb · double negatives are correct"
     },
     {
      "episode": 65,
@@ -1418,7 +2616,27 @@
       "Me gusta. — I like it.",
       "Me gustan. — I like them.",
       "Me gusta hablar. — I like speaking."
-     ]
+     ],
+     "trick": "Gustar = “it pleases me”: **gusta** for one thing, **gustan** for many.",
+     "table": {
+      "cols": [
+       "Spanish",
+       "Literally",
+       "Means"
+      ],
+      "rows": [
+       [
+        "Me gust**a**.",
+        "It pleases me.",
+        "I like it."
+       ],
+       [
+        "Me gust**an**.",
+        "They please me.",
+        "I like them."
+       ]
+      ]
+     }
     },
     {
      "episode": 45,
@@ -1427,7 +2645,8 @@
      "examples": [
       "Me interesa. — It interests me.",
       "Me parece bien. — It seems good to me."
-     ]
+     ],
+     "trick": "Same shape: **me** interesa, **me** parece — it does it to me."
     },
     {
      "episode": 63,
@@ -1436,7 +2655,8 @@
      "examples": [
       "No me gustó. — I didn't like it.",
       "Me acuerdo. — I remember."
-     ]
+     ],
+     "trick": "Same shape in the dot: **me gustó** = it pleased me."
     },
     {
      "episode": 66,
@@ -1445,7 +2665,8 @@
      "examples": [
       "Me duele la pierna. — My leg hurts me.",
       "el dolor — the pain"
-     ]
+     ],
+     "trick": "You don't hurt — it hurts you: **me duele** (o → ue)."
     }
    ],
    "vocab": [
@@ -1471,16 +2692,18 @@
       "¿Qué pasa? — What's happening?",
       "Pienso que sí. — I think so.",
       "Pierdo — I lose"
-     ]
+     ],
+     "trick": "pensar → p**ie**nso · perder → p**ie**rdo (e → ie)"
     },
     {
      "episode": 16,
      "heading": "Empezar and comenzar",
-     "text": "Both mean to start. Comenzar is easier to remember from English commence and does not split, but empezar is the one you will hear more — and it splits its e to ie.",
+     "text": "Both mean to start, and both split their e to ie under pressure: empiezo, comienzo. Comenzar is easier to remember from English commence, but empezar is the one you will hear more.",
      "examples": [
       "Empiezo — I start",
       "¿Cuándo empiezas? — When are you starting?"
-     ]
+     ],
+     "trick": "Both split **e → ie**: emp**ie**zo, com**ie**nzo."
     },
     {
      "episode": 25,
@@ -1489,7 +2712,8 @@
      "examples": [
       "Son las tres. — It's three o'clock.",
       "Quedamos a las ocho. — Let's meet at eight."
-     ]
+     ],
+     "trick": "The time → **son las** tres · to meet up → **quedar**"
     },
     {
      "episode": 26,
@@ -1499,7 +2723,8 @@
       "Tengo que hablar. — I have to speak.",
       "Hay que hacerlo. — It has to be done.",
       "Me llamo Kevin. — My name is Kevin."
-     ]
+     ],
+     "trick": "**tengo que** + infinitive = I have to · **hay que** = one has to"
     },
     {
      "episode": 65,
@@ -1536,7 +2761,32 @@
       "mi casa — my house",
       "mis casas — my houses",
       "Es mío. — It's mine."
-     ]
+     ],
+     "trick": "Before the noun: **mi / tu / su** · standing alone: **mío / tuyo / suyo**",
+     "table": {
+      "cols": [
+       "",
+       "Before the noun",
+       "Standing alone"
+      ],
+      "rows": [
+       [
+        "my · mine",
+        "mi · mi**s**",
+        "mí**o** · mí**a**"
+       ],
+       [
+        "your · yours",
+        "tu · tu**s**",
+        "tuy**o** · tuy**a**"
+       ],
+       [
+        "his, her · his, hers",
+        "su · su**s**",
+        "suy**o** · suy**a**"
+       ]
+      ]
+     }
     },
     {
      "episode": 66,
@@ -1545,7 +2795,8 @@
      "examples": [
       "el libro de Ana — Ana's book",
       "la casa de mi madre — my mother's house"
-     ]
+     ],
+     "trick": "No 's in Spanish: Ana's book = **el libro de Ana**."
     }
    ],
    "vocab": [
