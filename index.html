@@ -63,6 +63,8 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
   radial-gradient(circle at 1px 1px,#dcdccf 1px,transparent 0) 0 0/26px 26px, var(--paper);
   touch-action:none;cursor:grab}
 .stage.grabbing{cursor:grabbing}
+/* the map is for panning, not selecting: dragging must never highlight card text */
+.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .canvas{position:absolute;top:0;left:0;transform-origin:0 0}
 .wires{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
 .leaf.is-hidden{visibility:hidden;pointer-events:none}
@@ -1107,6 +1109,7 @@ function wireUI(){
 
   stage.addEventListener('pointerdown',e=>{
     if(isTool(e)) return;
+    if(e.pointerType==='mouse'){ const sel=getSelection(); if(sel) sel.removeAllRanges(); }
     const r=stage.getBoundingClientRect();
     pts.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
     /* Capture is a nicety; never let it abort gesture setup. On a card, wait
