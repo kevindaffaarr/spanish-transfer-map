@@ -1,0 +1,189 @@
+{
+ "sections": [
+  {
+   "id": "greetings",
+   "title": "Greetings & ¿Qué tal?",
+   "trick": "Answer, then bounce it back: **Bien, ¿y tú?**",
+   "cols": ["You hear", "You say", "Meaning"],
+   "rows": [
+    ["¡Hola! ¿Qué tal?", "¡Hola! Bien, **¿y tú?**", "Hi! How's it going? — Good, you?"],
+    ["¿Cómo estás?", "Muy bien, gracias. **¿Y tú?**", "How are you? — Very well, thanks. You?"],
+    ["¿Cómo está (usted)?", "Bien, gracias. **¿Y usted?**", "How are you? (formal)"],
+    ["¿Qué tal?", "**Regular.** / **Tirando.**", "So-so. / Getting by."],
+    ["Buenos días.", "**Buenos días.**", "Good morning — until lunch (~2 pm)"],
+    ["Buenas tardes.", "**Buenas tardes.**", "Good afternoon / evening — until dark"],
+    ["Buenas noches.", "**Buenas noches.**", "Good evening / good night"],
+    ["¡Buenas!", "**¡Buenas!**", "Hi! — casual, any time of day"]
+   ],
+   "notes": [
+    "Strangers and older people: **usted** is the polite choice, but **tú** is very common in Spain — even with shop staff. If they use tú with you, use it back.",
+    "Friends greet with **dos besos** — a light cheek-to-cheek kiss on each side. Handshakes are normal in business."
+   ]
+  },
+  {
+   "id": "goodbyes",
+   "title": "Goodbyes",
+   "trick": "**Hasta luego** works for any goodbye — even if you'll never see them again.",
+   "cols": ["You say", "They say", "Meaning"],
+   "rows": [
+    ["**Hasta luego.**", "Hasta luego.", "See you — the everyday Spanish goodbye"],
+    ["**Adiós.**", "Adiós. / Hasta luego.", "Bye."],
+    ["**Hasta mañana.**", "Hasta mañana.", "See you tomorrow."],
+    ["**Hasta pronto.**", "¡Hasta pronto!", "See you soon."],
+    ["**Nos vemos.**", "Venga, nos vemos.", "See you around."],
+    ["**¡Que vaya bien!**", "Gracias, **igualmente**.", "Hope it goes well! — Thanks, you too."],
+    ["**¡Buen fin de semana!**", "**Igualmente.**", "Have a good weekend! — Same to you."],
+    ["**Venga, me voy.**", "Venga, hasta luego.", "Right, I'm off. — OK, see you."]
+   ],
+   "notes": [
+    "**Igualmente** answers any good wish: buen día, buen viaje, feliz Navidad…",
+    "Leaving a shop or bar, a quick **Adiós, gracias** or **Hasta luego** is normal."
+   ]
+  },
+  {
+   "id": "fillers",
+   "title": "Fillers: bueno, pues, vale…",
+   "trick": "**Vale** is Spain's OK — you'll hear (and say) it all day.",
+   "cols": ["Word", "Example", "Meaning"],
+   "rows": [
+    ["**bueno**", "**Bueno**, me voy.", "well… / right — to start or wrap up"],
+    ["**pues**", "**Pues**… no sé.", "well… / so — while you think"],
+    ["**vale**", "¿A las ocho? — **Vale.**", "OK, sure"],
+    ["**claro**", "¿Vienes? — Sí, **claro**.", "of course"],
+    ["**a ver**", "**A ver**… un café y una tostada.", "let's see"],
+    ["**venga**", "**Venga**, hasta luego.", "come on · OK, deal · bye then"],
+    ["**es que…**", "**Es que** no tengo tiempo.", "the thing is… — before an excuse"],
+    ["**o sea**", "**O sea**, mañana no.", "I mean… / so…"]
+   ],
+   "notes": [
+    "**Bueno** at the start buys you a second to think; at the end it signals you're wrapping up."
+   ]
+  },
+  {
+   "id": "reactions",
+   "title": "Thanks, sorry & reactions",
+   "trick": "Someone apologises? **No pasa nada** — no problem.",
+   "cols": ["They say", "You say", "Meaning"],
+   "rows": [
+    ["Gracias.", "**De nada.**", "Thanks. — You're welcome."],
+    ["Muchas gracias.", "**Gracias a ti.**", "Thanks a lot. — Thank you!"],
+    ["Perdona…", "**¿Sí? Dime.**", "Excuse me… — Yes? Go ahead."],
+    ["Lo siento.", "**No pasa nada.**", "I'm sorry. — No worries."],
+    ["Mañana empiezo en IE.", "**¡Qué bien!**", "I start at IE tomorrow. — Great!"],
+    ["No puedo ir.", "**¡Qué pena!**", "I can't make it. — What a shame."],
+    ["He perdido el móvil.", "**¡Vaya! ¿En serio?**", "I've lost my phone. — Oh no! Really?"]
+   ],
+   "notes": [
+    "To get attention or say sorry: **perdona** (tú), **perdone** (usted). **Perdón** works for bumping into someone."
+   ]
+  },
+  {
+   "id": "cafe",
+   "title": "Ordering at a café or bar",
+   "trick": "In Spain, order with **¿Me pones…?** — or just **Un café, por favor**.",
+   "cols": ["You hear", "You say", "Meaning"],
+   "rows": [
+    ["¿Qué te pongo?", "**¿Me pones** un café con leche?", "What can I get you? — Can I have a white coffee?"],
+    ["¿Qué vas a tomar?", "**Para mí**, un cortado.", "What are you having? — For me, a cortado."],
+    ["Dime.", "Un café solo, **por favor**.", "Go ahead. — An espresso, please."],
+    ["¿Para tomar aquí o para llevar?", "**Para llevar.** / **Para tomar aquí.**", "Here or to go? — To go. / Here."],
+    ["¿Algo más?", "**Nada más, gracias.**", "Anything else? — That's all, thanks."],
+    ["¿Algo más?", "**Y** una botella de agua.", "Anything else? — And a bottle of water."],
+    ["¿Qué le pongo?", "¿**Me pone** una caña?", "What can I get you? (usted) — Can I have a small beer?"]
+   ],
+   "notes": [
+    "**Quiero un café** isn't wrong, just blunt — add **por favor**, or use ¿Me pones…?",
+    "**café con leche** = white coffee · **cortado** = espresso with a dash of milk · **café solo** = espresso · **caña** = small draught beer."
+   ]
+  },
+  {
+   "id": "paying",
+   "title": "Paying & asking in shops",
+   "trick": "**¿Cuánto es?** for the total · **¿Cuánto cuesta?** for one item",
+   "cols": ["You say", "They say", "Meaning"],
+   "rows": [
+    ["**¿Cuánto es?**", "Son cuatro con cincuenta.", "How much is it? — It's 4.50."],
+    ["**¿Cuánto cuesta** esto?", "Doce euros.", "How much is this? — Twelve euros."],
+    ["**La cuenta, por favor.**", "Ahora mismo.", "The bill, please. — Right away."],
+    ["**¿Se puede pagar con tarjeta?**", "Sí, claro.", "Can I pay by card? — Of course."],
+    ["**¿Tiene** esto en la talla M?", "Ahora lo miro.", "Do you have this in M? — I'll check."],
+    ["**¿Me lo puedo probar?**", "Sí, los probadores están al fondo.", "Can I try it on? — The fitting rooms are at the back."]
+   ],
+   "notes": [
+    "Prices are said with **con** for the cents: 4,50 € = **cuatro con cincuenta**."
+   ]
+  },
+  {
+   "id": "shop-questions",
+   "title": "In a shop: what they ask you",
+   "trick": "Not buying yet? **Solo estoy mirando, gracias.**",
+   "cols": ["You hear", "You say", "Meaning"],
+   "rows": [
+    ["¿Te ayudo? / ¿Le puedo ayudar?", "No, gracias, **solo estoy mirando**.", "Can I help you? — Just looking, thanks."],
+    ["¿Qué talla usas?", "**La M.**", "What size are you? — Medium."],
+    ["¿Quieres bolsa?", "**No, gracias.** / **Sí, por favor.**", "Do you want a bag?"],
+    ["¿Es para regalo?", "**No, es para mí.**", "Is it a gift? — No, it's for me."],
+    ["¿Cómo vas a pagar?", "**Con tarjeta.** / **En efectivo.**", "How are you paying? — By card. / Cash."],
+    ["¿Algo más?", "**Nada más, gracias.**", "Anything else? — That's all, thanks."]
+   ],
+   "notes": [
+    "Shop staff may use **usted** (¿Le puedo ayudar?) or **tú** (¿Te ayudo?) — answer the same way, it's never a problem."
+   ]
+  },
+  {
+   "id": "survival",
+   "title": "When you don't understand",
+   "trick": "Say it early: **Perdona, no entiendo. ¿Puedes repetir?**",
+   "cols": ["You say", "They say", "Meaning"],
+   "rows": [
+    ["**¿Puedes repetir**, por favor?", "Sí, claro.", "Can you repeat that, please?"],
+    ["**Más despacio**, por favor.", "Perdona, perdona.", "Slower, please. — Sorry, sorry."],
+    ["**No entiendo.**", "¿Te lo digo en inglés?", "I don't understand. — Shall I say it in English?"],
+    ["**¿Cómo se dice** «fork» en español?", "Se dice «tenedor».", "How do you say \"fork\" in Spanish?"],
+    ["**¿Qué significa** «madrugar»?", "Levantarse muy temprano.", "What does \"madrugar\" mean? — To get up very early."],
+    ["**¿Hablas inglés?**", "Un poco.", "Do you speak English? — A little."],
+    ["**Estoy aprendiendo** español.", "¡Pues lo hablas muy bien!", "I'm learning Spanish. — Well, you speak it very well!"]
+   ],
+   "notes": [
+    "With usted: **¿Puede repetir?** · **¿Habla inglés?** — drop the -s."
+   ]
+  },
+  {
+   "id": "about-you",
+   "title": "Talking about yourself",
+   "trick": "Origin and job → **ser**: soy de…, soy estudiante. Then ask back: **¿Y tú?**",
+   "cols": ["You hear", "You say", "Meaning"],
+   "rows": [
+    ["¿Cómo te llamas?", "**Me llamo** Kevin. ¿Y tú?", "What's your name? — I'm Kevin. You?"],
+    ["Soy Ana.", "**Encantado.** / **Mucho gusto.**", "I'm Ana. — Nice to meet you."],
+    ["¿De dónde eres?", "**Soy de** Indonesia.", "Where are you from? — I'm from Indonesia."],
+    ["¿Qué haces en Madrid?", "**Soy estudiante.** Estudio en IE.", "What brings you to Madrid? — I'm a student at IE."],
+    ["¿A qué te dedicas?", "**Trabajo en** un banco.", "What do you do? — I work at a bank."],
+    ["¿Dónde vives?", "**Vivo en** Madrid desde enero.", "Where do you live? — In Madrid, since January."],
+    ["¿Cuánto tiempo llevas aquí?", "Poco, **dos semanas**.", "How long have you been here? — Not long, two weeks."],
+    ["¿Te gusta Madrid?", "Sí, **me encanta**.", "Do you like Madrid? — Yes, I love it."]
+   ],
+   "notes": [
+    "**Encantado** if you're a man, **encantada** if you're a woman. Reply to it with **igualmente**.",
+    "Where you are right now takes estar: **Estoy en** Madrid."
+   ]
+  },
+  {
+   "id": "directions",
+   "title": "Finding things & directions",
+   "trick": "**¿Dónde está…?** for a specific place · **¿Hay un / una… por aquí?** for any one",
+   "cols": ["You say", "They say", "Meaning"],
+   "rows": [
+    ["Perdona, **¿dónde está** el metro?", "Todo recto y a la derecha.", "Where's the metro? — Straight on and to the right."],
+    ["**¿Hay una** farmacia **por aquí**?", "Sí, en la esquina.", "Is there a pharmacy near here? — Yes, on the corner."],
+    ["**¿Dónde está el baño?**", "Al fondo, a la izquierda.", "Where's the toilet? — At the back, on the left."],
+    ["**¿Está lejos?**", "No, está a cinco minutos.", "Is it far? — No, five minutes away."],
+    ["**¿Qué línea va a** Sol?", "La 1, la 2 o la 3.", "Which line goes to Sol? — Line 1, 2 or 3."]
+   ],
+   "notes": [
+    "**a la derecha** = on the right · **a la izquierda** = on the left · **todo recto** = straight on · **aquí al lado** = right next door",
+    "In bars and restaurants the toilets are often signed **servicios** or **aseos**."
+   ]
+  }
+ ]
+}

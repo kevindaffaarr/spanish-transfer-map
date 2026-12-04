@@ -17,6 +17,7 @@
   ],
   "shortcuts": [
     { "name": "Vocabulary", "url": "./?view=vocab", "description": "Words unlocked so far" },
-    { "name": "Episodes", "url": "./?view=list", "description": "What each lesson added" }
+    { "name": "Episodes", "url": "./?view=list", "description": "What each lesson added" },
+    { "name": "Cheatsheet", "url": "./?view=cheat", "description": "Everyday phrases and replies" }
   ]
 }

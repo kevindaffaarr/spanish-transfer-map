@@ -101,6 +101,15 @@ def main():
     OUT.write_text(json.dumps({"lessons": lessons, "topics": topics},
                               ensure_ascii=False, indent=1))
 
+    # the cheatsheet is loaded as-is by the app; just check its tables are rectangular
+    cheat = json.loads((DATA / "cheatsheet.json").read_text())["sections"]
+    for c in cheat:
+        if not all(isinstance(c.get(k), str) and c[k].strip() for k in ("id", "title", "trick")):
+            problems.append(f"cheatsheet:{c.get('id')}: id, title and trick must be strings")
+        if not c.get("rows") or any(len(r) != len(c.get("cols", [])) for r in c["rows"]):
+            problems.append(f"cheatsheet:{c.get('id')}: every row needs len(cols) cells")
+    print(f"cheatsheet sections={len(cheat)} rows={sum(len(c['rows']) for c in cheat)}")
+
     layers = sum(len(t["layers"]) for t in topics)
     eps = sorted({l["episode"] for t in topics for l in t["layers"]})
     gaps = [e for e in range(1, len(lessons) + 1) if e not in eps]

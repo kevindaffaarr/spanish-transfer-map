@@ -28,6 +28,8 @@ under "It, him, and to him") hang off it as a child branch.
 - **Mind map** with 11 thematic branches, drag to pan, scroll to zoom, `⤢` to fit.
 - **Detail panel** showing every unlocked layer of a concept, with real endings
   and example sentences, plus a per-concept vocabulary bank.
+- **Cheatsheet view** of everyday phrases for life in Spain — what to say and
+  what comes back — always fully visible.
 - **Episodes view** listing what each lesson actually *added*, plus a cumulative
   vocabulary bank grouped by branch.
 - Your episode, selected concept and view are remembered in `localStorage`.
@@ -86,6 +88,12 @@ paradigm. In tricks and table cells, `**x**` renders bold in the branch colour
 row the same length as `cols` — `merge.py` rejects anything else. A table must
 only contain forms taught up to its own episode, since later layers stay
 hidden until the slider reaches them.
+
+`data/cheatsheet.json` holds the **Cheatsheet** view: everyday Spain Spanish
+phrases with the reply you'll hear. It is loaded directly by the app (not merged,
+not tied to the episode slider); each section is
+`{ id, title, trick, cols, rows, notes[] }` with the same `**bold**` markup.
+`merge.py` checks its rows match `cols`.
 
 Branch ids: `sound`, `cognates`, `nouns`, `pronouns`, `verbs-present`,
 `verbs-past`, `verbs-future`, `verbs-perfect`, `ser-estar`, `structure`,

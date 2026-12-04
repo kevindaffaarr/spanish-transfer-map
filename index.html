@@ -201,6 +201,15 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 @media(max-width:620px){.vgrid{grid-template-columns:1fr 1fr;gap:7px}.vcard b{font-size:13px}}
 
 /* ---------- about ---------- */
+/* ---------- cheatsheet ---------- */
+.cwrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:14px;align-items:start}
+.csec{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:13px;background:var(--panel);padding:15px 16px 12px;box-shadow:var(--shadow);min-width:0}
+.csec h2{margin:0 0 10px;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.csec .tbl td:last-child{color:var(--muted);font-size:12px}
+.cnotes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cnotes li{font-size:12px;line-height:1.5;color:var(--muted);padding-left:12px;position:relative}
+.cnotes li::before{content:'';position:absolute;left:2px;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--c)}
+.cnotes strong{color:var(--ink-2);font-weight:650}
 .about{max-width:680px;margin:0 auto;padding-bottom:20px}
 .about h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(31px,4.6vw,47px);
   line-height:1.03;letter-spacing:-.032em;margin:9px 0 22px;text-wrap:pretty}
@@ -278,7 +287,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
      display:none hid the entire subtitle, including Language Transfer. */
   .brand small{display:block;font-size:9px;line-height:1.1;letter-spacing:0;color:var(--faint);white-space:nowrap}
   .brand{font-size:14px;gap:8px}
-  .tabs button{padding:6px 10px;font-size:12px}
+  .tabs button{padding:6px 8px;font-size:12px}
   .ep-lab{display:block;font-size:9px;max-width:58px}
   .ep-num{font-size:20px;min-width:4.8ch;text-align:left}
   /* thumbs and steppers stay finger-sized */
@@ -294,6 +303,12 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
   .epc .flag{display:none}
   .epc .inner{padding:2px 13px 15px 47px}
   .tbl table{font-size:12px}
+  /* cheatsheet rows: phrase and reply side by side, meaning underneath */
+  .csec{padding:14px 13px 11px}
+  .csec .tbl table,.csec .tbl thead,.csec .tbl tbody{display:block}
+  .csec .tbl tr{display:grid;grid-template-columns:1fr 1fr}
+  .csec .tbl th:last-child{display:none}
+  .csec .tbl td:last-child{grid-column:1/-1;border-top:0;padding-top:0}
 }
 </style>
 </head>
@@ -316,6 +331,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
       <button role="tab" id="tabMap" aria-selected="true" aria-controls="mapView">Map</button>
       <button role="tab" id="tabList" aria-selected="false" aria-controls="listView">Episodes</button>
       <button role="tab" id="tabVocab" aria-selected="false" aria-controls="vocabView">Vocabulary</button>
+      <button role="tab" id="tabCheat" aria-selected="false" aria-controls="cheatView">Cheatsheet</button>
       <button role="tab" id="tabAbout" aria-selected="false" aria-controls="aboutView">About</button>
     </div>
   </header>
@@ -345,6 +361,7 @@ ul.plain li{font-size:14.5px;line-height:1.62;color:var(--ink-2);text-wrap:prett
 
   <div class="list" id="listView"></div>
   <div class="list" id="vocabView"></div>
+  <div class="list" id="cheatView"></div>
 
   <div class="list" id="aboutView">
     <div class="about">
@@ -448,11 +465,13 @@ const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* escape first, then turn **x** into <strong>x</strong> */
 const fmt = s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const tableHTML = (cols,rows) =>
+  `<div class="tbl"><table><thead><tr>${cols.map(c=>`<th>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 /* one layer as a reminder card: trick → table → text → examples */
 const layerBody = l =>
   (l.trick?`<div class="trick"><span>TRICK</span><div>${fmt(l.trick)}</div></div>`:'')+
-  (l.table?`<div class="tbl"><table><thead><tr>${l.table.cols.map(c=>`<th>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${
-    l.table.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'')+
+  (l.table?tableHTML(l.table.cols,l.table.rows):'')+
   `<p>${fmt(l.text)}</p>`+
   (l.examples?.length?`<ul class="exs">${l.examples.map(e=>{
     const [sp,en]=String(e).split(/\s+—\s+/);
@@ -1045,22 +1064,46 @@ function setEp(v,{redraw=true}={}){
   }
   const st=store.get(); st.ep=S.ep; store.set(st);
 }
+/* ============================== cheatsheet ==============================
+   Everyday phrases, not tied to the episode slider. Loaded on first open. */
+let CHEAT=null;
+const CHEAT_COLORS=['--pine','--clay','--slate','--plum','--moss'];
+async function renderCheat(){
+  const wrap=$('#cheatView');
+  if(!CHEAT){
+    try{ CHEAT=(await (await fetch('data/cheatsheet.json')).json()).sections; }
+    catch(e){ wrap.innerHTML=`<p class="empty">Cheatsheet failed to load: ${esc(e.message)}</p>`; return; }
+  }
+  wrap.innerHTML=
+    `<div class="list-head"><div class="kicker">Daily cheatsheet</div>
+      <h1>Say it, and know what comes back.</h1>
+      <p>Everyday Spanish as spoken in Spain: what to say, what you will hear, and how to answer. Always fully shown, whatever episode you are on.</p></div>
+     <div class="cwrap">${CHEAT.map((c,i)=>
+       `<section class="csec" id="cheat-${esc(c.id)}" style="--c:var(${CHEAT_COLORS[i%CHEAT_COLORS.length]})"><h2>${esc(c.title)}</h2>`+
+       `<div class="trick"><span>TRICK</span><div>${fmt(c.trick)}</div></div>`+
+       tableHTML(c.cols,c.rows)+
+       (c.notes?.length?`<ul class="cnotes">${c.notes.map(n=>`<li>${fmt(n)}</li>`).join('')}</ul>`:'')+
+       `</section>`).join('')}</div>`;
+}
 function setView(v){
   S.view=v;
   $('#mapView').style.display = v==='map'?'grid':'none';
   $('#listView').classList.toggle('on',v==='list');
   $('#vocabView').classList.toggle('on',v==='vocab');
   $('#aboutView').classList.toggle('on',v==='about');
+  $('#cheatView').classList.toggle('on',v==='cheat');
   $('#tabMap').setAttribute('aria-selected',v==='map');
   $('#tabList').setAttribute('aria-selected',v==='list');
   $('#tabVocab').setAttribute('aria-selected',v==='vocab');
   $('#tabAbout').setAttribute('aria-selected',v==='about');
+  $('#tabCheat').setAttribute('aria-selected',v==='cheat');
   /* the episode control and branch filter only apply to the views that use them */
-  $('.ep').style.visibility = v==='about' ? 'hidden' : '';
+  $('.ep').style.visibility = v==='about'||v==='cheat' ? 'hidden' : '';
   $('#branchFilter').style.display = v==='map' ? '' : 'none';
   if(v==='map'){ buildMap(); if(!S.scale||S.scale===1) fit(); else applyView(); }
   else if(v==='list') renderList();
   else if(v==='vocab') renderVocab();
+  else if(v==='cheat') renderCheat();
   const st=store.get(); st.view=v; store.set(st);
 }
 
@@ -1076,6 +1119,7 @@ function wireUI(){
   $('#tabList').onclick=()=>setView('list');
   $('#tabVocab').onclick=()=>setView('vocab');
   $('#tabAbout').onclick=()=>setView('about');
+  $('#tabCheat').onclick=()=>setView('cheat');
   $('#zIn').onclick=()=>zoomTo(S.scale*1.2);
   $('#zOut').onclick=()=>zoomTo(S.scale/1.2);
   $('#zFit').onclick=fitAll;
@@ -1285,8 +1329,8 @@ async function boot(){
   setEp(st.ep||1,{redraw:false});
   /* manifest shortcuts can open straight into a view */
   const qv=new URLSearchParams(location.search).get('view');
-  setView(['list','vocab','about','map'].includes(qv)?qv
-    :(['list','vocab','about'].includes(st.view)?st.view:'map'));
+  setView(['list','vocab','cheat','about','map'].includes(qv)?qv
+    :(['list','vocab','cheat','about'].includes(st.view)?st.view:'map'));
   if(st.sel && TOPICS.some(t=>t.id===st.sel)) select(st.sel); else renderSide();
   setEp(S.ep);
   if(S.view==='map') fit();
