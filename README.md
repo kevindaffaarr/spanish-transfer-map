@@ -95,6 +95,10 @@ not tied to the episode slider); each section is
 `{ id, title, trick, cols, rows, notes[] }` with the same `**bold**` markup.
 `merge.py` checks its rows match `cols`.
 
+`data/basics.json` holds the always-visible **Numbers**, **Days** and **Months**
+sections at the top of the Vocabulary view. Each section is
+`{ id, title, color, trick, groups: [{ label, items: ["lunes — Monday"] }], notes[] }`.
+
 Branch ids: `sound`, `cognates`, `nouns`, `pronouns`, `verbs-present`,
 `verbs-past`, `verbs-future`, `verbs-perfect`, `ser-estar`, `structure`,
 `expressions`.

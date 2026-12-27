@@ -1,0 +1,147 @@
+{
+ "sections": [
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "color": "--pine",
+   "compact": true,
+   "trick": "16–29 are **one word** (dieciséis, veintidós). From 31, link with **y**: treinta **y** uno.",
+   "groups": [
+    {
+     "label": "0–15 · learn by heart",
+     "items": [
+      "cero — 0",
+      "uno — 1",
+      "dos — 2",
+      "tres — 3",
+      "cuatro — 4",
+      "cinco — 5",
+      "seis — 6",
+      "siete — 7",
+      "ocho — 8",
+      "nueve — 9",
+      "diez — 10",
+      "once — 11",
+      "doce — 12",
+      "trece — 13",
+      "catorce — 14",
+      "quince — 15"
+     ]
+    },
+    {
+     "label": "16–29 · one word",
+     "items": [
+      "dieciséis — 16",
+      "diecisiete — 17",
+      "dieciocho — 18",
+      "diecinueve — 19",
+      "veinte — 20",
+      "veintiuno — 21",
+      "veintidós — 22",
+      "veintitrés — 23",
+      "veinticuatro — 24",
+      "veinticinco — 25",
+      "veintiséis — 26",
+      "veintisiete — 27",
+      "veintiocho — 28",
+      "veintinueve — 29"
+     ]
+    },
+    {
+     "label": "30–99 · tens + y + unit",
+     "items": [
+      "treinta — 30",
+      "treinta y uno — 31",
+      "cuarenta — 40",
+      "cuarenta y cinco — 45",
+      "cincuenta — 50",
+      "sesenta — 60",
+      "setenta — 70",
+      "ochenta — 80",
+      "noventa — 90",
+      "noventa y nueve — 99"
+     ]
+    },
+    {
+     "label": "100 and up",
+     "items": [
+      "cien — 100",
+      "ciento uno — 101",
+      "doscientos — 200",
+      "trescientos — 300",
+      "cuatrocientos — 400",
+      "quinientos — 500",
+      "seiscientos — 600",
+      "setecientos — 700",
+      "ochocientos — 800",
+      "novecientos — 900",
+      "mil — 1000",
+      "dos mil — 2000",
+      "diez mil — 10.000",
+      "cien mil — 100.000",
+      "un millón — 1.000.000"
+     ]
+    }
+   ],
+   "notes": [
+    "**uno** shortens before a masculine noun: **un** café, veinti**ún** euros. Feminine: **una** caña.",
+    "Exactly 100 is **cien** (cien euros); with more after it, **ciento** (ciento veinte).",
+    "Irregular hundreds: **quin**ientos, **sete**cientos, **nove**cientos.",
+    "Prices: 4,50 € = cuatro **con** cincuenta. Spain writes a comma for decimals."
+   ]
+  },
+  {
+   "id": "days",
+   "title": "Days of the week",
+   "color": "--clay",
+   "trick": "**el** lunes = on Monday · **los** lunes = on Mondays. No word for “on”.",
+   "groups": [
+    {
+     "items": [
+      "lunes — Monday",
+      "martes — Tuesday",
+      "miércoles — Wednesday",
+      "jueves — Thursday",
+      "viernes — Friday",
+      "sábado — Saturday",
+      "domingo — Sunday"
+     ]
+    }
+   ],
+   "notes": [
+    "No capital letter, and the week starts on **lunes**.",
+    "Naming today needs no **el**: Hoy es domingo.",
+    "Only the weekend changes in the plural: los sábado**s**, los domingo**s**. The others stay: los lunes."
+   ]
+  },
+  {
+   "id": "months",
+   "title": "Months",
+   "color": "--slate",
+   "trick": "Date = **el** + number + **de** + month: **el** 27 **de** diciembre.",
+   "groups": [
+    {
+     "items": [
+      "enero — January",
+      "febrero — February",
+      "marzo — March",
+      "abril — April",
+      "mayo — May",
+      "junio — June",
+      "julio — July",
+      "agosto — August",
+      "septiembre — September",
+      "octubre — October",
+      "noviembre — November",
+      "diciembre — December"
+     ]
+    }
+   ],
+   "notes": [
+    "No capital letter. “In January” = **en** enero.",
+    "With the year, add another **de**: el 1 **de** enero **de** 2027 (dos mil veintisiete).",
+    "Ask the date: ¿Qué día es hoy? → Es domingo, 27 de diciembre."
+   ]
+  }
+ ]
+}

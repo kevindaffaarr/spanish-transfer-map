@@ -1,11 +1,12 @@
 /* Transfer Map service worker — offline-first for a tiny static app.
-   Bump CACHE when index.html, curriculum.json or data/cheatsheet.json change. */
-const CACHE = 'transfer-map-v13';
+   Bump CACHE when index.html, curriculum.json or a data/*.json file loaded by the app changes. */
+const CACHE = 'transfer-map-v14';
 const ASSETS = [
   './',
   './index.html',
   './curriculum.json',
   './data/cheatsheet.json',
+  './data/basics.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

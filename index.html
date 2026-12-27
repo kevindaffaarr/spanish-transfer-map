@@ -200,6 +200,18 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .vcard em{position:absolute;top:9px;right:10px;font-style:normal;font-size:9.5px;font-weight:700;
   letter-spacing:.05em;color:var(--faint)}
 @media(max-width:620px){.vgrid{grid-template-columns:1fr 1fr;gap:7px}.vcard b{font-size:13px}}
+/* always-visible basics (numbers, days, months) above the course words */
+.vjump{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.vjump button{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.vjump button:hover{border-color:var(--pine)}
+.vsec{scroll-margin-top:14px}
+.vsec.basic h3{color:var(--c)}
+.vsec h4{margin:14px 0 8px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.vsec .cnotes{margin-top:11px}
+.vcard.plain{cursor:default}
+.vcard.plain:hover{border-color:var(--line);box-shadow:none;transform:none}
+.vgrid.compact{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+@media(max-width:620px){.vgrid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}.vgrid.compact .vcard{padding-left:9px;padding-right:6px}.vgrid.compact .vcard b{font-size:12.5px}}
 
 /* ---------- about ---------- */
 /* ---------- cheatsheet ---------- */
@@ -1000,6 +1012,24 @@ function renderList(){
 }
 
 /* ============================== vocabulary ============================== */
+/* Everyday basics from data/basics.json: not tied to the episode slider. */
+let BASICS=[];
+const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function basicsHTML(q){
+  return BASICS.map(s=>{
+    const all=q&&plain(s.title).includes(q);
+    const groups=s.groups.map(g=>({label:g.label,items:g.items.filter(v=>!q||all||plain(v).includes(q))})).filter(g=>g.items.length);
+    if(!groups.length) return '';
+    const n=groups.reduce((a,g)=>a+g.items.length,0);
+    return `<section class="vsec basic" id="basic-${esc(s.id)}" style="--c:var(${esc(s.color)})"><h3>${esc(s.title)}<span>${n}</span></h3>`+
+      (q?'':`<div class="trick"><span>TRICK</span><div>${fmt(s.trick)}</div></div>`)+
+      groups.map(g=>(g.label?`<h4>${esc(g.label)}</h4>`:'')+
+        `<div class="vgrid${s.compact?' compact':''}">${g.items.map(v=>{const [sp,en]=v.split(/\s+—\s+/);
+          return `<div class="vcard plain"><b lang="es">${esc(sp)}</b><span>${esc(en)}</span></div>`;}).join('')}</div>`).join('')+
+      (!q&&s.notes?.length?`<ul class="cnotes">${s.notes.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:'')+
+      `</section>`;
+  }).join('');
+}
 function renderVocab(){
   const wrap=$('#vocabView');
   /* collect every word unlocked so far, remembering where it came from */
@@ -1012,8 +1042,9 @@ function renderVocab(){
     });
   });
   const all=[...seen.values()];
-  const q=(S.vq||'').trim().toLowerCase();
-  const hits=q?all.filter(x=>x.v.toLowerCase().includes(q)||x.topic.toLowerCase().includes(q)):all;
+  const q=plain((S.vq||'').trim());
+  const hits=q?all.filter(x=>plain(x.v).includes(q)||plain(x.topic).includes(q)):all;
+  const basics=basicsHTML(q), basicHits=(basics.match(/vcard plain/g)||[]).length, found=hits.length+basicHits;
 
   const groups=BRANCHES.map(b=>({b,items:hits.filter(x=>x.branch===b.id)})).filter(g=>g.items.length);
   const card=x=>{
@@ -1026,22 +1057,24 @@ function renderVocab(){
   wrap.innerHTML=
     `<div class="list-head"><div class="kicker">Vocabulary</div>
       <h1>${all.length} word${all.length===1?'':'s'} earned by episode ${S.ep}.</h1>
-      <p>Everything the course has handed you so far, grouped by the branch it belongs to. This list grows as you move the slider — it never shows words from lessons you have not reached.</p>
+      <p>Numbers, days and months are always here. Below them, everything the course has handed you so far, grouped by branch — that part grows with the slider and never shows words from lessons you have not reached.</p>
       <input class="vsearch" id="vSearch" type="search" placeholder="Filter words or concepts…" value="${esc(S.vq||'')}" aria-label="Filter vocabulary">
-      ${q?`<p class="vhint">${hits.length} match${hits.length===1?'':'es'} for “${esc(q)}”</p>`:''}
+      ${q?`<p class="vhint">${found} match${found===1?'':'es'} for “${esc(S.vq.trim())}”</p>`
+         :`<div class="vjump">${BASICS.map(s=>`<button data-jump="basic-${esc(s.id)}">${esc(s.title)}</button>`).join('')}<button data-jump="courseWords">Course words</button></div>`}
      </div>
-     <div class="vwrap">${
+     <div class="vwrap">${basics}<div id="courseWords" class="vsec">${
        groups.length? groups.map(g=>
          `<section class="vsec"><h3 style="color:${g.b.color}">${esc(g.b.name)}<span>${g.items.length}</span></h3>
           <div class="vgrid">${g.items.map(card).join('')}</div></section>`).join('')
-       : `<p class="empty">${all.length?'No words match that filter.':'Move the episode slider to start collecting words.'}</p>`}
-     </div>`;
+       : basicHits&&q?'':`<p class="empty">${all.length?'No words match that filter.':'Move the episode slider to start collecting words.'}</p>`}
+     </div></div>`;
 
   const inp=wrap.querySelector('#vSearch');
   if(inp){
     inp.oninput=e=>{ S.vq=e.target.value; const pos=e.target.selectionStart; renderVocab();
       const n=$('#vSearch'); if(n){n.focus(); try{n.setSelectionRange(pos,pos)}catch(_){}} };
   }
+  wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$('#'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'}));
   wrap.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{
     const t=TOPICS.find(x=>x.title===b.dataset.topic);
     if(t){ setView('map'); select(t.id); requestAnimationFrame(()=>centerOn(t.id)); }
@@ -1319,6 +1352,8 @@ function wireSheet(){
 async function boot(){
   const res=await fetch('curriculum.json',{cache:'no-store'});
   const data=await res.json();
+  /* optional extra: the app must still start if this file is missing */
+  try{ BASICS=(await (await fetch('data/basics.json')).json()).sections; }catch(_){}
   TOPICS=data.topics; LESSONS=data.lessons; MAXEP=LESSONS.length;
   TOPICS.forEach(t=>t.layers.sort((a,b)=>a.episode-b.episode));
   $('#epRange').max=MAXEP;

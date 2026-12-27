@@ -110,6 +110,14 @@ def main():
             problems.append(f"cheatsheet:{c.get('id')}: every row needs len(cols) cells")
     print(f"cheatsheet sections={len(cheat)} rows={sum(len(c['rows']) for c in cheat)}")
 
+    # numbers, days, months: also loaded as-is; every item must be "spanish — meaning"
+    basics = json.loads((DATA / "basics.json").read_text())["sections"]
+    for b in basics:
+        for item in (i for g in b["groups"] for i in g["items"]):
+            if len(item.split(" — ")) != 2:
+                problems.append(f"basics:{b['id']}: bad item {item!r}")
+    print(f"basics sections={len(basics)} words={sum(len(g['items']) for b in basics for g in b['groups'])}")
+
     layers = sum(len(t["layers"]) for t in topics)
     eps = sorted({l["episode"] for t in topics for l in t["layers"]})
     gaps = [e for e in range(1, len(lessons) + 1) if e not in eps]
