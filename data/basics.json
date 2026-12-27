@@ -93,6 +93,7 @@
   {
    "id": "days",
    "title": "Days of the week",
+   "tab": "Days",
    "color": "--clay",
    "trick": "**el** lunes = on Monday · **los** lunes = on Mondays. No word for “on”.",
    "groups": [

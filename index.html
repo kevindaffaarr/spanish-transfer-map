@@ -200,11 +200,15 @@ select.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-s
 .vcard em{position:absolute;top:9px;right:10px;font-style:normal;font-size:9.5px;font-weight:700;
   letter-spacing:.05em;color:var(--faint)}
 @media(max-width:620px){.vgrid{grid-template-columns:1fr 1fr;gap:7px}.vcard b{font-size:13px}}
-/* always-visible basics (numbers, days, months) above the course words */
-.vjump{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.vjump button{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink-2)}
-.vjump button:hover{border-color:var(--pine)}
-.vsec{scroll-margin-top:14px}
+/* Vocabulary sub-pages: course words, then numbers, days, months */
+.vsub{display:flex;flex-wrap:wrap;gap:7px;max-width:1040px;margin:0 auto 20px}
+.vsub button{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.vsub button:hover{border-color:var(--pine)}
+#vocabView .list-head{max-width:1040px}
+#vocabView .list-head p{max-width:760px}
+.vsub button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.vsub button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+@media(max-width:620px){.vsub{gap:6px;margin-bottom:16px}.vsub button{padding:7px 11px;font-size:12px}}
 .vsec.basic h3{color:var(--c)}
 .vsec h4{margin:14px 0 8px;font-size:11.5px;font-weight:600;color:var(--muted)}
 .vsec .cnotes{margin-top:11px}
@@ -1015,13 +1019,13 @@ function renderList(){
 /* Everyday basics from data/basics.json: not tied to the episode slider. */
 let BASICS=[];
 const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function basicsHTML(q){
-  return BASICS.map(s=>{
+function basicsHTML(q,only){
+  return BASICS.filter(s=>!only||s.id===only).map(s=>{
     const all=q&&plain(s.title).includes(q);
     const groups=s.groups.map(g=>({label:g.label,items:g.items.filter(v=>!q||all||plain(v).includes(q))})).filter(g=>g.items.length);
     if(!groups.length) return '';
     const n=groups.reduce((a,g)=>a+g.items.length,0);
-    return `<section class="vsec basic" id="basic-${esc(s.id)}" style="--c:var(${esc(s.color)})"><h3>${esc(s.title)}<span>${n}</span></h3>`+
+    return `<section class="vsec basic" id="basic-${esc(s.id)}" style="--c:var(${esc(s.color)})">${only?'':`<h3>${esc(s.title)}<span>${n}</span></h3>`}`+
       (q?'':`<div class="trick"><span>TRICK</span><div>${fmt(s.trick)}</div></div>`)+
       groups.map(g=>(g.label?`<h4>${esc(g.label)}</h4>`:'')+
         `<div class="vgrid${s.compact?' compact':''}">${g.items.map(v=>{const [sp,en]=v.split(/\s+—\s+/);
@@ -1044,7 +1048,10 @@ function renderVocab(){
   const all=[...seen.values()];
   const q=plain((S.vq||'').trim());
   const hits=q?all.filter(x=>plain(x.v).includes(q)||plain(x.topic).includes(q)):all;
-  const basics=basicsHTML(q), basicHits=(basics.match(/vcard plain/g)||[]).length, found=hits.length+basicHits;
+  /* one sub-page at a time; a search looks through all of them at once */
+  const sub=BASICS.some(s=>s.id===S.vsub)?S.vsub:'course', cur=BASICS.find(s=>s.id===sub);
+  const basics=q?basicsHTML(q):cur?basicsHTML('',sub):'';
+  const found=hits.length+(basics.match(/vcard plain/g)||[]).length;
 
   const groups=BRANCHES.map(b=>({b,items:hits.filter(x=>x.branch===b.id)})).filter(g=>g.items.length);
   const card=x=>{
@@ -1054,27 +1061,37 @@ function renderVocab(){
       <em>EP ${x.ep}</em></button>`;
   };
 
+  const course=groups.map(g=>
+    `<section class="vsec"><h3 style="color:${g.b.color}">${esc(g.b.name)}<span>${g.items.length}</span></h3>
+     <div class="vgrid">${g.items.map(card).join('')}</div></section>`).join('');
+  const body=q ? (basics+course || '<p class="empty">No words match that filter.</p>')
+    : cur ? basics : (course || '<p class="empty">Move the episode slider to start collecting words.</p>');
+
   wrap.innerHTML=
-    `<div class="list-head"><div class="kicker">Vocabulary</div>
-      <h1>${all.length} word${all.length===1?'':'s'} earned by episode ${S.ep}.</h1>
-      <p>Numbers, days and months are always here. Below them, everything the course has handed you so far, grouped by branch — that part grows with the slider and never shows words from lessons you have not reached.</p>
-      <input class="vsearch" id="vSearch" type="search" placeholder="Filter words or concepts…" value="${esc(S.vq||'')}" aria-label="Filter vocabulary">
-      ${q?`<p class="vhint">${found} match${found===1?'':'es'} for “${esc(S.vq.trim())}”</p>`
-         :`<div class="vjump">${BASICS.map(s=>`<button data-jump="basic-${esc(s.id)}">${esc(s.title)}</button>`).join('')}<button data-jump="courseWords">Course words</button></div>`}
+    `<div class="vsub" role="tablist" aria-label="Vocabulary pages">${
+       [{id:'course',title:'Course words'},...BASICS].map(s=>
+         `<button role="tab" data-sub="${esc(s.id)}" aria-selected="${!q&&s.id===sub}">${esc(s.tab||s.title)}</button>`).join('')}</div>
+     <div class="list-head"><div class="kicker">Vocabulary</div>
+      <h1>${q?'Search all vocabulary':cur?`${esc(cur.title)}.`:`${all.length} word${all.length===1?'':'s'} earned by episode ${S.ep}.`}</h1>
+      <p>${q?'Results from the course words, numbers, days and months.'
+        :cur?'Always fully shown, whatever episode you are on.'
+        :'Everything the course has handed you so far, grouped by the branch it belongs to. This list grows as you move the slider — it never shows words from lessons you have not reached.'}</p>
+      <input class="vsearch" id="vSearch" type="search" placeholder="Search all vocabulary…" value="${esc(S.vq||'')}" aria-label="Search all vocabulary">
+      ${q?`<p class="vhint">${found} match${found===1?'':'es'} for “${esc(S.vq.trim())}”</p>`:''}
      </div>
-     <div class="vwrap">${basics}<div id="courseWords" class="vsec">${
-       groups.length? groups.map(g=>
-         `<section class="vsec"><h3 style="color:${g.b.color}">${esc(g.b.name)}<span>${g.items.length}</span></h3>
-          <div class="vgrid">${g.items.map(card).join('')}</div></section>`).join('')
-       : basicHits&&q?'':`<p class="empty">${all.length?'No words match that filter.':'Move the episode slider to start collecting words.'}</p>`}
-     </div></div>`;
+     <div class="vwrap">${body}</div>`;
 
   const inp=wrap.querySelector('#vSearch');
   if(inp){
     inp.oninput=e=>{ S.vq=e.target.value; const pos=e.target.selectionStart; renderVocab();
       const n=$('#vSearch'); if(n){n.focus(); try{n.setSelectionRange(pos,pos)}catch(_){}} };
   }
-  wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$('#'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'}));
+  wrap.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{
+    S.vsub=b.dataset.sub; S.vq='';
+    const st=store.get(); st.vsub=S.vsub; store.set(st);
+    renderVocab(); wrap.scrollTop=0;
+    wrap.querySelector(`[data-sub="${S.vsub}"]`).focus({preventScroll:true});
+  });
   wrap.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{
     const t=TOPICS.find(x=>x.title===b.dataset.topic);
     if(t){ setView('map'); select(t.id); requestAnimationFrame(()=>centerOn(t.id)); }
@@ -1359,6 +1376,7 @@ async function boot(){
   $('#epRange').max=MAXEP;
   wireUI();
   const st=store.get();
+  S.vsub=st.vsub||'course';
   S.collapsed=(st.collapsed && typeof st.collapsed==='object')?st.collapsed:{};
   /* never restore a fully-open sheet: you should always land on the map,
      not on a wall of text covering it */
